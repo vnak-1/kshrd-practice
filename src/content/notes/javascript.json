@@ -276,7 +276,7 @@
         },
         {
           "kind": "p",
-          "text": "That last line is not a JavaScript bug. Computers store decimals in base 2, and a third of the usual decimals have no exact base 2 form, the same way a third has no exact decimal form. Never compare money with ===; compare the difference against a tiny number instead."
+          "text": "That last line is not a JavaScript bug. Computers store decimals in base 2, and MOST ordinary decimals have no exact base 2 form, the same way a third has no exact decimal form. Never compare money with ===; compare the difference against a tiny number instead."
         },
         {
           "kind": "p",

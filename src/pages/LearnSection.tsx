@@ -31,7 +31,11 @@ export function LearnSection() {
   return (
     <>
       <div className="stack">
-        <PageHeader title={TOPIC_META[valid].label} backTo={`/learn/${valid}`} />
+        {/* No backTo. Pointing Back at the list pushed a new entry,
+            and the list's own Back went back one step, which was this
+            page again: the two bounced for ever and the reader could
+            never reach the question they came from. */}
+        <PageHeader title={TOPIC_META[valid].label} />
 
         <h2 className="note-title">{section.title}</h2>
 
@@ -46,7 +50,7 @@ export function LearnSection() {
         </p>
 
         {next ? (
-          <Link className="tile" to={`/learn/${valid}/${next.id}`}>
+          <Link className="tile" replace to={`/learn/${valid}/${next.id}`}>
             <span className="grow">
               <span className="meta">Next</span>
               <span className="name">{next.title}</span>

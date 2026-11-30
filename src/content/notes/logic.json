@@ -223,7 +223,11 @@
         },
         {
           "kind": "p",
-          "text": "For seating, draw the chairs before you read the clues again. In a circle facing the middle, someone's left is YOUR right as you look at the drawing, which is where most circle questions go wrong."
+          "text": "For seating, draw the chairs before you read the clues again. The rule for a circle is this: when everyone FACES THE MIDDLE, a person's left hand points CLOCKWISE round the circle, and their right hand points anticlockwise. When they face outwards, swap the two."
+        },
+        {
+          "kind": "p",
+          "text": "Check it on your own drawing rather than trusting \"their left is my right\". That is only true for the person at the top of the page; for the person at the bottom it is the other way round, which is where most circle questions go wrong."
         },
         {
           "kind": "p",

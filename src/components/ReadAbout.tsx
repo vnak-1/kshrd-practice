@@ -16,7 +16,7 @@ export function ReadAbout({ question }: { question: Question }) {
   if (!section) return null
   return (
     <Link className="read-about" to={`/learn/${question.topic}/${section.id}`}>
-      Read about {section.title.toLowerCase()}
+      Read about: {section.title}
     </Link>
   )
 }

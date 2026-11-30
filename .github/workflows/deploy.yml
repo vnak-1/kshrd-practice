@@ -49,8 +49,8 @@ jobs:
 
       - run: npm ci
 
-      # validate + verify + tests + build. The question files are checked
-      # before anything is published.
+      # validate + verify + verify:notes + tests + build. The questions AND
+      # the code inside the study notes are run before anything is published.
       - run: npm run check
 
       - uses: actions/upload-pages-artifact@v5
