@@ -48,6 +48,12 @@ export function startMock(size: number = DEFAULT_MOCK_SIZE): void {
     const essayId = pickEssayId(s.essaysDone, makeRandom((seed ^ 0x5bf03635) >>> 0))
     return {
       ...s,
+      // The slot is emptied HERE, not at hand-in three hours later. Two
+      // reasons. A leftover essay from an earlier paper would otherwise be
+      // shown on this paper's results as if it belonged to it. And the
+      // warning on the start screen, "starting will drop what you have not
+      // finished", has to be true at the moment it is shown.
+      essay: null,
       session: {
         mode: 'timed',
         source: { kind: 'mock' },

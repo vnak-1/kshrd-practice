@@ -144,7 +144,7 @@ function Start() {
             multiple choice.
           </p>
           <p className="sub" style={{ margin: 0 }}>
-            <b>Ours:</b> the 30 questions, the word counts and the minutes. KSHRD have
+            <b>Ours:</b> the questions, the word counts and the minutes. KSHRD have
             published none of them. These are practice targets, nothing more.
           </p>
           <p className="sub" style={{ margin: 0 }}>
@@ -264,6 +264,14 @@ function Finished() {
   const essay = ESSAY_BY_ID.get(run.essayId)
   const m = measure(run.text)
   const wrote = run.text.trim() !== ''
+  // The results button belongs to THIS paper only. Without the id check it
+  // stayed on screen for ever: after one mock, Practice -> "Write an essay"
+  // always landed here, and the only way on was someone else's results.
+  const session = state.session
+  const thisPaper =
+    session?.source.kind === 'mock' &&
+    session.finished &&
+    session.essayId === run.essayId
 
   /** Must run straight from the tap, or iOS refuses the clipboard. */
   async function copy() {
@@ -413,13 +421,18 @@ function Finished() {
 
       <div className="actionbar">
         <div>
-          {/* After a mock the results are the next step, so that button comes
-              first. The essay stays in the slot either way, so it can be read
-              again from here. */}
-          {run.fromMock ? (
-            <Link className="btn btn-primary" to="/review">
-              See the paper&rsquo;s results
-            </Link>
+          {/* "Write another" is always here, or this screen is a dead end:
+              it is the only thing that empties the slot. After a mock the
+              results come first, because they are the next step. */}
+          {thisPaper ? (
+            <div className="btn-row">
+              <button className="btn btn-secondary" type="button" onClick={clearEssay}>
+                Write another
+              </button>
+              <Link className="btn btn-primary" to="/review">
+                See the results
+              </Link>
+            </div>
           ) : (
             <button className="btn btn-primary" type="button" onClick={clearEssay}>
               Write another

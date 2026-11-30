@@ -11,7 +11,7 @@ import { TOPICS } from '../types'
 import { coverageOf, scoreBySection } from '../lib/mock'
 import { SECTION_LABEL, TOPIC_META } from '../lib/topics'
 import { DEFAULT_SET_SIZE, isAnswerCorrect, scoreSession } from '../lib/session'
-import { poolFor, startMock, startSet } from '../lib/start'
+import { poolFor, startEssay, startMock, startSet } from '../lib/start'
 import { useAppState } from '../lib/store'
 
 /**
@@ -75,14 +75,25 @@ function Coverage({ questions }: { questions: readonly (Question | undefined)[] 
  */
 function EssayRow() {
   const state = useAppState()
+  const navigate = useNavigate()
   const session = state.session
   const run = state.essay
   const owed = session?.essayId ?? null
-  if (!owed && !run) return null
+  if (!owed) return null
 
-  const mine = run && run.fromMock ? run : null
-  const essay = mine ? ESSAY_BY_ID.get(mine.essayId) : owed ? ESSAY_BY_ID.get(owed) : undefined
+  // Only THIS paper's essay. Matching on fromMock alone showed the essay
+  // from an earlier mock here, with its word count, as if it had been
+  // written for this one.
+  const mine = run && run.fromMock && run.essayId === owed ? run : null
+  const essay = ESSAY_BY_ID.get(owed)
   const words = mine ? measure(mine.text).words : 0
+
+  /** The writing step the clock swallowed, written now with no clock. */
+  function writeItNow() {
+    if (!owed) return
+    startEssay({ essayId: owed, limitMs: null, fromMock: true })
+    navigate('/essay/write')
+  }
 
   return (
     <div className="card stack-s">
@@ -98,9 +109,9 @@ function EssayRow() {
             The clock ran out before the writing step, so this part never happened. In
             the real exam that is a whole section lost. Next time, leave time for it.
           </p>
-          <Link className="btn btn-secondary" to="/essay">
+          <button className="btn btn-secondary" type="button" onClick={writeItNow}>
             Write it now, untimed
-          </Link>
+          </button>
         </>
       ) : mine.finished ? (
         <>

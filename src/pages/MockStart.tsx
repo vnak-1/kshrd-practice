@@ -15,6 +15,10 @@ export function MockStart() {
   const [asking, setAsking] = useState(false)
 
   const unfinished = state.session && !state.session.finished ? state.session : null
+  // Starting a mock empties the essay slot, so a half-written essay is lost
+  // with it. That has to be said BEFORE the paper starts, not three hours
+  // later when the writing step replaces it without a word.
+  const unfinishedEssay = state.essay && !state.essay.finished ? state.essay : null
   const allQuotas = quotasFor(ALL_QUESTIONS, size)
   const quotas = allQuotas.filter((q) => q.want > 0)
   // The quota list below hides a section that holds nothing, so without a word
@@ -168,7 +172,11 @@ export function MockStart() {
           {asking ? (
             <div className="stack-s">
               <p className="notice warn" style={{ margin: 0 }}>
-                You have a set you did not finish. Starting the mock will drop it.
+                {unfinished && unfinishedEssay
+                  ? 'You have a set and an essay you did not finish. Starting the mock will drop both.'
+                  : unfinishedEssay
+                    ? 'You have an essay you did not finish. Starting the mock will drop it.'
+                    : 'You have a set you did not finish. Starting the mock will drop it.'}
               </p>
               <div className="btn-row">
                 <button
@@ -188,7 +196,7 @@ export function MockStart() {
               className="btn btn-primary"
               type="button"
               disabled={total === 0}
-              onClick={() => (unfinished ? setAsking(true) : begin())}
+              onClick={() => (unfinished || unfinishedEssay ? setAsking(true) : begin())}
             >
               Start the {MOCK_MINUTES}-minute mock
             </button>
