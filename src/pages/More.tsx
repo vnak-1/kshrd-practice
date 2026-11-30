@@ -8,6 +8,12 @@ import { TOPIC_META } from '../lib/topics'
 
 type Note = { kind: 'ok' | 'bad'; text: string } | null
 
+const EXAM_LABEL = new Date(`${EXAM_DATE}T00:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+})
+
 /**
  * true when the app was opened from a home-screen icon rather than from the
  * browser. iOS does not support the standard display-mode query on older
@@ -32,6 +38,7 @@ export function More() {
 
   const answered = Object.values(state.stats).filter((s) => s.seen > 0).length
   const flagged = lookup(state.flagged)
+  const days = state.daysPractised.length
 
   async function backup() {
     const result = await saveBackupFile(toBackupText(state), backupFilename(today()))
@@ -92,51 +99,69 @@ export function More() {
         </p>
       ) : null}
 
-      <div className="card stack-s">
-        <h2 className="section" style={{ marginTop: 0 }}>
-          Your progress
-        </h2>
-        <p className="sub">
-          {answered} of {ALL_QUESTIONS.length} questions answered ·{' '}
-          {state.daysPractised.length} day{state.daysPractised.length === 1 ? '' : 's'}{' '}
-          practiced · {daysUntilExam()} days to {EXAM_DATE}
-        </p>
+      {/* Three numbers, one line each, no card around them. They are the only
+          thing on this page you read rather than press. */}
+      <div className="strip">
+        <div className="tmeta">
+          <span>Questions answered</span>
+          <span>
+            {answered} of {ALL_QUESTIONS.length}
+          </span>
+        </div>
+        <div className="tmeta">
+          <span>Days practised</span>
+          <span>{days}</span>
+        </div>
+        <div className="tmeta">
+          <span>Exam</span>
+          <span>
+            {EXAM_LABEL} · {daysUntilExam()} days
+          </span>
+        </div>
       </div>
 
-      <div className="card stack-s">
-        <h2 className="section" style={{ marginTop: 0 }}>
-          Keep your progress safe
-        </h2>
-        <p className="sub">
-          Progress lives on this phone only. A backup file is the way to move it or get it
-          back.
-        </p>
-        <button className="btn btn-secondary" type="button" onClick={() => void backup()}>
-          Save a backup file
-        </button>
-        <button className="btn btn-secondary" type="button" onClick={() => fileInput.current?.click()}>
-          Restore from a backup file
-        </button>
-        <input
-          ref={fileInput}
-          className="sr-only"
-          type="file"
-          accept="application/json,.json"
-          onChange={(e) => {
-            void pickFile(e.target.files?.[0])
-            e.target.value = ''
-          }}
-        />
-        <button className="btn btn-secondary" type="button" onClick={() => void keepOffline()}>
-          Ask the phone to keep my data
-        </button>
-        <details>
-          <summary>Paste a backup instead</summary>
+      {/* The one button on this page worth pressing often. Everything else to
+          do with backups is one tap further in. */}
+      <button className="btn btn-secondary" type="button" onClick={() => void backup()}>
+        Save a backup file
+      </button>
+      <p className="sub" style={{ margin: 0 }}>
+        Progress lives on this phone only. A backup file is the way to move it or get it
+        back.
+      </p>
+
+      <details className="more-group">
+        <summary>Restore or protect progress</summary>
+        <div className="body">
+          <button
+            className="btn btn-secondary"
+            type="button"
+            onClick={() => fileInput.current?.click()}
+          >
+            Restore from a backup file
+          </button>
+          <input
+            ref={fileInput}
+            className="sr-only"
+            type="file"
+            accept="application/json,.json"
+            onChange={(e) => {
+              void pickFile(e.target.files?.[0])
+              e.target.value = ''
+            }}
+          />
+          <button
+            className="btn btn-secondary"
+            type="button"
+            onClick={() => void keepOffline()}
+          >
+            Ask the phone to keep my data
+          </button>
           <textarea
             value={paste}
             onChange={(e) => setPaste(e.target.value)}
             rows={4}
-            placeholder="Paste the backup text here"
+            placeholder="Or paste backup text here"
             aria-label="Backup text"
           />
           <button
@@ -147,107 +172,115 @@ export function More() {
           >
             Restore from pasted text
           </button>
-        </details>
-      </div>
+        </div>
+      </details>
 
       {flagged.length > 0 ? (
-        <div className="card stack-s">
-          <h2 className="section" style={{ marginTop: 0 }}>
-            Flagged questions
-          </h2>
-          {flagged.map((q) => (
-            <div key={q.id} className="tile flat">
-              <span className="grow">
-                <span className="name">{TOPIC_META[q.topic].label}</span>
-                <span className="meta">{q.prompt}</span>
-              </span>
-              <button
-                type="button"
-                className="link-btn"
-                onClick={() =>
-                  update((s) => ({ ...s, flagged: s.flagged.filter((id) => id !== q.id) }))
-                }
-              >
-                Remove
-              </button>
-            </div>
-          ))}
-        </div>
+        <details className="more-group">
+          <summary>Flagged questions ({flagged.length})</summary>
+          <div className="body">
+            {/* The row used to show the topic and the prompt. Most Java
+                questions share the prompt "What does this Java code print?",
+                so every row read the same and none could be told apart. The
+                subtopic is what actually differs. */}
+            {flagged.map((q) => (
+              <div key={q.id} className="tile flat">
+                <span className="grow">
+                  <span className="name">{q.subtopic}</span>
+                  <span className="meta">{TOPIC_META[q.topic].label}</span>
+                </span>
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() =>
+                    update((s) => ({ ...s, flagged: s.flagged.filter((id) => id !== q.id) }))
+                  }
+                >
+                  Remove
+                </button>
+              </div>
+            ))}
+          </div>
+        </details>
       ) : null}
 
-      <div className="card stack-s">
-        <h2 className="section" style={{ marginTop: 0 }}>
-          Start fresh
-        </h2>
-        <p className="sub">This deletes every answer, mistake and flag on this phone.</p>
-        {confirmReset ? (
-          <>
-            <p className="notice bad">This cannot be undone.</p>
+      {isInstalled() ? null : (
+        <details className="more-group">
+          <summary>Put it on your home screen</summary>
+          <div className="body">
+            <p className="sub" style={{ margin: 0 }}>
+              Then it opens like a normal app, with no address bar, and it works with no
+              internet.
+            </p>
+            <ol className="sub steps">
+              <li>
+                Open this page in <b>Safari</b> on iPhone, or <b>Chrome</b> on Android.
+              </li>
+              <li>
+                Tap the <b>Share</b> button on iPhone, or the <b>three dots</b> menu on
+                Android.
+              </li>
+              <li>
+                Choose <b>Add to Home Screen</b>.
+              </li>
+              <li>Open the app from the new icon.</li>
+            </ol>
+          </div>
+        </details>
+      )}
+
+      <details className="more-group">
+        <summary>About this app</summary>
+        <div className="body">
+          <p className="sub" style={{ margin: 0 }}>
+            A practice app for the KSHRD 15th Generation written test. It works with no
+            internet, no account and no sign-in. Every question and answer ships inside the
+            app.
+          </p>
+        </div>
+      </details>
+
+      {/* Closed, and last. It was a card the same size and colour as "Save a
+          backup", one scroll above it. */}
+      <details className="more-group">
+        <summary>Delete my progress</summary>
+        <div className="body">
+          <p className="sub" style={{ margin: 0 }}>
+            This deletes every answer, mistake and flag on this phone.
+          </p>
+          {confirmReset ? (
+            <>
+              <p className="notice bad">This cannot be undone.</p>
+              <button
+                className="btn btn-danger"
+                type="button"
+                onClick={() => {
+                  resetAll()
+                  setConfirmReset(false)
+                  setNote({ kind: 'ok', text: 'Progress deleted.' })
+                }}
+              >
+                Yes, delete my progress
+              </button>
+              <button
+                className="btn btn-secondary"
+                type="button"
+                onClick={() => setConfirmReset(false)}
+              >
+                Keep my progress
+              </button>
+            </>
+          ) : (
             <button
               className="btn btn-danger"
               type="button"
-              onClick={() => {
-                resetAll()
-                setConfirmReset(false)
-                setNote({ kind: 'ok', text: 'Progress deleted.' })
-              }}
+              onClick={() => setConfirmReset(true)}
             >
-              Yes, delete my progress
+              Delete my progress
             </button>
-            <button
-              className="btn btn-secondary"
-              type="button"
-              onClick={() => setConfirmReset(false)}
-            >
-              Keep my progress
-            </button>
-          </>
-        ) : (
-          <button
-            className="btn btn-secondary"
-            type="button"
-            onClick={() => setConfirmReset(true)}
-          >
-            Delete my progress
-          </button>
-        )}
-      </div>
-
-      {isInstalled() ? null : (
-        <div className="card stack-s">
-          <h2 className="section" style={{ marginTop: 0 }}>
-            Put it on your home screen
-          </h2>
-          <p className="sub">
-            Then it opens like a normal app, with no address bar, and it works with no
-            internet.
-          </p>
-          <ol className="sub steps">
-            <li>
-              Open this page in <b>Safari</b> on iPhone, or <b>Chrome</b> on Android.
-            </li>
-            <li>
-              Tap the <b>Share</b> button on iPhone, or the <b>three dots</b> menu on
-              Android.
-            </li>
-            <li>
-              Choose <b>Add to Home Screen</b>.
-            </li>
-            <li>Open the app from the new icon.</li>
-          </ol>
+          )}
         </div>
-      )}
-
-      <div className="card stack-s">
-        <h2 className="section" style={{ marginTop: 0 }}>
-          About
-        </h2>
-        <p className="sub">
-          A practice app for the KSHRD 15th Generation written test. It works with no
-          internet, no account and no sign-in. Every question and answer ships inside the
-          app.
-        </p>
-      </div>
+      </details>
     </div>
   )
 }

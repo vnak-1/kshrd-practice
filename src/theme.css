@@ -764,3 +764,142 @@ a.chip {
     scroll-behavior: auto !important;
   }
 }
+
+/* ----------------------------------------- 16. home and more layout
+   The home page used to be eight blocks of the same size and colour,
+   stacked, so the only way to find anything was to scroll and read.
+   Two changes fix most of it: ONE next action instead of two that
+   compete, and the small destinations side by side instead of in a
+   column.                                                            */
+
+/* The day count and streak sit under the title, not beside it. Beside
+   it, the streak chip squeezed "Saturday, 19 December 2026" onto two
+   lines on a 375px phone. */
+.headline-meta {
+  margin-top: 2px;
+  gap: 10px;
+}
+
+/* A quiet alternative under the main action: "or start 10 new". It is
+   a button, not a link, because it opens the confirm step. */
+.link-btn.centred {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 2px 0 0;
+}
+
+/* Progress without the big card around it. The day count moved into
+   the header, so this is the only number left that changes daily. */
+.strip {
+  padding: 2px 2px 0;
+}
+
+/* Two across. At 375px each cell is about 167px wide, which holds
+   "Mock exam" and a short line under it without wrapping badly. */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gtile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  min-height: 82px;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.gtile .gname {
+  font-weight: 650;
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+
+.gtile .gmeta {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Tabular figures so 7 and 13 sit at the same width and the tiles do
+   not jiggle as the mistake count changes. */
+.gtile .gnum {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spans both columns, for a tile with no partner on its row. */
+.gtile.wide {
+  grid-column: 1 / -1;
+  min-height: 64px;
+}
+
+/* Only the mistakes tile, and only when there is something in it. */
+.gtile.alert {
+  border-color: var(--bad-line);
+}
+.gtile.alert .gnum {
+  color: var(--bad);
+}
+
+/* --- the More page ------------------------------------------------
+   Same illness: every section was a card of the same weight, so the
+   one dangerous button looked like the one you press every day. The
+   rare and the risky now live inside <details>, closed. */
+
+.more-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 650;
+  list-style: none;
+}
+.more-group > summary::-webkit-details-marker {
+  display: none;
+}
+/* Flex, not float: a floated ::after lands straight after the text on a
+   short line instead of at the right edge, which read as part of the
+   label ("Delete my progress+"). */
+.more-group > summary::after {
+  content: '+';
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+.more-group[open] > summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.more-group[open] > summary::after {
+  content: '\2212';
+}
+.more-group > .body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  background: var(--card);
+}
