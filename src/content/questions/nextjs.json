@@ -714,7 +714,7 @@
       {
         "text": "Middleware that runs before every request",
         "correct": false,
-        "why": "That is middleware.ts, a separate feature."
+        "why": "That is middleware, a separate feature. Its file is middleware.ts, renamed proxy.ts in Next.js 16, where the old name still works but is deprecated."
       }
     ],
     "hint": "\"use client\" marks a boundary one way. What does \"use server\" mark?"

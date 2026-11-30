@@ -668,9 +668,9 @@
         "why": "That is the size of the fall, not a percent. It still has to be compared with the starting value."
       },
       {
-        "text": "17%",
+        "text": "18%",
         "correct": false,
-        "why": "This divides by the NEW value. Percent change is always measured against where you started."
+        "why": "This divides by the NEW value: 12 / 68 is 17.6%, which rounds to 18. Percent change is always measured against where you started."
       },
       {
         "text": "85%",

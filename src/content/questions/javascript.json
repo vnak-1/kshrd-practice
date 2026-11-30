@@ -893,7 +893,7 @@
       {
         "text": "[ 9, 10, 1 ]",
         "correct": false,
-        "why": "This sorts by the LAST digit of each number: 9, then 0 of 10, then 1. Nothing in JavaScript sorts that way.",
+        "why": "That is the right answer turned round, which is text order going DOWN: \"9\", then \"10\", then \"1\". A plain sort() goes up. You would need sort().reverse() for this.",
         "match": "[ 9, 10, 1 ]"
       }
     ],

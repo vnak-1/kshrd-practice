@@ -937,7 +937,7 @@
       {
         "text": "An error, ORDER BY cannot use an alias",
         "correct": false,
-        "why": "ORDER BY runs last, after the names are known, so it CAN use an alias. WHERE runs earlier and cannot."
+        "why": "ORDER BY runs after SELECT, so the alias already has its name by then and it CAN be used. WHERE runs before SELECT and cannot."
       }
     ],
     "hint": "ORDER BY runs after SELECT. Does it know the new name by then?"

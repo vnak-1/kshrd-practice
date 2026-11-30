@@ -283,7 +283,7 @@
         },
         {
           "kind": "p",
-          "text": "Constructors run from the top of the family down. The parent's constructor finishes before the child's body starts, so a child is never built on an unfinished parent. super(...) must be the FIRST line if you write it. this(...) calls another constructor in the same class, and it must be first too, so you can never have both."
+          "text": "Constructors run from the top of the family down. The parent is finished before the child body starts, so a child is never built on an unfinished parent. Answer the classic rule in an exam: super(...) or this(...) must be the FIRST line. Java 25 relaxed it, letting a few lines that do not touch the new object come first. Either way you may write only one of the two."
         },
         {
           "kind": "p",

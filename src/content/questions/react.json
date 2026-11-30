@@ -971,9 +971,9 @@
         "why": "HTML forgives this, JSX does not. JSX becomes JavaScript, so every tag has to be closed."
       },
       {
-        "text": "<img src=\"a.png\"></img >",
+        "text": "<img src=a.png />",
         "correct": false,
-        "why": "The space before the final bracket is not allowed. A self-closing slash is the normal way."
+        "why": "An attribute value must be a quoted string or a brace expression. Bare a.png is neither, so this will not parse at all."
       },
       {
         "text": "[img src=\"a.png\"]",
@@ -1045,7 +1045,7 @@
       {
         "text": "<!-- like this -->",
         "correct": false,
-        "why": "That is the HTML comment. In JSX it is treated as text and gets shown on the page."
+        "why": "That is the HTML comment. JSX will not parse it at all, so the build fails. The other two wrong answers DO show on the page; this one stops the file compiling."
       },
       {
         "text": "// like this",

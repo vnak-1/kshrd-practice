@@ -1334,7 +1334,7 @@
       {
         "text": "int arg then no arg",
         "correct": false,
-        "why": "this() must be the FIRST line of a constructor, so the other one always finishes before the rest of this body."
+        "why": "this() hands control to the other constructor at the point it is called, and that one runs to the end before any line below it. So the no-arg print always comes first."
       },
       {
         "text": "int arg only",
@@ -1540,7 +1540,7 @@
       {
         "text": "It does not compile",
         "correct": false,
-        "why": "A return inside finally is legal Java and javac says nothing at all about it. That silence is what makes this bug so easy to hide."
+        "why": "A return inside finally is legal Java. Plain javac compiles it without a word, and only javac -Xlint:finally warns that the finally clause cannot complete normally. That default silence is what makes this bug so easy to hide."
       },
       {
         "text": "It prints 1 then 2",

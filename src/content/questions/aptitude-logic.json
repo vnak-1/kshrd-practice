@@ -597,7 +597,7 @@
       {
         "text": "15",
         "correct": false,
-        "why": "This takes away 5, copying the last gap. Each gap is itself halved, so the next gap is 10, not 5."
+        "why": "This takes 5 away. The gaps are 80, 40, 20, and each one is half the one before, so the next step down is 10, not 5."
       },
       {
         "text": "5",

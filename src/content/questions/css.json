@@ -209,7 +209,7 @@
     "prompt": "What colour is the paragraph?",
     "code": {
       "lang": "html",
-      "source": "<style>\n.a { color: green; }\n#x { color: blue; }\n</style>\n<p id=\"x\" class=\"a\">hi</p>"
+      "source": "<style>\n#x { color: blue; }\n.a { color: green; }\n</style>\n<p id=\"x\" class=\"a\">hi</p>"
     },
     "verify": {
       "runner": "node",
@@ -224,7 +224,7 @@
       {
         "text": "green",
         "correct": false,
-        "why": "This picks the rule written last. Order only decides a tie, and these two are not tied."
+        "why": "This picks the rule written last. Order only decides a tie, and an id against a class is not a tie, so the id wins however they are ordered."
       },
       {
         "text": "black",
@@ -536,7 +536,7 @@
       {
         "text": "red",
         "correct": false,
-        "why": "The class rule loses. An inline style is more specific than any selector, whatever the stylesheet says."
+        "why": "The class rule loses. An inline style beats every NORMAL rule in a stylesheet, ids included. Only a stylesheet rule marked !important can still beat it."
       },
       {
         "text": "black",
@@ -706,7 +706,7 @@
       {
         "text": "0",
         "correct": false,
-        "why": "This assumes counting starts at 0, which would make the first item even. CSS counts from 1."
+        "why": "Something does match. even picks positions 2 and 4, and both exist here. Counting from 0 instead would pick two items as well, so it could never give 0 either."
       }
     ],
     "hint": "Does CSS start counting at 0 or at 1?"
