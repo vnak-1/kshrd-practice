@@ -531,7 +531,7 @@
       {
         "text": "green",
         "correct": true,
-        "why": "A style written on the element itself beats any selector in a stylesheet. It sits above classes and even above ids."
+        "why": "A style written on the element itself beats every NORMAL rule in a stylesheet, classes and ids alike. The one thing that still beats it is a stylesheet rule marked !important, which is the next question."
       },
       {
         "text": "red",

@@ -1025,7 +1025,7 @@
         "match": "undefined 2"
       }
     ],
-    "hint": "Defaults and ?? follow the same rule."
+    "hint": "A default fills in for a MISSING value. Is null missing, or is it a real value?"
   },
   {
     "section": "technical",

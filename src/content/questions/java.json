@@ -1369,7 +1369,7 @@
         "text": "parent then child",
         "match": "parent\nchild",
         "correct": true,
-        "why": "Java puts a hidden super() at the top of every constructor. The parent is always built before the child body runs."
+        "why": "Java puts a hidden super() at the top of any constructor that does not start with this() or super() itself. So Parent() runs first and the parent is always finished before the child body starts."
       },
       {
         "text": "child then parent",

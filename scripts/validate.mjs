@@ -154,6 +154,16 @@ function checkQuestion(file, index, q) {
     }
   }
 
+  // A data interpretation question IS its table. One shipped without one
+  // (apt-table-column-total, "What did all three shops sell together in
+  // March?") and nothing noticed: the python runner carries its own copy of
+  // the numbers, so it still proved the answer while the reader on screen had
+  // nothing to read. The runner can only check the answer, never that the
+  // question can be asked.
+  if (q.subtopic === 'Data interpretation' && q.code === undefined) {
+    fail(where, 'a Data interpretation question must carry its table in code')
+  }
+
   checkOptions(where, q)
   checkVerify(where, q)
 }

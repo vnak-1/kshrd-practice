@@ -983,7 +983,7 @@
       {
         "text": "From the params prop the page is given",
         "correct": true,
-        "why": "Next.js hands the page a params object holding the bracketed parts of the address, so /blog/hello arrives as a slug of \"hello\"."
+        "why": "Next.js hands the page a params prop holding the bracketed parts of the address. In current Next.js params is a PROMISE, so the page is async and you write const { slug } = await params. /blog/hello then gives a slug of \"hello\"."
       },
       {
         "text": "By reading window.location in the component",

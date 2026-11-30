@@ -395,6 +395,10 @@
     "subtopic": "Data interpretation",
     "difficulty": 2,
     "prompt": "What did all three shops sell together in March?",
+    "code": {
+      "lang": "table",
+      "source": "Shop  Jan  Feb  Mar\nA      40   55   45\nB      60   50   70\nC      30   42   35"
+    },
     "options": [
       {
         "text": "150",
