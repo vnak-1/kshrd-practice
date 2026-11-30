@@ -265,7 +265,7 @@
         },
         {
           "kind": "p",
-          "text": "Numbers next. JavaScript has one number type for everything, whole or not, so dividing does not cut the decimals off the way Java does."
+          "text": "Numbers next. JavaScript has one number type for ordinary maths, whole or not, so dividing does not cut the decimals off the way Java does. There is a second type, BigInt, written 10n, but only for whole numbers too big for the first one."
         },
         {
           "kind": "code",
