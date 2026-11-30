@@ -946,5 +946,264 @@
       "runner": "review",
       "reviewed": true
     }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-self-closing-tag",
+    "subtopic": "JSX rules",
+    "difficulty": 1,
+    "prompt": "Which line is valid JSX?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "<img src=\"a.png\" />",
+        "correct": true,
+        "why": "Every JSX tag must be closed. A tag with no children closes itself with a slash before the closing bracket."
+      },
+      {
+        "text": "<img src=\"a.png\">",
+        "correct": false,
+        "why": "HTML forgives this, JSX does not. JSX becomes JavaScript, so every tag has to be closed."
+      },
+      {
+        "text": "<img src=\"a.png\"></img >",
+        "correct": false,
+        "why": "The space before the final bracket is not allowed. A self-closing slash is the normal way."
+      },
+      {
+        "text": "[img src=\"a.png\"]",
+        "correct": false,
+        "why": "JSX uses angle brackets, the same as HTML. Square brackets mean an array in JavaScript."
+      }
+    ],
+    "hint": "HTML lets you leave some tags open. JSX never does.",
+    "codeOptions": true
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-style-takes-an-object",
+    "subtopic": "JSX rules",
+    "difficulty": 1,
+    "prompt": "Why are there two sets of braces in style={{ color: \"red\" }}?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "The outer braces hold JavaScript, the inner ones are the object",
+        "correct": true,
+        "why": "In JSX, braces mean \"JavaScript goes here\". The value you pass is an object of CSS properties, and an object is written with its own braces. So you see two."
+      },
+      {
+        "text": "React needs doubled braces for every attribute",
+        "correct": false,
+        "why": "No other attribute needs them. className=\"big\" takes a plain string with no braces at all."
+      },
+      {
+        "text": "The inner braces escape the quote marks",
+        "correct": false,
+        "why": "Quotes need no escaping inside JSX braces. The inner braces are an object."
+      },
+      {
+        "text": "One set is for CSS and one is for JSX",
+        "correct": false,
+        "why": "There is no \"CSS brace\" in JSX. Both pairs are ordinary JavaScript punctuation."
+      }
+    ],
+    "hint": "Count them separately. What does each pair do on its own?",
+    "code": {
+      "lang": "jsx",
+      "source": "<p style={{ color: \"red\" }}>Hi</p>"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-jsx-comment-syntax",
+    "subtopic": "JSX rules",
+    "difficulty": 1,
+    "prompt": "How do you write a comment inside JSX?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "{/* like this */}",
+        "correct": true,
+        "why": "A JSX comment is a JavaScript comment put inside JSX braces. Without the braces the characters would be shown on the page as text."
+      },
+      {
+        "text": "<!-- like this -->",
+        "correct": false,
+        "why": "That is the HTML comment. In JSX it is treated as text and gets shown on the page."
+      },
+      {
+        "text": "// like this",
+        "correct": false,
+        "why": "This works in plain JavaScript, but inside JSX it is just text, so the reader sees it."
+      },
+      {
+        "text": "/* like this */",
+        "correct": false,
+        "why": "Correct JavaScript, but it still needs braces around it to be read as JavaScript."
+      }
+    ],
+    "hint": "Braces are how you get JavaScript into JSX. A comment is JavaScript.",
+    "codeOptions": true
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-usestate-comes-from-react",
+    "subtopic": "useState",
+    "difficulty": 1,
+    "prompt": "Where does useState come from?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "import { useState } from \"react\"",
+        "correct": true,
+        "why": "useState is a named export of the react package. The braces in the import are what pick one named thing out of a package."
+      },
+      {
+        "text": "import useState from \"react\"",
+        "correct": false,
+        "why": "With no braces this asks for the DEFAULT export, which is not useState. The braces matter."
+      },
+      {
+        "text": "import { useState } from \"react-dom\"",
+        "correct": false,
+        "why": "react-dom is the part that puts React on a web page. The hooks live in react itself."
+      },
+      {
+        "text": "It is global, so no import is needed",
+        "correct": false,
+        "why": "React adds nothing to the global scope. Every hook you use must be imported."
+      }
+    ],
+    "hint": "Is it the one main thing in the package, or one of many?"
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-component-is-a-function",
+    "subtopic": "Components",
+    "difficulty": 1,
+    "prompt": "What is a React component, in the simplest terms?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "A function that returns JSX",
+        "correct": true,
+        "why": "That is the whole idea. You call the function by writing it as a tag, and what it returns is what gets shown."
+      },
+      {
+        "text": "A function that returns a string of HTML",
+        "correct": false,
+        "why": "It returns JSX, which React turns into real elements. It is not text that gets pasted in."
+      },
+      {
+        "text": "A class that must extend React.Component",
+        "correct": false,
+        "why": "That was the old way and still works, but a plain function is the normal way now."
+      },
+      {
+        "text": "A file in the components folder",
+        "correct": false,
+        "why": "Folders are only tidiness. React does not care where the function lives."
+      }
+    ],
+    "hint": "Think about what you write, and what comes back out."
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-htmlfor-not-for",
+    "subtopic": "JSX rules",
+    "difficulty": 1,
+    "prompt": "Which attribute joins a <label> to an input in JSX?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "htmlFor",
+        "correct": true,
+        "why": "\"for\" is a JavaScript keyword, the one that starts a loop, so JSX cannot use it as a name. React renamed it htmlFor, the same trick as class becoming className."
+      },
+      {
+        "text": "for",
+        "correct": false,
+        "why": "This is the HTML name. It clashes with the for loop keyword, so JSX cannot accept it."
+      },
+      {
+        "text": "labelFor",
+        "correct": false,
+        "why": "Not a React attribute. Nothing in JSX is called this."
+      },
+      {
+        "text": "forId",
+        "correct": false,
+        "why": "Made up. The value IS an id, but the attribute is not named after it."
+      }
+    ],
+    "hint": "Two HTML attribute names are already JavaScript keywords. This is the other one.",
+    "codeOptions": true
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-props-arrive-as-one-object",
+    "subtopic": "Props",
+    "difficulty": 1,
+    "prompt": "A component is used as <Card title=\"Hi\" wide />. What does the function receive?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "One object: { title: \"Hi\", wide: true }",
+        "correct": true,
+        "why": "All the props arrive together as a single object, usually called props. A prop written with no value, like wide, comes in as true."
+      },
+      {
+        "text": "Two separate arguments: \"Hi\" and true",
+        "correct": false,
+        "why": "A component is always called with ONE argument. That is why you can destructure it."
+      },
+      {
+        "text": "An array: [\"Hi\", true]",
+        "correct": false,
+        "why": "Props are looked up by name, not by position, so they come as an object, not a list."
+      },
+      {
+        "text": "Nothing. Props are read with a hook",
+        "correct": false,
+        "why": "There is no hook for props. They are the function's argument."
+      }
+    ],
+    "hint": "How many arguments does React pass to your function?"
   }
 ]

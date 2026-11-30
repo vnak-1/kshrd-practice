@@ -790,5 +790,393 @@
       }
     ],
     "hint": "Last of WHICH type? Does the span count?"
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "syntax",
+    "id": "css-class-selector-dot",
+    "subtopic": "Selector syntax",
+    "difficulty": 1,
+    "prompt": "Which selector picks the paragraph with class=\"box\"?",
+    "code": {
+      "lang": "html",
+      "source": "<p class=\"box\">one</p>\n<p>two</p>"
+    },
+    "options": [
+      {
+        "text": ".box",
+        "correct": true,
+        "why": "A full stop in front of a name means \"the element with this CLASS\". The name after the dot is the class name."
+      },
+      {
+        "text": "#box",
+        "correct": false,
+        "why": "A hash is for an ID, not a class. This markup has no id at all."
+      },
+      {
+        "text": "box",
+        "correct": false,
+        "why": "With no symbol in front, CSS looks for a TAG called box. No such tag exists here."
+      },
+      {
+        "text": "*box",
+        "correct": false,
+        "why": "That is not valid CSS. The star means \"everything\" and cannot be joined to a name like this."
+      }
+    ],
+    "hint": "One symbol is for classes and a different one is for ids.",
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<p class=\"box\">one</p>\n<p>two</p>`)\nconst { document } = dom.window\nconst target = document.querySelector('.box')\nconst tries = [\".box\", \"#box\", \"box\", \"*box\"]\nconst ok = tries.filter((s) => {\n  try {\n    const r = document.querySelectorAll(s)\n    return r.length === 1 && r[0] === target\n  } catch {\n    return false\n  }\n})\nconsole.log(ok.length === 1 ? ok[0] : 'NOT UNIQUE')\n"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "syntax",
+    "id": "css-id-selector-hash",
+    "subtopic": "Selector syntax",
+    "difficulty": 1,
+    "prompt": "Which selector picks the paragraph with id=\"main\"?",
+    "code": {
+      "lang": "html",
+      "source": "<p id=\"main\">one</p>\n<p>two</p>"
+    },
+    "options": [
+      {
+        "text": "#main",
+        "correct": true,
+        "why": "A hash in front of a name means \"the element with this ID\". An id is meant to be used once per page."
+      },
+      {
+        "text": ".main",
+        "correct": false,
+        "why": "A full stop is for a CLASS. This paragraph has an id, not a class."
+      },
+      {
+        "text": "main",
+        "correct": false,
+        "why": "With no symbol, CSS looks for a TAG called main. There is a real <main> tag in HTML, but this markup has none."
+      },
+      {
+        "text": "@main",
+        "correct": false,
+        "why": "The at sign starts a rule such as @media. It never picks an element."
+      }
+    ],
+    "hint": "Think about which symbol you also see in a web address for a section.",
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<p id=\"main\">one</p>\n<p>two</p>`)\nconst { document } = dom.window\nconst target = document.querySelector('#main')\nconst tries = [\"#main\", \".main\", \"main\", \"@main\"]\nconst ok = tries.filter((s) => {\n  try {\n    const r = document.querySelectorAll(s)\n    return r.length === 1 && r[0] === target\n  } catch {\n    return false\n  }\n})\nconsole.log(ok.length === 1 ? ok[0] : 'NOT UNIQUE')\n"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "syntax",
+    "id": "css-tag-selector-plain-name",
+    "subtopic": "Selector syntax",
+    "difficulty": 1,
+    "prompt": "Which selector picks EVERY paragraph on the page?",
+    "code": {
+      "lang": "html",
+      "source": "<p>only one</p>"
+    },
+    "options": [
+      {
+        "text": "p",
+        "correct": true,
+        "why": "Writing a tag name on its own picks every element of that kind. No symbol is needed."
+      },
+      {
+        "text": ".p",
+        "correct": false,
+        "why": "The dot makes CSS look for class=\"p\". That is not the same as the p tag."
+      },
+      {
+        "text": "#p",
+        "correct": false,
+        "why": "The hash makes CSS look for id=\"p\". Again, not the tag."
+      },
+      {
+        "text": "<p>",
+        "correct": false,
+        "why": "Angle brackets belong in HTML, never in a CSS selector."
+      }
+    ],
+    "hint": "A tag name needs no decoration at all.",
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<p>only one</p>`)\nconst { document } = dom.window\nconst target = document.querySelector('p')\nconst tries = [\"p\", \".p\", \"#p\", \"<p>\"]\nconst ok = tries.filter((s) => {\n  try {\n    const r = document.querySelectorAll(s)\n    return r.length === 1 && r[0] === target\n  } catch {\n    return false\n  }\n})\nconsole.log(ok.length === 1 ? ok[0] : 'NOT UNIQUE')\n"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-color-sets-the-text",
+    "subtopic": "Properties",
+    "difficulty": 1,
+    "prompt": "What colour is the TEXT?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\np { color: blue; }\n</style>\n<p>hello</p>"
+    },
+    "options": [
+      {
+        "text": "blue",
+        "correct": true,
+        "why": "The color property sets the colour of the text itself. It does not touch the background."
+      },
+      {
+        "text": "black",
+        "correct": false,
+        "why": "Black is the default, but a rule here changes it."
+      },
+      {
+        "text": "red",
+        "correct": false,
+        "why": "No rule here asks for red."
+      },
+      {
+        "text": "yellow",
+        "correct": false,
+        "why": "No rule here asks for yellow."
+      }
+    ],
+    "hint": "The property is called color. What does it colour?",
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\np { color: blue; }\n</style>\n<p>hello</p>`)\nconst { document } = dom.window\nconst NAMES = {\n  'rgb(255, 0, 0)': 'red',\n  'rgb(0, 128, 0)': 'green',\n  'rgb(0, 0, 255)': 'blue',\n  'rgb(255, 255, 0)': 'yellow',\n}\nconst c = dom.window.getComputedStyle(\n  document.querySelector('p')).color\nconsole.log(NAMES[c] ?? c)\n"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-background-color-property",
+    "subtopic": "Properties",
+    "difficulty": 1,
+    "prompt": "What is the paragraph's BACKGROUND colour?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\np { background-color: yellow; }\n</style>\n<p>hello</p>"
+    },
+    "options": [
+      {
+        "text": "yellow",
+        "correct": true,
+        "why": "background-color fills the box behind the text. The text itself keeps its own colour, set by the color property."
+      },
+      {
+        "text": "black",
+        "correct": false,
+        "why": "The rule sets a background, so it is not left at the default."
+      },
+      {
+        "text": "blue",
+        "correct": false,
+        "why": "No rule here asks for blue."
+      },
+      {
+        "text": "red",
+        "correct": false,
+        "why": "No rule here asks for red."
+      }
+    ],
+    "hint": "Two different properties: one for the letters, one for behind them.",
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\np { background-color: yellow; }\n</style>\n<p>hello</p>`)\nconst { document } = dom.window\nconst NAMES = {\n  'rgb(255, 0, 0)': 'red',\n  'rgb(0, 128, 0)': 'green',\n  'rgb(0, 0, 255)': 'blue',\n  'rgb(255, 255, 0)': 'yellow',\n}\nconst c = dom.window.getComputedStyle(\n  document.querySelector('p')).backgroundColor\nconsole.log(NAMES[c] ?? c)\n"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-text-align-center",
+    "subtopic": "Properties",
+    "difficulty": 1,
+    "prompt": "What does text-align: center do to the paragraph?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\np { text-align: center; }\n</style>\n<p>hello</p>"
+    },
+    "options": [
+      {
+        "text": "center",
+        "correct": true,
+        "why": "text-align moves the text INSIDE its box. The box itself does not move."
+      },
+      {
+        "text": "left",
+        "correct": false,
+        "why": "Left is the usual default, but the rule changes it."
+      },
+      {
+        "text": "right",
+        "correct": false,
+        "why": "No rule here asks for right."
+      },
+      {
+        "text": "justify",
+        "correct": false,
+        "why": "justify stretches lines to both edges. That is a different value."
+      }
+    ],
+    "hint": "Read the value in the rule.",
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\np { text-align: center; }\n</style>\n<p>hello</p>`)\nconst { document } = dom.window\nconsole.log(dom.window.getComputedStyle(\n  document.querySelector('p')).textAlign)\n"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-padding-value",
+    "subtopic": "The box model",
+    "difficulty": 1,
+    "prompt": "How much padding is on the top of the paragraph?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\np { padding: 12px; }\n</style>\n<p>hello</p>"
+    },
+    "options": [
+      {
+        "text": "12px",
+        "correct": true,
+        "why": "One value in the padding shorthand applies to all four sides, so the top gets 12px like the rest."
+      },
+      {
+        "text": "0px",
+        "correct": false,
+        "why": "A rule sets padding, so it is not left at nothing."
+      },
+      {
+        "text": "3px",
+        "correct": false,
+        "why": "This divides the 12 between four sides. A single value is given to EACH side, not shared out."
+      },
+      {
+        "text": "48px",
+        "correct": false,
+        "why": "This multiplies by four sides. One value means each side gets that amount."
+      }
+    ],
+    "hint": "One value, four sides. Shared out, or given to each?",
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\np { padding: 12px; }\n</style>\n<p>hello</p>`)\nconst { document } = dom.window\nconsole.log(dom.window.getComputedStyle(\n  document.querySelector('p')).paddingTop)\n"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "concept",
+    "id": "css-padding-vs-margin",
+    "subtopic": "The box model",
+    "difficulty": 1,
+    "prompt": "What is the difference between padding and margin?",
+    "options": [
+      {
+        "text": "Padding is the space INSIDE the border; margin is the space outside it",
+        "correct": true,
+        "why": "Padding pushes the content away from the border, so a background colour covers it. Margin pushes other elements away and stays see-through."
+      },
+      {
+        "text": "Margin is inside and padding is outside",
+        "correct": false,
+        "why": "This is the right idea with the two words swapped. Padding is the inner one."
+      },
+      {
+        "text": "They are two names for the same space",
+        "correct": false,
+        "why": "They sit on opposite sides of the border and behave differently, so swapping one for the other changes the look."
+      },
+      {
+        "text": "Padding is for text and margin is for images",
+        "correct": false,
+        "why": "Both apply to any element. What differs is WHERE the space goes, not what is inside."
+      }
+    ],
+    "hint": "Which one gets covered by the background colour?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "concept",
+    "id": "css-comment-syntax",
+    "subtopic": "Writing CSS",
+    "difficulty": 1,
+    "prompt": "How do you write a comment in CSS?",
+    "options": [
+      {
+        "text": "/* like this */",
+        "correct": true,
+        "why": "CSS has only this one comment style, and it can run over several lines. The browser skips everything between the marks."
+      },
+      {
+        "text": "// like this",
+        "correct": false,
+        "why": "Two slashes work in JavaScript, not in CSS. The rest of the line would be treated as broken CSS."
+      },
+      {
+        "text": "<!-- like this -->",
+        "correct": false,
+        "why": "That is an HTML comment. It belongs in the markup, not inside a style rule."
+      },
+      {
+        "text": "# like this",
+        "correct": false,
+        "why": "A hash in CSS starts an ID selector, so this would be read as a rule, not a comment."
+      }
+    ],
+    "hint": "Not the same as the one you use in JavaScript.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "concept",
+    "id": "css-declaration-parts",
+    "subtopic": "Writing CSS",
+    "difficulty": 1,
+    "prompt": "In the rule  p { color: red; }  what is \"color\"?",
+    "options": [
+      {
+        "text": "The property, the thing being changed",
+        "correct": true,
+        "why": "A declaration is a property and a value joined by a colon: the property names what to change, and the value says what to change it to."
+      },
+      {
+        "text": "The value",
+        "correct": false,
+        "why": "red is the value. color is the name of what red is being applied to."
+      },
+      {
+        "text": "The selector",
+        "correct": false,
+        "why": "p is the selector. It decides WHICH elements the rule applies to."
+      },
+      {
+        "text": "The class name",
+        "correct": false,
+        "why": "There is no class here. A class in a selector would start with a dot."
+      }
+    ],
+    "hint": "Three parts: which elements, what to change, what to change it to.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]

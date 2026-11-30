@@ -590,5 +590,221 @@
       }
     ],
     "hint": "How does data-user-id get written in JavaScript?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "concept",
+    "id": "html-anchor-makes-a-link",
+    "subtopic": "Common tags",
+    "difficulty": 1,
+    "prompt": "Which tag makes a link to another page?",
+    "options": [
+      {
+        "text": "<a>",
+        "correct": true,
+        "why": "The a tag, short for anchor, makes a link. The address goes in its href attribute."
+      },
+      {
+        "text": "<link>",
+        "correct": false,
+        "why": "link does join a page to a file, but it goes in the head and is used for things like stylesheets. It is not a link the user can click."
+      },
+      {
+        "text": "<href>",
+        "correct": false,
+        "why": "href is an ATTRIBUTE that goes on the a tag. It is not a tag of its own."
+      },
+      {
+        "text": "<url>",
+        "correct": false,
+        "why": "There is no url tag in HTML."
+      }
+    ],
+    "hint": "The tag name is one letter long.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "concept",
+    "id": "html-img-needs-src",
+    "subtopic": "Common tags",
+    "difficulty": 1,
+    "prompt": "Which attribute tells an <img> which file to show?",
+    "options": [
+      {
+        "text": "src",
+        "correct": true,
+        "why": "src, short for source, holds the path to the image file. Without it the browser has nothing to fetch."
+      },
+      {
+        "text": "href",
+        "correct": false,
+        "why": "href is for links and stylesheets. An image uses src."
+      },
+      {
+        "text": "alt",
+        "correct": false,
+        "why": "alt holds the text shown or read aloud when the image cannot be seen. It is important, but it does not point at the file."
+      },
+      {
+        "text": "file",
+        "correct": false,
+        "why": "There is no file attribute on an img tag."
+      }
+    ],
+    "hint": "Short for \"source\".",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "concept",
+    "id": "html-ol-vs-ul",
+    "subtopic": "Lists",
+    "difficulty": 1,
+    "prompt": "What is the difference between <ol> and <ul>?",
+    "options": [
+      {
+        "text": "ol is numbered, ul is bulleted",
+        "correct": true,
+        "why": "ol is an ordered list, so the browser numbers the items. ul is unordered and marks each item with a bullet. Both hold li items."
+      },
+      {
+        "text": "ol is bulleted, ul is numbered",
+        "correct": false,
+        "why": "The right idea with the two swapped. The o stands for ordered, which is the numbered one."
+      },
+      {
+        "text": "ol is for links, ul is for text",
+        "correct": false,
+        "why": "Neither is about what the items contain. The difference is whether the order matters."
+      },
+      {
+        "text": "They look the same, ol is just older",
+        "correct": false,
+        "why": "They render differently by default, with numbers against bullets."
+      }
+    ],
+    "hint": "What does the \"o\" stand for?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "concept",
+    "id": "html-heading-levels",
+    "subtopic": "Headings",
+    "difficulty": 1,
+    "prompt": "Which heading is the most important on a page?",
+    "options": [
+      {
+        "text": "<h1>",
+        "correct": true,
+        "why": "Headings run from h1 down to h6, with h1 the top level. A page normally has one h1 naming what the page is about."
+      },
+      {
+        "text": "<h6>",
+        "correct": false,
+        "why": "h6 is the SMALLEST and least important. The numbers go the other way round."
+      },
+      {
+        "text": "<head>",
+        "correct": false,
+        "why": "head is the part of the document holding the title and links. It is not a heading on the page."
+      },
+      {
+        "text": "<header>",
+        "correct": false,
+        "why": "header is a region at the top of a page or section. It often CONTAINS a heading, but it is not one."
+      }
+    ],
+    "hint": "Is h1 or h6 the big one?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "concept",
+    "id": "html-br-is-a-line-break",
+    "subtopic": "Common tags",
+    "difficulty": 1,
+    "prompt": "What does <br> do?",
+    "options": [
+      {
+        "text": "Starts a new line inside the same block of text",
+        "correct": true,
+        "why": "It is a line break and nothing more. It has no closing tag, because there is nothing to put inside it."
+      },
+      {
+        "text": "Starts a new paragraph",
+        "correct": false,
+        "why": "That is what <p> is for. A br only moves to the next line and adds no space around it."
+      },
+      {
+        "text": "Draws a horizontal line",
+        "correct": false,
+        "why": "That is <hr>, for a thematic break. The two are easy to mix up."
+      },
+      {
+        "text": "Makes the text bold",
+        "correct": false,
+        "why": "That is <b> or <strong>. br is about layout, not style."
+      }
+    ],
+    "hint": "Two letters, and they stand for \"break\".",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "concept",
+    "id": "html-title-shows-in-tab",
+    "subtopic": "Document structure",
+    "difficulty": 1,
+    "prompt": "Where does the text inside <title> appear?",
+    "options": [
+      {
+        "text": "In the browser tab and in search results",
+        "correct": true,
+        "why": "It names the whole document. It is never drawn on the page itself, which is why a page usually repeats it as an h1."
+      },
+      {
+        "text": "As the biggest heading on the page",
+        "correct": false,
+        "why": "That is h1. The title is not part of what is drawn in the window."
+      },
+      {
+        "text": "Nowhere, it is only a comment",
+        "correct": false,
+        "why": "It is used in several places, and search engines lean on it heavily."
+      },
+      {
+        "text": "As the text of the first paragraph",
+        "correct": false,
+        "why": "Nothing from the head is drawn into the body of the page."
+      }
+    ],
+    "hint": "Look at the top of your browser window.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]

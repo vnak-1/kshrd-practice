@@ -1042,5 +1042,223 @@
       "runner": "review",
       "reviewed": true
     }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-is-built-on-react",
+    "subtopic": "Basics",
+    "difficulty": 1,
+    "prompt": "What is Next.js?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "A framework built on top of React",
+        "correct": true,
+        "why": "You still write React components. Next.js adds the parts React leaves out: routing, server rendering and a build setup."
+      },
+      {
+        "text": "A replacement for React, with its own components",
+        "correct": false,
+        "why": "Next.js has no component system of its own. Everything you write is React."
+      },
+      {
+        "text": "A styling library for React",
+        "correct": false,
+        "why": "Next.js does not style anything. It handles routing, rendering and building."
+      },
+      {
+        "text": "A database for React apps",
+        "correct": false,
+        "why": "Next.js stores no data. You connect any database you like to it."
+      }
+    ],
+    "hint": "Do you stop writing React when you use it?"
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-csr-meaning",
+    "subtopic": "Rendering strategies",
+    "difficulty": 1,
+    "prompt": "What does CSR stand for, and where does the work happen?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "Client-Side Rendering: in the visitor's browser",
+        "correct": true,
+        "why": "The server sends mostly empty HTML plus JavaScript. The browser then runs that JavaScript and builds the page."
+      },
+      {
+        "text": "Cached Server Rendering: on the server, then stored",
+        "correct": false,
+        "why": "There is no strategy by that name. The C in CSR is Client."
+      },
+      {
+        "text": "Client-Side Rendering: on the server, once per build",
+        "correct": false,
+        "why": "Built once at build time is SSG. CSR happens in the browser, every visit."
+      },
+      {
+        "text": "Component Server Rendering: on the server, per request",
+        "correct": false,
+        "why": "Per request on the server is SSR. CSR names the client, not the server."
+      }
+    ],
+    "hint": "The word client means the visitor's browser."
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-folder-name-is-the-url",
+    "subtopic": "Routing",
+    "difficulty": 1,
+    "prompt": "In the App Router, what decides a page's web address?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "The names of the folders it sits in",
+        "correct": true,
+        "why": "Routing is based on folders. app/about/page.tsx becomes /about. You write no route table at all."
+      },
+      {
+        "text": "The name of the page file",
+        "correct": false,
+        "why": "The file is always called page. If the file name set the address, every page would share one."
+      },
+      {
+        "text": "A list of routes in next.config.js",
+        "correct": false,
+        "why": "That file holds build settings. Next.js reads the routes from the folders instead."
+      },
+      {
+        "text": "An export called path inside the page",
+        "correct": false,
+        "why": "There is no such export. Nothing inside the file sets its address."
+      }
+    ],
+    "hint": "Every page file has the same name. So what is left to tell them apart?"
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-link-import-path",
+    "subtopic": "Navigation",
+    "difficulty": 1,
+    "prompt": "Where do you import the Link component from?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "next/link",
+        "correct": true,
+        "why": "Link is built into Next.js, so it comes from the framework itself under the next/ prefix."
+      },
+      {
+        "text": "react-router-dom",
+        "correct": false,
+        "why": "That is a separate routing library for plain React apps. Next.js has its own router."
+      },
+      {
+        "text": "next/navigation",
+        "correct": false,
+        "why": "Close: that path is real, but it holds hooks such as useRouter, not the Link component."
+      },
+      {
+        "text": "next",
+        "correct": false,
+        "why": "The main next package holds config types. The parts you use in a page sit in sub-paths."
+      }
+    ],
+    "hint": "Built-in pieces of Next.js live under one prefix.",
+    "codeOptions": true
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-use-client-goes-first",
+    "subtopic": "Server and client components",
+    "difficulty": 1,
+    "prompt": "Where must \"use client\" be written in a file?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "On the very first line, before any import",
+        "correct": true,
+        "why": "It is a directive, not code. The build tool reads it before anything else, so nothing may come above it."
+      },
+      {
+        "text": "Anywhere in the file, as long as it is at the top level",
+        "correct": false,
+        "why": "Put it after an import and it stops working. It must be the first thing in the file."
+      },
+      {
+        "text": "Inside the component function, as its first line",
+        "correct": false,
+        "why": "That is how \"use strict\" was used long ago. \"use client\" marks a whole FILE, not a function."
+      },
+      {
+        "text": "At the bottom, after the export",
+        "correct": false,
+        "why": "By then the file has already been read. The directive would do nothing."
+      }
+    ],
+    "hint": "It has to be read before anything else in the file."
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-not-found-file",
+    "subtopic": "File conventions",
+    "difficulty": 1,
+    "prompt": "Which file name shows your own 404 page in the App Router?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    },
+    "options": [
+      {
+        "text": "not-found.tsx",
+        "correct": true,
+        "why": "Next.js names files after what they do. This one is shown when a route does not exist, or when your code calls notFound()."
+      },
+      {
+        "text": "404.tsx",
+        "correct": false,
+        "why": "That is the Pages Router name. The App Router uses words instead of the status number."
+      },
+      {
+        "text": "error.tsx",
+        "correct": false,
+        "why": "That one catches a crash in your own code. A missing page is not a crash."
+      },
+      {
+        "text": "missing.tsx",
+        "correct": false,
+        "why": "Not a Next.js file name. Nothing special happens to a file called this."
+      }
+    ],
+    "hint": "The App Router spells out what a file is for.",
+    "codeOptions": true
   }
 ]

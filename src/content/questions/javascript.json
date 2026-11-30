@@ -1325,5 +1325,405 @@
       }
     ],
     "hint": "These two do not return true or false."
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-typeof-string",
+    "subtopic": "typeof",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "console.log(typeof 'hello');"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "console.log(typeof 'hello');\n"
+    },
+    "options": [
+      {
+        "text": "string",
+        "correct": true,
+        "why": "typeof hands back the name of the kind of value, as a lower-case word. A piece of text is a string."
+      },
+      {
+        "text": "text",
+        "correct": false,
+        "why": "JavaScript has no type called text. The word it uses is string."
+      },
+      {
+        "text": "object",
+        "correct": false,
+        "why": "That is what typeof gives for an array or for null. A piece of text is not an object."
+      },
+      {
+        "text": "hello",
+        "correct": false,
+        "why": "That is the value itself. typeof asks what KIND of value it is."
+      }
+    ],
+    "hint": "typeof gives you a word, not the value."
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-array-length-property",
+    "subtopic": "Arrays",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "const a = [10, 20, 30];\nconsole.log(a.length);"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "const a = [10, 20, 30];\nconsole.log(a.length);\n"
+    },
+    "options": [
+      {
+        "text": "3",
+        "correct": true,
+        "why": "length counts the items in the array. There are three, so it is 3."
+      },
+      {
+        "text": "2",
+        "correct": false,
+        "why": "This counts from 0 and stops at the last index. length counts the ITEMS, so it is one more than the last index."
+      },
+      {
+        "text": "30",
+        "correct": false,
+        "why": "That is the last value in the array, not how many there are."
+      },
+      {
+        "text": "60",
+        "correct": false,
+        "why": "This adds the values up. length never looks at what the items are."
+      }
+    ],
+    "hint": "Count the items, not the positions."
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-string-length-property",
+    "subtopic": "Strings",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "const s = 'hello';\nconsole.log(s.length);"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "const s = 'hello';\nconsole.log(s.length);\n"
+    },
+    "options": [
+      {
+        "text": "5",
+        "correct": true,
+        "why": "length on a string counts its characters. h, e, l, l, o is five."
+      },
+      {
+        "text": "4",
+        "correct": false,
+        "why": "This counts the last index instead of the characters. The last index is 4, but there are 5 letters."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "That would be the number of words. length counts characters."
+      },
+      {
+        "text": "hello",
+        "correct": false,
+        "why": "That is the string itself. length gives a number."
+      }
+    ],
+    "hint": "Count the letters."
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-plus-joins-two-strings",
+    "subtopic": "Strings",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "const a = 'Hello';\nconst b = 'World';\nconsole.log(a + ' ' + b);"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "const a = 'Hello';\nconst b = 'World';\nconsole.log(a + ' ' + b);\n"
+    },
+    "options": [
+      {
+        "text": "Hello World",
+        "correct": true,
+        "why": "With strings, + joins them end to end. The middle piece is a space, so the two words come out separated."
+      },
+      {
+        "text": "HelloWorld",
+        "correct": false,
+        "why": "This leaves out the space in the middle. It is joined as a third piece, exactly like the words."
+      },
+      {
+        "text": "a b",
+        "correct": false,
+        "why": "The variables hold text; printing them gives what is inside, not their names."
+      },
+      {
+        "text": "Hello + World",
+        "correct": false,
+        "why": "The plus is an instruction to join, not a character to print."
+      }
+    ],
+    "hint": "There are three things being joined, not two."
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-operator-precedence-times-first",
+    "subtopic": "Operators",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "console.log(2 + 3 * 4);"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "console.log(2 + 3 * 4);\n"
+    },
+    "options": [
+      {
+        "text": "14",
+        "correct": true,
+        "why": "Multiply runs before add, as in ordinary arithmetic. So it is 3 x 4 = 12, then 2 + 12."
+      },
+      {
+        "text": "20",
+        "correct": false,
+        "why": "This adds first, giving 5, then multiplies by 4. Brackets would be needed to make that happen: (2 + 3) * 4."
+      },
+      {
+        "text": "24",
+        "correct": false,
+        "why": "This multiplies everything together. There is an add in the expression, not a second multiply."
+      },
+      {
+        "text": "9",
+        "correct": false,
+        "why": "This adds all three numbers. The star means multiply."
+      }
+    ],
+    "hint": "Which happens first, the plus or the star?"
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-push-adds-to-end",
+    "subtopic": "Arrays",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "const a = [1, 2];\na.push(3);\nconsole.log(a);"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "const a = [1, 2];\na.push(3);\nconsole.log(a);\n"
+    },
+    "options": [
+      {
+        "text": "[ 1, 2, 3 ]",
+        "correct": true,
+        "why": "push adds the value onto the END of the array and changes the array in place."
+      },
+      {
+        "text": "[ 3, 1, 2 ]",
+        "correct": false,
+        "why": "That is what unshift does, adding to the front. push goes on the end."
+      },
+      {
+        "text": "[ 1, 2 ]",
+        "correct": false,
+        "why": "push really does change the array, even though it was declared with const. const stops you REPLACING the array, not editing it."
+      },
+      {
+        "text": "[ 3 ]",
+        "correct": false,
+        "why": "push adds to what is already there. It does not start again."
+      }
+    ],
+    "hint": "Which end does push add to?"
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-split-makes-an-array",
+    "subtopic": "Strings",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "const s = 'a,b,c';\nconsole.log(s.split(','));"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "const s = 'a,b,c';\nconsole.log(s.split(','));\n"
+    },
+    "options": [
+      {
+        "text": "[ 'a', 'b', 'c' ]",
+        "correct": true,
+        "why": "split cuts the text wherever it finds the comma and hands back the pieces as an array. The commas themselves are dropped."
+      },
+      {
+        "text": "[ 'a,b,c' ]",
+        "correct": false,
+        "why": "That is the whole string in an array, uncut. split was given a comma to cut on and there are two of them."
+      },
+      {
+        "text": "'a b c'",
+        "correct": false,
+        "why": "split gives back an array, not a string. join is the one that does the opposite."
+      },
+      {
+        "text": "[ 'a', ',', 'b', ',', 'c' ]",
+        "correct": false,
+        "why": "The separator is removed, not kept as its own piece."
+      }
+    ],
+    "hint": "What happens to the commas themselves?"
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-math-max-biggest",
+    "subtopic": "Math",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "console.log(Math.max(3, 9, 5));"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "console.log(Math.max(3, 9, 5));\n"
+    },
+    "options": [
+      {
+        "text": "9",
+        "correct": true,
+        "why": "Math.max hands back the biggest of the numbers it is given."
+      },
+      {
+        "text": "3",
+        "correct": false,
+        "why": "That is the smallest, which is what Math.min would give."
+      },
+      {
+        "text": "17",
+        "correct": false,
+        "why": "This adds them up. max picks one of them, it does not combine them."
+      },
+      {
+        "text": "5",
+        "correct": false,
+        "why": "That is the last one listed. Order does not matter to max."
+      }
+    ],
+    "hint": "max is short for maximum."
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-includes-finds-a-value",
+    "subtopic": "Arrays",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "const a = [1, 2, 3];\nconsole.log(a.includes(2));"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "const a = [1, 2, 3];\nconsole.log(a.includes(2));\n"
+    },
+    "options": [
+      {
+        "text": "true",
+        "correct": true,
+        "why": "includes checks whether the value is in the array and answers true or false."
+      },
+      {
+        "text": "false",
+        "correct": false,
+        "why": "The value 2 really is in the array, so the answer is true."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "That would be its position. includes answers yes or no, not where."
+      },
+      {
+        "text": "2",
+        "correct": false,
+        "why": "That is the value you asked about. includes gives back true or false instead."
+      }
+    ],
+    "hint": "Is it asking WHERE, or asking WHETHER?"
+  },
+  {
+    "section": "technical",
+    "topic": "javascript",
+    "kind": "output",
+    "id": "js-indexof-missing-is-minus-one",
+    "subtopic": "Arrays",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "javascript",
+      "source": "const a = [10, 20, 30];\nconsole.log(a.indexOf(99));"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "const a = [10, 20, 30];\nconsole.log(a.indexOf(99));\n"
+    },
+    "options": [
+      {
+        "text": "-1",
+        "correct": true,
+        "why": "indexOf gives the position of the value, and -1 when it is not there at all. -1 is used because 0 is a real position."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "This is the classic bug. 0 means \"found at the first position\", so it can never also mean \"not found\"."
+      },
+      {
+        "text": "false",
+        "correct": false,
+        "why": "indexOf always answers with a number. includes is the one that answers true or false."
+      },
+      {
+        "text": "undefined",
+        "correct": false,
+        "why": "A missing value gives -1, not undefined. The method always returns a number."
+      }
+    ],
+    "hint": "Why can \"not found\" not be 0?"
   }
 ]
