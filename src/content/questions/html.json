@@ -126,7 +126,7 @@
     "id": "html-label-for-matches-id",
     "subtopic": "Forms and labels",
     "difficulty": 2,
-    "prompt": "Which attribute joins a <label> to its input?",
+    "prompt": "What id does this label's for attribute point at?",
     "code": {
       "lang": "html",
       "source": "<label for=\"n\">Name</label>\n<input id=\"n\">"
@@ -139,17 +139,17 @@
       {
         "text": "n",
         "correct": true,
-        "why": "The label’s for attribute must hold the input’s id. Then tapping the label focuses the field, which matters a lot on a phone."
+        "why": "for must hold the input’s id, and this input’s id is n. Then tapping the label focuses the field, which matters a lot on a phone."
       },
       {
         "text": "name",
         "correct": false,
-        "why": "The name attribute is what gets submitted with the form. It does not join a label to a field."
+        "why": "name is a different attribute. It is what gets submitted with the form, and for does not point at it."
       },
       {
         "text": "label",
         "correct": false,
-        "why": "There is no attribute by that name here."
+        "why": "That is the tag name, not the id that the for attribute points at."
       },
       {
         "text": "An empty string",

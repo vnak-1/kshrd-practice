@@ -623,7 +623,7 @@
       {
         "text": "4xx",
         "correct": true,
-        "why": "The 400s blame the request: not found, forbidden, bad request. Sending the same request again will not help."
+        "why": "The 400s blame the request: not found, forbidden, bad request. Normally the request has to change before it can work, though 429 Too Many Requests is a 4xx that is worth retrying later."
       },
       {
         "text": "5xx",

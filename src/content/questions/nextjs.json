@@ -663,7 +663,7 @@
       {
         "text": "Fetches fresh data on every request, never reusing a cached copy",
         "correct": true,
-        "why": "This is how you opt a server component into true SSR behaviour: the data, and so the page, is rebuilt for each visitor."
+        "why": "no-store means the result is never reused, so the data is fetched again for every visitor. Careful: in current Next.js an uncached fetch is already the DEFAULT. You opt into caching the other way round, with cache: \"force-cache\"."
       },
       {
         "text": "Stores the result in the browser instead of the server",

@@ -159,7 +159,7 @@
       {
         "text": "He works at a bank.",
         "correct": true,
-        "why": "With he, she or it in the present simple, the verb takes -s. It is the only place English still marks the person."
+        "why": "With he, she or it in the present simple, the verb takes -s. Apart from the verb \"be\", that -s is the only place English still marks the person."
       },
       {
         "text": "He work at a bank.",
@@ -303,7 +303,7 @@
       {
         "text": "The company changed its name because it is growing.",
         "correct": true,
-        "why": "\"Its\" with no apostrophe means belonging to it. \"It is\" with the apostrophe is short for it is. This sentence needs one of each."
+        "why": "\"Its\" with no apostrophe means belonging to it. \"It’s\" WITH an apostrophe is short for \"it is\". This answer uses the possession first and the full \"it is\" second, so both halves are right."
       },
       {
         "text": "The company changed it's name because its growing.",
