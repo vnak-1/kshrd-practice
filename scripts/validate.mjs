@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const QUESTION_DIR = join(ROOT, 'src/content/questions')
 const NOTE_DIR = join(ROOT, 'src/content/notes')
+const ESSAY_FILE = join(ROOT, 'src/content/essays.json')
 
 const SECTIONS = ['aptitude', 'technical', 'english']
 const KINDS = ['concept', 'syntax', 'output']
@@ -539,6 +540,67 @@ for (const file of noteFiles) {
   checkNoteFile(file, data)
 }
 
+// --------------------------------------------------------------- essays
+//
+// src/content/essays.json sat unread for a week: nothing imported it, so
+// nothing checked it either. The app now renders it, which makes it exactly
+// as able to carry a typo, a duplicate id or a private word into the public
+// repo as any question file. So it is checked here on the same terms.
+
+/** Read from src/types.ts, so this list cannot drift from the real one. */
+function readEssayKinds() {
+  const typesSrc = readFileSync(join(ROOT, 'src/types.ts'), 'utf8')
+  const block = /export const ESSAY_KINDS = \[([^\]]*)\]/.exec(typesSrc)
+  if (!block) throw new Error('Could not read ESSAY_KINDS from src/types.ts')
+  return [...block[1].matchAll(/'([a-z-]+)'/g)].map((m) => m[1])
+}
+
+let essayCount = 0
+try {
+  const essays = JSON.parse(readFileSync(ESSAY_FILE, 'utf8'))
+  const kinds = readEssayKinds()
+  if (!Array.isArray(essays)) {
+    fail('essays.json', 'must be an array')
+  } else {
+    const ids = new Set()
+    essays.forEach((e, index) => {
+      const where = `essays.json[${index}]${e && e.id ? ` ${e.id}` : ''}`
+      if (!e || typeof e !== 'object' || Array.isArray(e)) {
+        fail(where, 'is not an object')
+        return
+      }
+      essayCount += 1
+      if (typeof e.id !== 'string' || !/^essay-[a-z0-9-]+$/.test(e.id)) {
+        fail(where, 'id must look like essay-some-words')
+      } else if (ids.has(e.id)) {
+        // An id is a key in localStorage, same as a question id. Two prompts
+        // sharing one would make "already written" mean the wrong prompt.
+        fail(where, `id "${e.id}" is used twice`)
+      } else {
+        ids.add(e.id)
+      }
+      if (!kinds.includes(e.kind)) fail(where, `kind must be one of ${kinds.join(', ')}`)
+      checkText(where, 'prompt', e.prompt, { min: 10, max: 300 })
+      checkText(where, 'hint', e.hint, { min: 15, max: 300 })
+      // Both numbers are OUR practice targets, never a rule from KSHRD, who
+      // have published neither. The ranges only catch a slipped digit.
+      if (!Number.isInteger(e.minWords) || e.minWords < 50 || e.minWords > 400) {
+        fail(where, 'minWords must be a whole number from 50 to 400')
+      }
+      if (!Number.isInteger(e.minutes) || e.minutes < 10 || e.minutes > 60) {
+        fail(where, 'minutes must be a whole number from 10 to 60')
+      }
+      for (const key of Object.keys(e)) {
+        if (!['id', 'kind', 'prompt', 'minWords', 'minutes', 'hint'].includes(key)) {
+          fail(where, `unknown field "${key}"`)
+        }
+      }
+    })
+  }
+} catch (err) {
+  fail('essays.json', `could not be read: ${err.message}`)
+}
+
 if (problems.length > 0) {
   console.error(`validate: ${problems.length} problem(s) in ${count} question(s)\n`)
   for (const p of problems) console.error(`  - ${p}`)
@@ -561,6 +623,8 @@ const guard = privateWords.length
 console.log(
   `validate: ${count} question(s) in ${files.length} file(s) are all well formed. ${guard}.`,
 )
+
+console.log(`validate: ${essayCount} essay prompt(s) in essays.json are all well formed.`)
 
 if (noteFiles.length > 0) {
   // An uncovered subtopic is only a number, never a failure. He must be able

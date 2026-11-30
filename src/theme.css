@@ -1082,3 +1082,74 @@ a.chip {
 .read-about::after {
   content: ' →';
 }
+
+/* ---------------------------------------- 19. the English writing screens
+   Four pieces: the question, the writing box, the self-check rows, and the
+   essay read back. Nothing here changes .card, .code or .option, per the
+   rule at the top of this file. */
+
+/* The question itself. Bigger than body text, because on the writing screen
+   it is the only thing above the keyboard and it must be readable at a
+   glance while you think. */
+.essay-prompt {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* The writing box. The height is a guess at "a screen's worth" on a phone;
+   it can be dragged taller, and font-size comes from styles.css, where it
+   is pinned at 16px so iOS does not zoom the page when the box is tapped. */
+.essay-box {
+  min-height: 300px;
+  line-height: 1.55;
+}
+
+/* One self-check question with its tick box. The whole row is the label, so
+   the tap target is the width of the card rather than the 20px box. */
+.checkrow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+.checkrow:first-of-type {
+  border-top: none;
+}
+.checkrow input {
+  /* 22px keeps the box itself visible; the 44px target comes from the row's
+     own height, which is taller than that with two lines of text in it. */
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+.checkrow > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+}
+.checkrow > span > b {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.checkrow.on > span > b {
+  color: var(--accent);
+}
+
+/* The finished essay, read back. Blank lines in the text must show as
+   paragraph breaks, so the writer sees the shape a marker would see. Normal
+   body font, not the code font: it is prose. */
+.essay-read {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.6;
+}

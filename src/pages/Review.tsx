@@ -5,6 +5,7 @@ import { Feedback } from '../components/Feedback'
 import { ReadAbout } from '../components/ReadAbout'
 import { PageHeader } from '../components/PageHeader'
 import { lookupMaybe } from '../lib/content'
+import { ESSAY_BY_ID, measure } from '../lib/essays'
 import type { Question } from '../types'
 import { TOPICS } from '../types'
 import { coverageOf, scoreBySection } from '../lib/mock'
@@ -59,6 +60,66 @@ function Coverage({ questions }: { questions: readonly (Question | undefined)[] 
         <p className="sub" style={{ margin: 0 }}>
           Every subject in the app came up in this paper.
         </p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * The writing step, on the results page.
+ *
+ * The ring above it counts multiple choice only, and it always will: the
+ * app cannot mark writing. So the English part gets its own row, which
+ * never shows a score and never claims the section is covered. Without it
+ * a mock would end on a percentage that quietly left out a whole section.
+ */
+function EssayRow() {
+  const state = useAppState()
+  const session = state.session
+  const run = state.essay
+  const owed = session?.essayId ?? null
+  if (!owed && !run) return null
+
+  const mine = run && run.fromMock ? run : null
+  const essay = mine ? ESSAY_BY_ID.get(mine.essayId) : owed ? ESSAY_BY_ID.get(owed) : undefined
+  const words = mine ? measure(mine.text).words : 0
+
+  return (
+    <div className="card stack-s">
+      <h2 className="section" style={{ marginTop: 0 }}>
+        English writing
+      </h2>
+      <p className="sub" style={{ margin: 0 }}>
+        {essay ? essay.prompt : 'That question is not in the app any more.'}
+      </p>
+      {mine === null ? (
+        <>
+          <p className="notice warn" style={{ margin: 0 }}>
+            The clock ran out before the writing step, so this part never happened. In
+            the real exam that is a whole section lost. Next time, leave time for it.
+          </p>
+          <Link className="btn btn-secondary" to="/essay">
+            Write it now, untimed
+          </Link>
+        </>
+      ) : mine.finished ? (
+        <>
+          <p className="sub" style={{ margin: 0 }}>
+            You wrote {words} word{words === 1 ? '' : 's'}. The score above is the
+            multiple choice only: this app cannot mark writing, so nothing here says
+            this section is ready.
+          </p>
+          <Link className="btn btn-secondary" to="/essay">
+            Read it back and check it
+          </Link>
+          <p className="sub" style={{ margin: 0 }}>
+            Sitting another mock replaces it, so copy it out if you want to keep it.
+          </p>
+        </>
+      ) : (
+        <Link className="btn btn-secondary" to="/essay/write">
+          Carry on writing
+        </Link>
       )}
     </div>
   )
@@ -176,6 +237,8 @@ export function Review() {
             a subject can be missed entirely. Saying so stops a thin paper
             reading as "you are ready for all of it". */}
         {session.source.kind === 'mock' ? <Coverage questions={questions} /> : null}
+
+        {session.source.kind === 'mock' ? <EssayRow /> : null}
 
         <h2 className="section">Every question</h2>
         {session.ids.map((id, i) => {

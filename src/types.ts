@@ -138,3 +138,42 @@ export interface TopicNotes {
   topic: Topic
   sections: NoteSection[]
 }
+
+// ---------------------------------------------------------------- essays
+//
+// The English Writing section. KSHRD call the subject "English Writing" and
+// the one person we have who sat the paper says English was the only part
+// that was not multiple choice, so this is almost certainly an essay.
+//
+// The app CANNOT mark writing. There is no AI and no network at runtime, by
+// design: this app has to keep working after the subscription ends. So an
+// essay run gives a prompt, a clock, a word count, mechanical measures of
+// what was written, and a self-check list. It never gives a score, and the
+// essay never enters the mock's percentage.
+
+export const ESSAY_KINDS = [
+  'motivation',
+  'experience',
+  'personal',
+  'opinion',
+  'technical-opinion',
+] as const
+export type EssayKind = (typeof ESSAY_KINDS)[number]
+
+export interface Essay {
+  id: string
+  kind: EssayKind
+  prompt: string
+  /**
+   * A practice target, NOT a rule from KSHRD. Nobody has published a word
+   * count for the real paper. Nothing in the app blocks a shorter essay.
+   */
+  minWords: number
+  /**
+   * A practice length, NOT a rule from KSHRD. The writer picks the clock on
+   * the start screen; this is only the suggestion it starts on.
+   */
+  minutes: number
+  /** One line of advice, shown behind a tap so it never spoils the task. */
+  hint: string
+}

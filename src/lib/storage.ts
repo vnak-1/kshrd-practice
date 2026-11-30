@@ -29,6 +29,36 @@ export interface SessionState {
   startedAt: number
   limitMs: number | null
   finished: boolean
+  /**
+   * The English Writing task this paper ends with, when it is a mock. Only
+   * the id is kept here; the writing itself lives in `AppState.essay`, the
+   * one place an essay run is stored whether it came from a mock or from
+   * plain practice. Absent on every save written before the writing step
+   * existed, and on every set that is not a mock.
+   */
+  essayId?: string | null
+}
+
+/**
+ * One go at an essay: the prompt, the draft, the clock and the ticks.
+ *
+ * There is NO score anywhere in here. The app has no AI and no network at
+ * runtime, so it cannot mark writing; `checks` is the writer ticking their
+ * own boxes, which is a reminder, not a mark.
+ */
+export interface EssayRun {
+  essayId: string
+  /** The draft. Saved as it is typed, so closing the app loses nothing. */
+  text: string
+  /** Wall-clock start, for the same reason as a session's. */
+  startedAt: number
+  /** null = no clock, which is what an untimed practice run gets. */
+  limitMs: number | null
+  finished: boolean
+  /** true when this is the writing step of a mock paper. */
+  fromMock: boolean
+  /** Ids from SELF_CHECKS that the writer has ticked. */
+  checks: string[]
 }
 
 export interface QuestionStat {
@@ -50,6 +80,10 @@ export interface AppState {
   lastBackupAt: number | null
   /** Days (YYYY-MM-DD) on which at least one question was answered. */
   daysPractised: string[]
+  /** The essay being written, or the last one finished. One slot, like `session`. */
+  essay: EssayRun | null
+  /** Prompt ids already written, so all 30 come round before any repeats. */
+  essaysDone: string[]
 }
 
 export function emptyState(): AppState {
@@ -60,6 +94,8 @@ export function emptyState(): AppState {
     session: null,
     lastBackupAt: null,
     daysPractised: [],
+    essay: null,
+    essaysDone: [],
   }
 }
 
@@ -94,9 +130,15 @@ export function parseState(raw: unknown): AppState {
     version: 1,
     stats,
     flagged: Array.isArray(r.flagged) ? r.flagged.filter((x) => typeof x === 'string') : [],
-    session: isSession(r.session) ? r.session : null,
+    session: isSession(r.session) ? cleanSession(r.session) : null,
     lastBackupAt: typeof r.lastBackupAt === 'number' ? r.lastBackupAt : null,
     daysPractised: Array.isArray(r.daysPractised) ? r.daysPractised.filter(isDay) : [],
+    // A bad essay drops the essay only. It must never cost the questions and
+    // the stats around it, which are weeks of work.
+    essay: isEssayRun(r.essay) ? r.essay : null,
+    essaysDone: Array.isArray(r.essaysDone)
+      ? r.essaysDone.filter((x) => typeof x === 'string')
+      : [],
   }
 }
 
@@ -125,6 +167,44 @@ function isSession(value: unknown): value is SessionState {
     isSource(s.source) &&
     (s.limitMs === null || typeof s.limitMs === 'number') &&
     typeof s.finished === 'boolean'
+  )
+}
+
+/**
+ * Drops a junk `essayId` without dropping the session.
+ *
+ * `isSession` deliberately ignores the field, because an old save has no
+ * `essayId` at all and must still load. That leaves one hole: a save with
+ * `essayId: 7` would pass the guard and then be read as a string. So the
+ * field is rewritten here rather than checked in the guard, where a bad
+ * value would throw away a paper in progress over a field it does not need.
+ */
+function cleanSession(session: SessionState): SessionState {
+  const raw = (session as { essayId?: unknown }).essayId
+  if (raw === undefined) return session
+  if (typeof raw === 'string' && raw !== '') return session
+  // Junk, or an explicit null. Remove the key rather than setting null, so a
+  // save written before the writing step existed comes back byte for byte.
+  const copy = { ...session }
+  delete copy.essayId
+  return copy
+}
+
+function isEssayRun(value: unknown): value is EssayRun {
+  if (!value || typeof value !== 'object') return false
+  const e = value as Partial<EssayRun>
+  return (
+    typeof e.essayId === 'string' &&
+    e.essayId !== '' &&
+    // The draft is the whole point. Anything but a string here means the
+    // save is broken, and keeping it would put `undefined` in the textarea.
+    typeof e.text === 'string' &&
+    typeof e.startedAt === 'number' &&
+    (e.limitMs === null || typeof e.limitMs === 'number') &&
+    typeof e.finished === 'boolean' &&
+    typeof e.fromMock === 'boolean' &&
+    Array.isArray(e.checks) &&
+    e.checks.every((c) => typeof c === 'string')
   )
 }
 

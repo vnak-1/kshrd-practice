@@ -6,6 +6,7 @@ import { PageHeader } from '../components/PageHeader'
 import { QuestionView } from '../components/QuestionView'
 import { ClockIcon, FlagIcon } from '../components/Icons'
 import { lookupMaybe } from '../lib/content'
+import { ESSAY_BY_ID } from '../lib/essays'
 import { today } from '../lib/countdown'
 import { recordAnswer, toggleFlag } from '../lib/progress'
 import {
@@ -16,6 +17,7 @@ import {
   remainingMs,
 } from '../lib/session'
 import type { AppState, SessionState } from '../lib/storage'
+import { startEssay } from '../lib/start'
 import { update, useAppState } from '../lib/store'
 import { TOPIC_META } from '../lib/topics'
 
@@ -148,9 +150,28 @@ export function Session() {
     update((s) => patchSession(s, (sess) => ({ ...sess, index: to })))
   }
 
-  /** Hand the paper in. Every picked answer is marked by closeSet. */
+  /**
+   * Hand the paper in. Every picked answer is marked by closeSet.
+   *
+   * A mock is not over here: the real paper ends with English Writing, so
+   * the last step is the essay, with whatever is left of the paper's clock.
+   * Under a minute left is treated as no clock at all, because a one-second
+   * essay would hand itself in before the question could be read.
+   */
   function submit() {
+    const essayId = session?.essayId ?? null
+    const essay = essayId ? ESSAY_BY_ID.get(essayId) : undefined
+    const leftNow = session ? remainingMs(session, Date.now()) : null
     update((s) => closeSet(s, today()))
+    if (essay) {
+      startEssay({
+        essayId: essay.id,
+        limitMs: leftNow !== null && leftNow >= 60_000 ? leftNow : null,
+        fromMock: true,
+      })
+      navigate('/essay/write')
+      return
+    }
     navigate('/review')
   }
 

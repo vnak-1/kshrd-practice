@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { SECTIONS } from '../types'
 import type { Topic } from '../types'
 import { questionsForTopic, topicCount } from '../lib/content'
+import { ALL_ESSAYS } from '../lib/essays'
 import { SECTION_LABEL, TOPIC_META, topicsInSection } from '../lib/topics'
 import { progressFor } from '../lib/progress'
 import { useAppState } from '../lib/store'
@@ -27,6 +28,28 @@ export function Practice() {
           </div>
         )
       })}
+
+      {/* The English Writing step. It is not a topic, because it holds no
+          multiple-choice questions, so it cannot come from the loop above.
+          It sits under English all the same: KSHRD call the section
+          "English Writing", and a Grammar tile on its own would read as if
+          the section were covered. */}
+      <div className="stack-s">
+        <h2 className="section">English writing</h2>
+        <Link className="tile" to="/essay">
+          <span className="grow">
+            <span className="name">Write an essay</span>
+            <span className="meta">A question, a clock, and a self-check</span>
+            <span className="tmeta">
+              <span>
+                {state.essaysDone.length} of {ALL_ESSAYS.length} written
+              </span>
+              <span>not marked here</span>
+            </span>
+          </span>
+          <ChevronRight className="arrow" />
+        </Link>
+      </div>
 
       {SECTIONS.every((s) => topicsInSection(s).every((t) => topicCount(t) === 0)) ? (
         <div className="card">

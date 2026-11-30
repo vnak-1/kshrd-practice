@@ -241,3 +241,129 @@ describe('a mock exam survives a reload', () => {
     expect(state.session).toBeNull()
   })
 })
+
+describe('an essay survives a reload', () => {
+  // The app auto-updates and reloads itself on every deploy. A draft that
+  // did not survive parseState would be lost mid-sentence, with no warning.
+  const draft = {
+    essayId: 'essay-why-this-scholarship',
+    text: 'I want to join because\n\nI like building things.',
+    startedAt: 1_700_000_000_000,
+    limitMs: 30 * 60_000,
+    finished: false,
+    fromMock: false,
+    checks: [],
+  }
+
+  it('keeps the draft word for word', () => {
+    const state = parseState({ ...emptyState(), essay: draft })
+    expect(state.essay).toEqual(draft)
+  })
+
+  it('survives being written out and read back as JSON', () => {
+    const state = parseState(JSON.parse(JSON.stringify({ ...emptyState(), essay: draft })))
+    expect(state.essay?.text).toBe(draft.text)
+    expect(state.essay?.limitMs).toBe(30 * 60_000)
+  })
+
+  it('keeps the ticked self-checks', () => {
+    const done = { ...draft, finished: true, checks: ['task', 'articles'] }
+    const state = parseState({ ...emptyState(), essay: done })
+    expect(state.essay?.checks).toEqual(['task', 'articles'])
+  })
+
+  it('keeps the list of prompts already written', () => {
+    const state = parseState({ ...emptyState(), essaysDone: ['essay-a', 'essay-b'] })
+    expect(state.essaysDone).toEqual(['essay-a', 'essay-b'])
+  })
+})
+
+describe('a broken essay costs the essay and nothing else', () => {
+  // Weeks of answers and stats sit in the same save. A bad essay field must
+  // never take them with it.
+  const stats = { q1: { seen: 3, correct: 2, wrong: 1, inMistakes: false, correctDays: [], lastDay: '2026-11-30' } }
+
+  it('drops an essay with no text field', () => {
+    const state = parseState({
+      ...emptyState(),
+      stats,
+      essay: { essayId: 'essay-a', startedAt: 1, limitMs: null, finished: false, fromMock: false, checks: [] },
+    })
+    expect(state.essay).toBeNull()
+    expect(state.stats.q1?.seen).toBe(3)
+  })
+
+  it('drops an essay whose checks are not strings', () => {
+    const state = parseState({
+      ...emptyState(),
+      stats,
+      essay: { essayId: 'essay-a', text: 'hi', startedAt: 1, limitMs: null, finished: false, fromMock: false, checks: [1, 2] },
+    })
+    expect(state.essay).toBeNull()
+    expect(state.stats.q1?.correct).toBe(2)
+  })
+
+  it('drops junk in essaysDone but keeps the strings', () => {
+    const state = parseState({ ...emptyState(), essaysDone: ['essay-a', 7, null, 'essay-b'] })
+    expect(state.essaysDone).toEqual(['essay-a', 'essay-b'])
+  })
+})
+
+describe('a save written before the writing step existed', () => {
+  // Every phone running the app today has one of these. It must load with
+  // nothing missing and nothing invented.
+  const old = {
+    version: 1,
+    stats: {},
+    flagged: ['q9'],
+    session: null,
+    lastBackupAt: null,
+    daysPractised: ['2026-11-29'],
+  }
+
+  it('loads, with no essay and an empty written list', () => {
+    const state = parseState(old)
+    expect(state.essay).toBeNull()
+    expect(state.essaysDone).toEqual([])
+    expect(state.flagged).toEqual(['q9'])
+    expect(state.daysPractised).toEqual(['2026-11-29'])
+  })
+
+  it('does not invent an essayId on an old session', () => {
+    const session = {
+      mode: 'timed' as const,
+      source: { kind: 'mock' as const },
+      ids: ['a'],
+      seed: 1,
+      index: 0,
+      picked: [null],
+      checked: [false],
+      startedAt: 1,
+      limitMs: 180 * 60_000,
+      finished: false,
+    }
+    const state = parseState({ ...old, session })
+    expect(state.session).toEqual(session)
+    expect(state.session?.essayId).toBeUndefined()
+  })
+
+  it('throws away a junk essayId without losing the paper', () => {
+    const session = {
+      mode: 'timed' as const,
+      source: { kind: 'mock' as const },
+      ids: ['a', 'b'],
+      seed: 1,
+      index: 1,
+      picked: [0, null],
+      checked: [true, false],
+      startedAt: 1,
+      limitMs: 180 * 60_000,
+      finished: false,
+      essayId: 7,
+    }
+    const state = parseState({ ...old, session })
+    expect(state.session?.ids).toEqual(['a', 'b'])
+    expect(state.session?.index).toBe(1)
+    expect(state.session?.essayId).toBeUndefined()
+  })
+})

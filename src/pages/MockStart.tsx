@@ -60,6 +60,9 @@ export function MockStart() {
             <li>You can change an answer at any time.</li>
             <li>No answers and no reasons until you hand the paper in.</li>
             <li>The clock keeps running if you close the app.</li>
+            <li>
+              The last step is the English essay, on the same clock. Leave time for it.
+            </li>
           </ul>
         </div>
 
@@ -146,14 +149,17 @@ export function MockStart() {
               ? 'No English questions are written yet, so this paper asks none and there is no English row above.'
               : 'The English questions above ask about grammar and usage.'}{' '}
             KSHRD call that subject &ldquo;English Writing&rdquo;, so the real one is
-            almost certainly an essay. This mock does not mark writing, now or later, so
-            nothing here can tell you that part is ready.
+            almost certainly an essay. This paper ends with one, but the app does not
+            mark writing, now or later, so nothing here can tell you that part is
+            ready.
           </p>
         </div>
 
         <p className="sub">
-          The real paper also has an English writing section. This mock does not mark
-          writing, so set aside another 30 minutes to write an essay by hand.
+          After the last question you get an English writing question, with whatever is
+          left of the clock. The app still cannot mark writing, so it counts your words
+          and asks you the questions a marker would ask. It gives no score for it, and
+          it never adds it to the percentage.
         </p>
       </div>
 

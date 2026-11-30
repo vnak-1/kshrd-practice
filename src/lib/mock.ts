@@ -45,7 +45,8 @@ export const DEFAULT_MOCK_SIZE = 80
  * Technical takes the most because it covers nine subjects (Java, HTML,
  * CSS, JavaScript, React, Next.js, SQL, networking, AI) against aptitude's
  * three. English gets a small share for grammar-style questions; the real
- * English section is an essay, which the mock handles separately.
+ * English section is writing, which the paper ends with as a step of its
+ * own (`startEssay` in start.ts) and which is never scored.
  *
  * A section with no questions gives its share to the others, so the mix
  * stays sensible while topics are still being written.

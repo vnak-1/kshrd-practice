@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ALL_QUESTIONS, lookup, topicCount } from '../lib/content'
+import { wordCount } from '../lib/essays'
 import { TOPIC_META } from '../lib/topics'
 import { daysUntilExam, EXAM_DATE, today } from '../lib/countdown'
 import { weekFor } from '../lib/plan'
@@ -26,6 +27,11 @@ export function Home() {
   const mistakes = mistakeIds(state)
   const session = state.session
   const unfinished = session && !session.finished ? session : null
+  // An essay left part-written is unfinished work too, and losing it would
+  // cost more than losing a place in a question set. It is only shown when
+  // no set is open, so Home never offers two "carry on" banners at once.
+  const essayRun = state.essay && !state.essay.finished ? state.essay : null
+  const essayWords = wordCount(essayRun?.text ?? '')
   const total = ALL_QUESTIONS.length
   const setSize = Math.min(DEFAULT_SET_SIZE, total)
   const [asking, setAsking] = useState(false)
@@ -128,6 +134,14 @@ export function Home() {
             or start {setSize} new questions
           </button>
         </>
+      ) : essayRun ? (
+        <Link className="banner" to="/essay/write">
+          <span className="grow">
+            <strong>Carry on your essay</strong>
+            <small>{essayWords === 0 ? 'Nothing written yet' : `${essayWords} words so far`}</small>
+          </span>
+          <ChevronRight />
+        </Link>
       ) : (
         <button className="btn btn-primary" type="button" onClick={startMixed}>
           Practice {setSize} question{setSize === 1 ? '' : 's'}
