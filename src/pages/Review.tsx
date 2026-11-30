@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Feedback } from '../components/Feedback'
+import { ReadAbout } from '../components/ReadAbout'
 import { PageHeader } from '../components/PageHeader'
 import { lookupMaybe } from '../lib/content'
 import type { Question } from '../types'
@@ -200,7 +201,9 @@ export function Review() {
                   <span>{q ? q.prompt : 'This question is not in the app any more.'}</span>
                 </span>
               </button>
-              {isOpen && q ? <Feedback question={q} picked={pick} /> : null}
+              {isOpen && q ? (
+                <Feedback question={q} picked={pick} readLink={<ReadAbout question={q} />} />
+              ) : null}
             </div>
           )
         })}

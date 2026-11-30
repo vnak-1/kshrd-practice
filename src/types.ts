@@ -85,3 +85,56 @@ export interface Question {
   codeOptions?: boolean
   verify: QuestionVerify
 }
+
+// ---------------------------------------------------------------- notes
+//
+// Study material. One file per topic in src/content/notes/, so a topic can
+// be READ before it is practised. Written as blocks, not Markdown: there is
+// no Markdown library in this app, and blocks are a shape `npm run validate`
+// can check. All original writing — see the rule in PLAN.md.
+
+export interface NoteParagraph {
+  kind: 'p'
+  text: string
+}
+
+export interface NoteList {
+  kind: 'list'
+  items: string[]
+}
+
+export interface NoteCode {
+  kind: 'code'
+  lang: string
+  source: string
+  /**
+   * What `source` prints. Only set this when `source` is a WHOLE program that
+   * can be run as it stands, because `npm run verify` runs exactly the lines
+   * on screen and compares. Notes must not claim an output nobody checked.
+   */
+  output?: string
+  /** Which runner proves `output`. Required whenever `output` is set. */
+  run?: Runner
+}
+
+export type NoteBlock = NoteParagraph | NoteList | NoteCode
+
+export interface NoteSection {
+  /** Slug, unique inside the topic. Used in the URL: /learn/:topic/:id */
+  id: string
+  title: string
+  /** The one line to remember. Shown in a box above the body. */
+  key: string
+  /**
+   * Question subtopics this section explains, spelled exactly as in the
+   * question files. This is what lets an answer screen link to the right
+   * section. validate fails on a subtopic that no question uses.
+   */
+  covers: string[]
+  blocks: NoteBlock[]
+}
+
+export interface TopicNotes {
+  topic: Topic
+  sections: NoteSection[]
+}

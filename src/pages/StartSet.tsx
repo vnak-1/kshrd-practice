@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { TOPICS } from '../types'
 import type { Topic } from '../types'
 import { questionsForTopic } from '../lib/content'
+import { notesForTopic } from '../lib/notes'
 import { TOPIC_META } from '../lib/topics'
 import { buildSession, DEFAULT_SET_SIZE } from '../lib/session'
 import type { SessionMode } from '../lib/storage'
 import { update, useAppState } from '../lib/store'
 import { PageHeader } from '../components/PageHeader'
+import { ChevronRight } from '../components/Icons'
 
 const SIZES = [5, 10, 20, 40]
 /** One minute per question is close to real exam pace. */
@@ -32,6 +34,7 @@ export function StartSet() {
 
   const pool = questionsForTopic(valid)
   const meta = TOPIC_META[valid]
+  const notes = notesForTopic(valid)
   const sizes = SIZES.filter((n) => n <= pool.length)
   if (sizes.length === 0) sizes.push(pool.length)
   const realSize = Math.min(size, pool.length)
@@ -63,6 +66,20 @@ export function StartSet() {
           <div className="notice warn">
             You have a set you did not finish. Starting a new one will drop it.
           </div>
+        ) : null}
+
+        {/* Reading comes before being tested. The row is only here when the
+            topic actually has notes, so it never promises an empty page. */}
+        {notes.length > 0 ? (
+          <Link className="tile" to={`/learn/${valid}`}>
+            <span className="grow">
+              <span className="name">Read the notes first</span>
+              <span className="meta">
+                {notes.length} short part{notes.length === 1 ? '' : 's'}
+              </span>
+            </span>
+            <ChevronRight className="arrow" />
+          </Link>
         ) : null}
 
         <div className="card stack-s">

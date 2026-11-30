@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Feedback } from '../components/Feedback'
+import { ReadAbout } from '../components/ReadAbout'
 import { PageHeader } from '../components/PageHeader'
 import { QuestionView } from '../components/QuestionView'
 import { ClockIcon, FlagIcon } from '../components/Icons'
@@ -275,7 +276,12 @@ export function Session() {
 
             {reveal ? (
               <div ref={feedbackRef}>
-                <Feedback question={question} picked={picked} restate={false} />
+                <Feedback
+                  question={question}
+                  picked={picked}
+                  restate={false}
+                  readLink={<ReadAbout question={question} />}
+                />
               </div>
             ) : null}
             {checked && session.mode === 'timed' ? (

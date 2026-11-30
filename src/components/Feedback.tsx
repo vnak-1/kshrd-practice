@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Question } from '../types'
 import { CodeBlock } from './CodeBlock'
 
@@ -5,6 +6,12 @@ interface Props {
   question: Question
   /** Chosen option, as a position in question.options. */
   picked: number | null
+  /**
+   * A link to the notes for this question, shown at the end. Passed in rather
+   * than built here, because this component is rendered in a test with no
+   * Router around it and a <Link> would throw. Pages pass <ReadAbout />.
+   */
+  readLink?: ReactNode
   /**
    * Repeat the code block. Needed in a list, where the row head shows the
    * prompt but not the code, and you cannot judge a "what does this print?"
@@ -18,7 +25,7 @@ interface Props {
  * answer and why, then every wrong option with the reason it is wrong.
  * In a list the prompt comes from the row head, so only the code is repeated.
  */
-export function Feedback({ question, picked, restate = true }: Props) {
+export function Feedback({ question, picked, restate = true, readLink }: Props) {
   const correct = question.options.find((o) => o.correct)
   const wasRight = picked !== null && question.options[picked]?.correct === true
   // When the answers ARE code, they must look like code here too, not only
@@ -65,6 +72,8 @@ export function Feedback({ question, picked, restate = true }: Props) {
           ),
         )}
       </div>
+
+      {readLink}
     </section>
   )
 }

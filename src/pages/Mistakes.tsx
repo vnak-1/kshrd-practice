@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Feedback } from '../components/Feedback'
+import { ReadAbout } from '../components/ReadAbout'
 import { lookup } from '../lib/content'
 import { CORRECT_DAYS_TO_CLEAR, mistakeIds } from '../lib/progress'
 import { DEFAULT_SET_SIZE } from '../lib/session'
@@ -77,7 +78,9 @@ export function Mistakes() {
                   </span>
                 </span>
               </button>
-              {isOpen ? <Feedback question={q} picked={null} /> : null}
+              {isOpen ? (
+                <Feedback question={q} picked={null} readLink={<ReadAbout question={q} />} />
+              ) : null}
             </div>
           )
         })}

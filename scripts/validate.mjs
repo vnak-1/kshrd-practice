@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const QUESTION_DIR = join(ROOT, 'src/content/questions')
+const NOTE_DIR = join(ROOT, 'src/content/notes')
 
 const SECTIONS = ['aptitude', 'technical', 'english']
 const KINDS = ['concept', 'syntax', 'output']
@@ -58,6 +59,9 @@ for (const word of privateWords) {
 
 const problems = []
 const seenIds = new Map()
+/** topic -> every subtopic a question really uses. The notes are checked
+ *  against this, so a note can never point at a subtopic that is not there. */
+const subtopicsByTopic = new Map()
 let count = 0
 
 function fail(where, message) {
@@ -373,7 +377,156 @@ for (const file of files) {
   data.forEach((q, i) => {
     count += 1
     checkQuestion(file, i, q)
+    if (typeof q?.topic === 'string' && typeof q?.subtopic === 'string') {
+      if (!subtopicsByTopic.has(q.topic)) subtopicsByTopic.set(q.topic, new Set())
+      subtopicsByTopic.get(q.topic).add(q.subtopic)
+    }
   })
+}
+
+
+// ---------------------------------------------------------------- notes
+//
+// The study material in src/content/notes. Same private-word guard as the
+// questions, same code width, plus one rule of its own: a section may only
+// claim a subtopic that a real question uses, because that claim is what
+// makes "Read about this" appear under an answer.
+
+const NOTE_RUNNERS = ['node', 'python', 'java']
+let noteSections = 0
+let noteBlocks = 0
+const coveredByTopic = new Map()
+
+function checkNoteBlock(where, block) {
+  if (!block || typeof block !== 'object') {
+    fail(where, 'block is not an object')
+    return
+  }
+  noteBlocks += 1
+  if (block.kind === 'p') {
+    checkText(where, 'text', block.text, { min: 15, max: 900 })
+    return
+  }
+  if (block.kind === 'list') {
+    if (!Array.isArray(block.items) || block.items.length < 2) {
+      fail(where, 'a list needs at least 2 items')
+      return
+    }
+    if (block.items.length > 8) fail(where, 'a list of more than 8 items is a wall, not a list')
+    block.items.forEach((item, i) => checkText(`${where} item ${i}`, 'item', item, { min: 5, max: 300 }))
+    return
+  }
+  if (block.kind === 'code') {
+    checkText(where, 'code.lang', block.lang, { max: 20 })
+    checkText(where, 'code.source', block.source, { min: 5, max: 1400 })
+    const longest = String(block.source ?? '')
+      .split('\n')
+      .reduce((most, line) => Math.max(most, line.length), 0)
+    if (longest > CODE_LINE_MAX) {
+      fail(where, `code line of ${longest} characters is wider than ${CODE_LINE_MAX}`)
+    }
+    if (block.output !== undefined) {
+      checkText(where, 'code.output', block.output, { min: 1, max: 600 })
+      if (!NOTE_RUNNERS.includes(block.run)) {
+        fail(where, `an output needs run to be one of ${NOTE_RUNNERS.join(', ')}, so it can be proved`)
+      }
+      // The block on screen IS the program `npm run verify:notes` runs, so a
+      // Java one has to be a whole file with the class that script looks for.
+      if (block.run === 'java' && !/\bclass\s+Main\b/.test(String(block.source))) {
+        fail(where, 'a java block with an output must be a whole file holding "class Main"')
+      }
+    } else if (block.run !== undefined) {
+      fail(where, 'run is set but no output is claimed, so nothing would be checked')
+    }
+    return
+  }
+  fail(where, `block kind "${block.kind}" is not known (p, list or code)`)
+}
+
+function checkNoteFile(file, data) {
+  const stem = file.replace(/\.json$/, '')
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    fail(file, 'must hold an object with topic and sections')
+    return
+  }
+  if (!SECTION_OF_TOPIC.has(data.topic)) {
+    fail(file, `topic "${data.topic}" is not known`)
+  } else if (data.topic !== stem) {
+    fail(file, `topic "${data.topic}" does not match the file name`)
+  }
+  if (!Array.isArray(data.sections) || data.sections.length === 0) {
+    fail(file, 'sections must be a non-empty array')
+    return
+  }
+
+  const ids = new Set()
+  const covered = coveredByTopic.get(data.topic) ?? new Map()
+  coveredByTopic.set(data.topic, covered)
+  const real = subtopicsByTopic.get(data.topic) ?? new Set()
+
+  data.sections.forEach((section, i) => {
+    const where = `${file}[${i}]${section && section.id ? ` ${section.id}` : ''}`
+    if (!section || typeof section !== 'object') {
+      fail(where, 'section is not an object')
+      return
+    }
+    noteSections += 1
+
+    if (typeof section.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(section.id)) {
+      fail(where, 'id must be lower case words joined by dashes')
+    } else if (ids.has(section.id)) {
+      fail(where, 'id is used twice in this file')
+    } else {
+      ids.add(section.id)
+    }
+
+    checkText(where, 'title', section.title, { min: 4, max: 60 })
+    checkText(where, 'key', section.key, { min: 15, max: 160 })
+
+    if (!Array.isArray(section.covers) || section.covers.length === 0) {
+      fail(where, 'covers must list at least one question subtopic')
+    } else {
+      for (const name of section.covers) {
+        if (typeof name !== 'string') {
+          fail(where, 'a covers entry is not text')
+          continue
+        }
+        if (!real.has(name)) {
+          fail(where, `covers "${name}", which no ${data.topic} question uses`)
+        } else if (covered.has(name)) {
+          fail(where, `covers "${name}", which section "${covered.get(name)}" already claims`)
+        } else {
+          covered.set(name, section.id)
+        }
+      }
+    }
+
+    if (!Array.isArray(section.blocks) || section.blocks.length === 0) {
+      fail(where, 'blocks must be a non-empty array')
+    } else {
+      section.blocks.forEach((block, j) => checkNoteBlock(`${where} block ${j}`, block))
+    }
+  })
+}
+
+let noteFiles = []
+try {
+  noteFiles = readdirSync(NOTE_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+} catch {
+  // No notes written yet. That is allowed: the app shows questions without them.
+}
+
+for (const file of noteFiles) {
+  let data
+  try {
+    data = JSON.parse(readFileSync(join(NOTE_DIR, file), 'utf8'))
+  } catch (err) {
+    fail(file, `is not valid JSON: ${err.message}`)
+    continue
+  }
+  checkNoteFile(file, data)
 }
 
 if (problems.length > 0) {
@@ -398,3 +551,18 @@ const guard = privateWords.length
 console.log(
   `validate: ${count} question(s) in ${files.length} file(s) are all well formed. ${guard}.`,
 )
+
+if (noteFiles.length > 0) {
+  // An uncovered subtopic is only a number, never a failure. He must be able
+  // to add a question by hand without the build turning red for it.
+  let gaps = 0
+  for (const [topic, real] of subtopicsByTopic) {
+    const covered = coveredByTopic.get(topic)
+    if (!covered) continue
+    for (const name of real) if (!covered.has(name)) gaps += 1
+  }
+  console.log(
+    `validate: ${noteSections} note section(s) in ${noteFiles.length} file(s), ` +
+      `${noteBlocks} block(s). ${gaps} subtopic(s) with notes written have no section yet.`,
+  )
+}

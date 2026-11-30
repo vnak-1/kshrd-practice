@@ -903,3 +903,178 @@ a.chip {
   border-bottom-right-radius: 14px;
   background: var(--card);
 }
+
+/* -------------------------------------- 17. wide screens: nav on the top */
+
+/* On a phone the bottom is where the thumb already is. On a laptop nothing
+   reaches for the bottom of a tall window, and the bar ends up far below the
+   text, so above 800px the same nav becomes a top bar.
+
+   800px is picked to sit ABOVE iPad portrait (768px): a tablet held upright
+   keeps the phone layout, where the bottom bar is still the right answer. */
+@media (min-width: 800px) {
+  :root {
+    --top-bar-h: 52px;
+  }
+
+  .nav {
+    top: 0;
+    bottom: auto;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 16px;
+    border-top: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Icon and label sit side by side, so four tabs take a strip in the middle
+     instead of stretching across a 1400px window. */
+  .nav a {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 9px;
+    min-height: var(--top-bar-h);
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  /* The colour alone is easy to miss on a wide bar, so the open tab also
+     carries an underline. inset, so it never changes the bar's height. */
+  .nav a[aria-current='page'] {
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  /* The badge was placed for a stacked tab. In a row the label is to the
+     right of the icon, so it moves in to stay clear of the words. */
+  .nav .badge {
+    transform: translate(13px, -11px);
+  }
+
+  /* The room the bar needs moves with the bar, from the bottom to the top. */
+  .page.with-nav {
+    padding-top: calc(var(--top-bar-h) + 18px);
+    padding-bottom: 24px;
+  }
+
+  /* A nav page now has nothing pinned to its bottom edge, so the toast sits
+     there instead of floating above a bar that is no longer underneath it. */
+  .update-toast {
+    left: auto;
+    right: 16px;
+    bottom: calc(var(--safe-b) + 16px);
+    max-width: 420px;
+  }
+}
+
+/* ----------------------------------------------- 18. notes (the reading) */
+
+/* The number on a section row in the topic list. Reading has an order, and
+   an order you can see tells you where to start without being told. */
+.note-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.note-title {
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 2px 0 0;
+  letter-spacing: -0.01em;
+}
+
+/* The one line to remember, on an accent bar. It is first on the page so
+   that opening these notes a second time costs seconds, not minutes. */
+.note-key {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+/* Reading text, not interface text: wider line spacing than a .sub, and
+   full contrast, because these paragraphs are the thing you came for. */
+.note-p {
+  margin: 0;
+  line-height: 1.62;
+  font-size: 16px;
+}
+
+.note-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.62;
+  font-size: 16px;
+}
+.note-list li + li {
+  margin-top: 7px;
+}
+
+.note-code {
+  margin: 0;
+}
+/* The code box already carries a top margin for use inside a question. In
+   the notes the gap comes from the .stack, so take that margin back. */
+.note-code .code {
+  margin-top: 0;
+}
+
+/* What the code above really printed. `npm run verify` runs those exact
+   lines and compares, so this is a measurement, not a claim. */
+.note-out {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  background: var(--card-2);
+}
+.note-out-tag {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding-top: 3px;
+}
+.note-out pre {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.note-step {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "Read about X" under an answer. Quiet: it must not compete with the next
+   question, only be there when the reason did not land. */
+.read-about {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 15px;
+  text-decoration: none;
+}
+.read-about::after {
+  content: ' →';
+}

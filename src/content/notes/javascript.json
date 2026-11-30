@@ -1,0 +1,446 @@
+{
+  "topic": "javascript",
+  "sections": [
+    {
+      "id": "event-loop",
+      "title": "One thread and the event loop",
+      "key": "Plain code first. Then every promise. Then one timer.",
+      "covers": [
+        "Event loop order"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "JavaScript has ONE call stack. That is the whole meaning of \"single-threaded\": one job at a time, in the order the jobs arrive. While a job runs, nothing else can. A slow loop freezes the page."
+        },
+        {
+          "kind": "p",
+          "text": "So how does it do two things at once? It does not. Slow work, such as a timer or a network request, is handed to the browser. The browser does that work on the side. When it is finished, the browser puts a small job in a queue. JavaScript picks the job up when its stack is empty."
+        },
+        {
+          "kind": "p",
+          "text": "There are TWO queues. The order between them is the thing exams ask about."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Microtasks: what a promise hands back. A .then callback, and the line after an await.",
+            "Macrotasks: setTimeout, setInterval, and page events such as a click."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The rule has three steps. Run all the plain code. Then empty the WHOLE microtask queue. Only then take ONE macrotask. So a setTimeout of zero still runs after every promise."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "console.log('A')\nsetTimeout(() => {\n  console.log('B')\n})\nPromise.resolve().then(() => {\n  console.log('C')\n})\nconsole.log('D')",
+          "run": "node",
+          "output": "A\nD\nC\nB"
+        },
+        {
+          "kind": "p",
+          "text": "A and D are plain code, so they go first, in the order written. C is a microtask. B is a timer, and a timer waits for every microtask to finish, even when its delay is zero."
+        },
+        {
+          "kind": "p",
+          "text": "A trick for the exam: read the code twice. First pass, write down everything that prints straight away. Second pass, add the promises. Last, add the timers in the order they were set."
+        }
+      ]
+    },
+    {
+      "id": "var-let-const",
+      "title": "var, let and const",
+      "key": "let and const stay inside their block. var leaks out.",
+      "covers": [
+        "var versus let",
+        "const",
+        "Hoisting"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A block is anything between curly brackets: an if, a for, a plain pair of brackets. let and const live only inside the block where they are written. var ignores blocks completely and lives in the whole function."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "if (true) {\n  var a = 1\n  let b = 2\n}\nconsole.log(a)\nconsole.log(typeof b)",
+          "run": "node",
+          "output": "1\nundefined"
+        },
+        {
+          "kind": "p",
+          "text": "The var escaped the if and printed. The let did not escape, so b does not exist outside and typeof says undefined."
+        },
+        {
+          "kind": "p",
+          "text": "Hoisting is the other half of this. Before the code runs, JavaScript notes every name in the file. A var name starts out holding undefined, so reading it early is allowed and gives undefined. A let or const name exists but is locked until its own line runs, and touching it before then is an error."
+        },
+        {
+          "kind": "p",
+          "text": "const means you cannot point the name at anything else. It does NOT freeze what the name points at. A const array can still be changed."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const list = [1]\nlist.push(2)\nconsole.log(list.length)",
+          "run": "node",
+          "output": "2"
+        },
+        {
+          "kind": "p",
+          "text": "Use const by default. Use let when the value really must change. There is no good reason left to use var in new code."
+        }
+      ]
+    },
+    {
+      "id": "types-and-comparison",
+      "title": "Types and comparing them",
+      "key": "Always use ===. It compares without changing anything first.",
+      "covers": [
+        "Types",
+        "typeof",
+        "Comparison",
+        "Type coercion",
+        "Nullish coalescing",
+        "Logical operators"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "typeof hands back the name of a kind of value, as a lower-case word."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "console.log(typeof 1)\nconsole.log(typeof 'a')\nconsole.log(typeof true)\nconsole.log(typeof undefined)\nconsole.log(typeof null)\nconsole.log(typeof [])",
+          "run": "node",
+          "output": "number\nstring\nboolean\nundefined\nobject\nobject"
+        },
+        {
+          "kind": "p",
+          "text": "The last two surprise people. typeof null says object: that is a bug from 1995 that was never fixed, because fixing it would break old pages. And an array IS an object. To test for an array use Array.isArray(x)."
+        },
+        {
+          "kind": "p",
+          "text": "Now comparing. Two equals signs change the types before comparing. Three equals signs do not: different types means not equal, full stop."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "console.log('5' == 5)\nconsole.log('5' === 5)\nconsole.log(0 == '')\nconsole.log(null == undefined)\nconsole.log(null === undefined)",
+          "run": "node",
+          "output": "true\nfalse\ntrue\ntrue\nfalse"
+        },
+        {
+          "kind": "p",
+          "text": "Six values count as false when JavaScript wants a yes or no: false, 0, an empty string, null, undefined and NaN. Everything else counts as true, including the string \"0\", an empty array and an empty object."
+        },
+        {
+          "kind": "p",
+          "text": "That list explains the difference between || and ??. Two pipes give the right side whenever the left side is one of those six. Two question marks give the right side only when the left is null or undefined."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "console.log(0 || 5)\nconsole.log(0 ?? 5)\nconsole.log(null ?? 5)",
+          "run": "node",
+          "output": "5\n0\n5"
+        },
+        {
+          "kind": "p",
+          "text": "So ?? is the safe one for a number or a string that is allowed to be zero or empty. Using || there quietly throws the real value away."
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays and their methods",
+      "key": "Some methods change the array. Some give you a new one.",
+      "covers": [
+        "Arrays",
+        "Array methods",
+        "Spread",
+        "Rest parameters",
+        "Destructuring"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "This is the split to learn. Mixing the two groups up is the most common array bug there is."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "These CHANGE the array you call them on: push, pop, shift, unshift, splice, sort, reverse.",
+            "These leave it alone and give back something NEW: map, filter, slice, concat, join."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "map gives a new array of the same length. filter gives a new array that is shorter or the same. reduce boils the whole array down to one value."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const n = [1, 2, 3, 4]\nconst big = n.filter((x) => x > 2)\nconst sum = n.reduce(\n  (a, b) => a + b,\n)\nconsole.log(n.map((x) => x * 2))\nconsole.log(big)\nconsole.log(sum)\nconsole.log(n.length)",
+          "run": "node",
+          "output": "[ 2, 4, 6, 8 ]\n[ 3, 4 ]\n10\n4"
+        },
+        {
+          "kind": "p",
+          "text": "n itself is still four items long at the end. map and filter never touched it."
+        },
+        {
+          "kind": "p",
+          "text": "sort is the trap. With no argument it turns every item into text first, then sorts the text."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const a = [10, 9, 100]\na.sort()\nconsole.log(a)",
+          "run": "node",
+          "output": "[ 10, 100, 9 ]"
+        },
+        {
+          "kind": "p",
+          "text": "As text, \"100\" comes before \"9\", because 1 is before 9. For numbers you must pass a compare function: a.sort((x, y) => x - y)."
+        },
+        {
+          "kind": "p",
+          "text": "Three dots do two opposite jobs, and which one depends on where you write them. Inside a new array they SPREAD the items out. On the left of an equals sign they COLLECT what is left over, which is called rest."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const n = [1, 2, 3]\nconst more = [0, ...n]\nconst [first, ...rest] = more\nconsole.log(more)\nconsole.log(first)\nconsole.log(rest)",
+          "run": "node",
+          "output": "[ 0, 1, 2, 3 ]\n0\n[ 1, 2, 3 ]"
+        },
+        {
+          "kind": "p",
+          "text": "Pulling values out by position like that is called destructuring. It works on objects too, but there it goes by name: const { id } = user."
+        }
+      ]
+    },
+    {
+      "id": "strings-and-numbers",
+      "title": "Strings and numbers",
+      "key": "Strings never change. Every string method returns a new one.",
+      "covers": [
+        "Strings",
+        "Numbers",
+        "Math",
+        "Template strings",
+        "Operators"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A string cannot be edited in place. Methods such as toUpperCase, trim and slice all hand back a NEW string and leave the old one alone."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const s = 'hello'\ns.toUpperCase()\nconsole.log(s)\nconsole.log(s.toUpperCase())",
+          "run": "node",
+          "output": "hello\nHELLO"
+        },
+        {
+          "kind": "p",
+          "text": "The second line did its work and the answer was thrown away, because nothing caught it. This is the same idea as Java, and exams test it in both languages."
+        },
+        {
+          "kind": "p",
+          "text": "Back ticks make a template string. Inside one, ${...} is a hole, and whatever you put in the hole is run as JavaScript."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const name = 'Dara'\nconsole.log(`Hi ${name}`)\nconsole.log(`2 + 2 = ${2 + 2}`)",
+          "run": "node",
+          "output": "Hi Dara\n2 + 2 = 4"
+        },
+        {
+          "kind": "p",
+          "text": "Numbers next. JavaScript has one number type for everything, whole or not, so dividing does not cut the decimals off the way Java does."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "console.log(10 / 3)\nconsole.log(7 % 2)\nconsole.log(0.1 + 0.2)",
+          "run": "node",
+          "output": "3.3333333333333335\n1\n0.30000000000000004"
+        },
+        {
+          "kind": "p",
+          "text": "That last line is not a JavaScript bug. Computers store decimals in base 2, and a third of the usual decimals have no exact base 2 form, the same way a third has no exact decimal form. Never compare money with ===; compare the difference against a tiny number instead."
+        },
+        {
+          "kind": "p",
+          "text": "The plus sign is two operators wearing one hat. With two numbers it adds. With a string anywhere it joins. Minus has no joining job, so it always turns text into a number first."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "console.log('42' + 1)\nconsole.log('42' - 1)\nconsole.log(Number('42') + 1)",
+          "run": "node",
+          "output": "421\n41\n43"
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "Math.max(3, 9)   // 9\nMath.min(3, 9)   // 3\nMath.round(2.5)  // 3\nMath.floor(2.9)  // 2\nMath.ceil(2.1)   // 3\nMath.abs(-4)     // 4"
+        }
+      ]
+    },
+    {
+      "id": "promises-and-async",
+      "title": "Promises, async and await",
+      "key": "await pauses only its own function. Everything else carries on.",
+      "covers": [
+        "Promises",
+        "async and await"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A promise is a box for a value that is not here yet. It is in one of three states: pending while the work is going on, fulfilled when the value arrived, rejected when it went wrong. Once it leaves pending it never changes again."
+        },
+        {
+          "kind": "p",
+          "text": ".then runs when the value arrives. .catch runs when it fails. async and await are the same machine, written so it reads like ordinary top-to-bottom code."
+        },
+        {
+          "kind": "p",
+          "text": "An async function ALWAYS hands back a promise, even when you return a plain number from it."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "async function go() {\n  console.log('1')\n  await null\n  console.log('3')\n}\ngo()\nconsole.log('2')",
+          "run": "node",
+          "output": "1\n2\n3"
+        },
+        {
+          "kind": "p",
+          "text": "Look at what await did. There was nothing slow to wait for, and it still paused. The line after an await ALWAYS becomes a microtask. So the rest of go() was put in the queue, line 2 ran, and only then did 3 print."
+        },
+        {
+          "kind": "p",
+          "text": "That is why await does not freeze the page. It pauses one function, not the thread."
+        },
+        {
+          "kind": "p",
+          "text": "For errors, wrap the await in try and catch. A rejected promise with nothing to catch it is an unhandled rejection, and in Node it can stop the program."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "try {\n  const r = await fetch(url)\n  const data = await r.json()\n} catch (err) {\n  console.log('failed', err)\n}"
+        },
+        {
+          "kind": "p",
+          "text": "Note the two awaits. fetch gives you a response as soon as the headers arrive, and reading the body is a second wait."
+        }
+      ]
+    },
+    {
+      "id": "functions-this-closures",
+      "title": "Closures and this",
+      "key": "A closure is a function that remembers where it was written.",
+      "covers": [
+        "Closures",
+        "this"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "When you make a function inside another function, the inner one keeps hold of the outer one's variables. It keeps them even after the outer function has finished. That is a closure."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "function make() {\n  let n = 0\n  return () => {\n    n = n + 1\n    return n\n  }\n}\nconst next = make()\nnext()\nconsole.log(next())",
+          "run": "node",
+          "output": "2"
+        },
+        {
+          "kind": "p",
+          "text": "make() finished long ago, but n is still alive, because the returned function still needs it. Call next twice and you get 2. This is how you keep a private value that nothing outside can reach."
+        },
+        {
+          "kind": "p",
+          "text": "Now this. The value of this depends on HOW a function is called, not on where it was written. Called as obj.fn(), this is obj. Called on its own as fn(), this is undefined in strict mode."
+        },
+        {
+          "kind": "p",
+          "text": "An arrow function has no this of its own at all. It borrows the one from the code around it. That is exactly why arrows are the normal choice for a callback inside a class or a React component: they keep pointing at the right thing."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const obj = {\n  n: 1,\n  normal() {\n    return this.n\n  },\n  arrow: () => this,\n}"
+        },
+        {
+          "kind": "p",
+          "text": "normal() gives 1. arrow gives whatever this was outside the object, which is almost never what you wanted. Do not use an arrow for a method that needs this."
+        }
+      ]
+    },
+    {
+      "id": "objects-and-json",
+      "title": "Objects and JSON",
+      "key": "An object is shared, not copied. Two names, one object.",
+      "covers": [
+        "Objects",
+        "JSON"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Giving an object a second name does not make a second object. Both names point at the same thing, so a change through one shows through the other."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const a = { n: 1 }\nconst b = a\nb.n = 2\nconsole.log(a.n)",
+          "run": "node",
+          "output": "2"
+        },
+        {
+          "kind": "p",
+          "text": "Three dots make a real copy, one level deep."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const a = { n: 1 }\nconst b = { ...a }\nb.n = 2\nconsole.log(a.n)",
+          "run": "node",
+          "output": "1"
+        },
+        {
+          "kind": "p",
+          "text": "One level deep is the catch. If a value inside is itself an object, the copy and the original still share THAT one. This is called a shallow copy, and it is why React tells you to copy state instead of editing it: React compares by identity, and an edited object is still the same identity."
+        },
+        {
+          "kind": "p",
+          "text": "JSON is text. JSON.stringify turns an object into that text, and JSON.parse turns the text back into an object. It is how data travels over a network and how this app saves your progress."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const o = { a: 1, b: undefined }\nconsole.log(JSON.stringify(o))",
+          "run": "node",
+          "output": "{\"a\":1}"
+        },
+        {
+          "kind": "p",
+          "text": "stringify quietly drops anything it cannot write as text: undefined, and functions. A Date survives, but comes back as a string, not a Date, so you have to rebuild it yourself."
+        }
+      ]
+    }
+  ]
+}

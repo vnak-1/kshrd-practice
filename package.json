@@ -11,9 +11,10 @@
     "icons": "node scripts/make-icons.mjs",
     "validate": "node scripts/validate.mjs",
     "verify": "node scripts/verify.mjs",
+    "verify:notes": "node scripts/verify-notes.mjs",
     "count": "node scripts/count.mjs",
     "test": "vitest run",
-    "check": "npm run validate && npm run verify && npm run test && npm run build",
+    "check": "npm run validate && npm run verify && npm run verify:notes && npm run test && npm run build",
     "cold-read": "node scripts/cold-read.mjs",
     "why-audit": "node scripts/why-audit.mjs"
   },
