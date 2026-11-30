@@ -1,0 +1,242 @@
+{
+  "topic": "logic",
+  "sections": [
+    {
+      "id": "number-series",
+      "title": "Number series",
+      "key": "Write the gaps underneath. The pattern is almost always in the gaps.",
+      "covers": [
+        "Number series",
+        "Alternating series"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A series question gives numbers and asks what comes next. Do not stare at it. Work through a fixed checklist, in this order, and stop at the first one that fits."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "1. Subtract each number from the next. Are the gaps the same? Then it is adding a fixed amount.",
+            "2. Are the GAPS themselves going up evenly? Then the gaps have their own pattern.",
+            "3. Divide each by the one before. Is the answer always the same? Then it is multiplying.",
+            "4. Are they squares, cubes, or those plus or minus one?",
+            "5. Do odd positions and even positions each make their own series? That is an alternating series."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Step 1 and step 2 together solve most of them. Always write the gaps under the numbers; the answer usually appears without any more thinking."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "2   6   12   20   30   ?\n  4   6    8   10\n    2    2    2"
+        },
+        {
+          "kind": "p",
+          "text": "The gaps are 4, 6, 8, 10, so the next gap is 12 and the answer is 42. The row below shows the gaps between the gaps are steady at 2, which is what confirms it."
+        },
+        {
+          "kind": "p",
+          "text": "Step 5 is the one people miss. If nothing fits, split the series in two and look at every other number."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "3   10   5   20   7   40   ?\nodd spots:  3   5   7  (+2)\neven spots: 10  20  40 (x2)"
+        },
+        {
+          "kind": "p",
+          "text": "The next one is in an odd spot, so it follows 3, 5, 7 and the answer is 9. Two simple patterns plaited together look impossible until you separate them."
+        }
+      ]
+    },
+    {
+      "id": "letter-series",
+      "title": "Letters and codes",
+      "key": "Turn letters into numbers first. A is 1, Z is 26.",
+      "covers": [
+        "Letter series",
+        "Letter series going back",
+        "Coding and decoding",
+        "Word code puzzle"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Every letter puzzle becomes a number puzzle the moment you write the position of each letter. Learn a few anchors so you do not count from A every time."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "A1  B2  C3  D4  E5\nF6  G7  H8  I9  J10\nK11 L12 M13 N14 O15\nP16 Q17 R18 S19 T20\nU21 V22 W23 X24 Y25 Z26"
+        },
+        {
+          "kind": "p",
+          "text": "The anchors worth memorising are E5, J10, O15, T20, Y25. From any of those you are never more than two steps away."
+        },
+        {
+          "kind": "p",
+          "text": "Now a series is just a gap question again. C, F, I, L becomes 3, 6, 9, 12, so the gap is 3 and the next is 15, which is O."
+        },
+        {
+          "kind": "p",
+          "text": "Watch for a series that goes BACKWARDS, or one where the gap grows. Z, W, S, N is 26, 23, 19, 14, with gaps of 3, 4, 5, so the next gap is 6 and the answer is 8, which is H."
+        },
+        {
+          "kind": "p",
+          "text": "For a coding question, line the two words up letter by letter and write the shift for each one."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "CAT -> DBU\nC3 -> D4   (+1)\nA1 -> B2   (+1)\nT20 -> U21 (+1)\nso DOG -> EPH"
+        },
+        {
+          "kind": "p",
+          "text": "The shift is not always the same for every letter. Sometimes it is +1, +2, +3 going along the word, and sometimes the word is simply written backwards. Check the first two letters before you trust a rule."
+        },
+        {
+          "kind": "p",
+          "text": "One more trick: if a code looks random, try the OPPOSITE letter. A pairs with Z, B with Y, C with X. The two positions always add up to 27."
+        }
+      ]
+    },
+    {
+      "id": "odd-one-out",
+      "title": "Odd one out",
+      "key": "Find the rule that four of them share. The fifth breaks it.",
+      "covers": [
+        "Odd one out"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The question is never \"which looks different\". It is \"which rule do all but one obey\". Test rules in this order."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Are they all prime, or all but one?",
+            "Are they all squares or cubes?",
+            "Are they all multiples of the same number?",
+            "Are they all even, or all odd?",
+            "Do the digits of each add to the same thing?"
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "For words, the rules are different but the method is the same: are they all animals except one, all things with wheels, all tools, all made of the same stuff."
+        },
+        {
+          "kind": "p",
+          "text": "Be careful of a trap: more than one answer can look right. 2 is the only even prime, so in a list of primes it is odd one out for that reason, not for being small. Pick the rule that the OTHER four share most exactly."
+        }
+      ]
+    },
+    {
+      "id": "syllogisms",
+      "title": "Syllogisms",
+      "key": "Only use what is written. What is true in real life does not matter.",
+      "covers": [
+        "Syllogisms"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A syllogism gives two statements and asks which conclusions follow. The single most common mistake is using what you know about the world. The statements may be nonsense; follow them anyway."
+        },
+        {
+          "kind": "p",
+          "text": "Draw circles. It is faster than reasoning in words and it does not lie to you."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "\"All A are B\" : the A circle sits INSIDE the B circle.",
+            "\"No A are B\" : two circles that do not touch.",
+            "\"Some A are B\" : two circles that overlap a little."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Then the rule for the answer: a conclusion follows only if it is true in EVERY drawing you can make. If you can draw one picture that fits the statements but breaks the conclusion, it does not follow."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "All cats are animals.\nAll animals are alive.\n-> All cats are alive.   YES\n-> All animals are cats. NO"
+        },
+        {
+          "kind": "p",
+          "text": "The second fails because the animal circle is bigger: you can draw a dog inside animals and outside cats."
+        },
+        {
+          "kind": "p",
+          "text": "Two patterns worth knowing by heart. \"Some A are B\" always lets you say \"Some B are A\", because overlap works both ways. But \"All A are B\" does NOT let you say \"All B are A\", which is the error above."
+        }
+      ]
+    },
+    {
+      "id": "directions-and-order",
+      "title": "Directions, seating and ranking",
+      "key": "Draw it. Never hold a direction puzzle in your head.",
+      "covers": [
+        "Directions",
+        "Turning",
+        "Ranking",
+        "Seating",
+        "Days of the week"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "These are the easiest marks on the paper and the easiest to lose. The rule is the same for all of them: put it on paper."
+        },
+        {
+          "kind": "p",
+          "text": "For directions, draw the path with an arrow at each turn. Mark north at the top once and never move it."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Right turn: North to East to South to West to North.",
+            "Left turn: the same list backwards.",
+            "Two right turns, or two lefts, always face you the opposite way."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A common question asks the distance from the start, not the path length. Add the north and south moves to get one number, add the east and west moves to get another, and if both are left over you need the diagonal: the 3, 4, 5 triangle is the usual answer."
+        },
+        {
+          "kind": "p",
+          "text": "For ranking, the trap is counting a person twice. If someone is 7th from the left and 5th from the right, the total is 7 + 5 - 1, which is 11, not 12. You subtract one because that person was counted in both numbers."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "left, right = 7, 5\nprint(left + right - 1)",
+          "run": "python",
+          "output": "11"
+        },
+        {
+          "kind": "p",
+          "text": "For seating, draw the chairs before you read the clues again. In a circle facing the middle, someone's left is YOUR right as you look at the drawing, which is where most circle questions go wrong."
+        },
+        {
+          "kind": "p",
+          "text": "For days, count in sevens. Any number of days that divides by 7 lands on the same day, so for 100 days ahead take the remainder of 100 divided by 7, which is 2, and move two days forward."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "print(100 % 7)",
+          "run": "python",
+          "output": "2"
+        }
+      ]
+    }
+  ]
+}

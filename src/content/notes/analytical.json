@@ -1,0 +1,121 @@
+{
+  "topic": "analytical",
+  "sections": [
+    {
+      "id": "data-interpretation",
+      "title": "Reading tables and charts",
+      "key": "Read the question first. Then look at the table for only that number.",
+      "covers": [
+        "Data interpretation"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "These questions are not hard. They are long, and they are designed so that reading everything wastes your time. Work in this order."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "1. Read the QUESTION before you look at the table.",
+            "2. Find the row and the column it needs. Ignore the rest.",
+            "3. Check the units. Thousands and millions are the usual trick.",
+            "4. Work out the answer, then look at the options."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The four shapes that come up again and again:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Totals: add a row or a column.",
+            "Difference: one cell minus another.",
+            "Percent of total: one cell divided by its row or column total.",
+            "Percent change: between two years, divided by the EARLIER one."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "When a question asks which row rose the most, do not eyeball it. Write the differences in the margin. Two rows often rise by the same amount, and the one that LOOKS biggest is usually the one with the biggest starting number."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "feb = {'A': 50, 'B': 30, 'C': 42}\nmar = {'A': 65, 'B': 48, 'C': 57}\nfor k in feb:\n    print(k, mar[k] - feb[k])",
+          "run": "python",
+          "output": "A 15\nB 18\nC 15"
+        },
+        {
+          "kind": "p",
+          "text": "By eye, A looks like the big one because its numbers are large. B actually rose most. Subtracting takes five seconds and removes the guess."
+        },
+        {
+          "kind": "p",
+          "text": "A rise of the same AMOUNT is a bigger PERCENT for a smaller starting number, so always check which of the two the question asked for."
+        }
+      ]
+    },
+    {
+      "id": "puzzles",
+      "title": "Puzzles",
+      "key": "Give the unknown a letter. Write one equation per sentence.",
+      "covers": [
+        "Age puzzle",
+        "Mixture puzzle",
+        "Counting pairs",
+        "Ordering puzzle",
+        "Deduction puzzle"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Almost every puzzle becomes easy the moment you stop reading and start writing. One letter for the unknown, one line of algebra per sentence of the question."
+        },
+        {
+          "kind": "p",
+          "text": "Age puzzles have one rule that solves most of them: everybody ages at the same rate. In five years, every age in the question goes up by five."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "Now: father = 4 x son\nIn 10 years: f + 10 = 2(s + 10)\n4s + 10 = 2s + 20\n2s = 10, so s = 5, f = 20"
+        },
+        {
+          "kind": "p",
+          "text": "Mixture puzzles: track the PURE amount, not the mixture. Litres of alcohol, not litres of liquid. Adding water adds to the total and leaves the pure amount alone, which is the whole trick."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# 40 L at 20% alcohol\npure = 40 * 0.20\n# add 10 L of water\nprint(pure, pure / 50 * 100)",
+          "run": "python",
+          "output": "8.0 16.0"
+        },
+        {
+          "kind": "p",
+          "text": "The alcohol stayed at 8 litres; only the total grew, so the strength fell to 16%."
+        },
+        {
+          "kind": "p",
+          "text": "Counting pairs: the number of ways to pick 2 from n is n times n minus 1, divided by 2. The divide by 2 is because picking A then B is the same pair as B then A. If order DOES matter, do not divide."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "n = 6\nprint(n * (n - 1) // 2)\nprint(n * (n - 1))",
+          "run": "python",
+          "output": "15\n30"
+        },
+        {
+          "kind": "p",
+          "text": "For ordering and deduction puzzles, draw a grid with the people down the side and the possibilities across the top. Mark a definite no with a cross as soon as you read it. Crosses are worth more than ticks, because filling a row with crosses leaves the answer behind."
+        },
+        {
+          "kind": "p",
+          "text": "Start with the clue that fixes something absolutely, not the first clue printed. The question orders the clues to be awkward."
+        }
+      ]
+    }
+  ]
+}

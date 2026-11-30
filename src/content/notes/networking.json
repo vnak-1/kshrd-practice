@@ -1,0 +1,303 @@
+{
+  "topic": "networking",
+  "sections": [
+    {
+      "id": "osi-model",
+      "title": "The OSI layers",
+      "key": "Seven layers, bottom to top: Physical to Application.",
+      "covers": [
+        "OSI model"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The OSI model is a way of splitting networking into seven jobs, so people can say which part they mean. Learn the order and one example each."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "7 Application: HTTP, DNS, SMTP. What the program speaks.",
+            "6 Presentation: encryption and format, such as TLS.",
+            "5 Session: starting and ending a conversation.",
+            "4 Transport: TCP and UDP. Ports live here.",
+            "3 Network: IP and routers. IP addresses live here.",
+            "2 Data link: Ethernet, MAC addresses, switches.",
+            "1 Physical: the cable, the radio, the voltage."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Two facts exams ask for. An IP address is layer 3 and a port is layer 4, so a router works at 3 and a switch at 2."
+        },
+        {
+          "kind": "p",
+          "text": "The TCP/IP model is the shorter, real-world version with four layers: Link, Internet, Transport and Application. OSI layers 5, 6 and 7 are squashed into one Application layer."
+        }
+      ]
+    },
+    {
+      "id": "ip-addresses",
+      "title": "IPv4 addresses",
+      "key": "Four numbers, each 0 to 255. Part names the network, part names the host.",
+      "covers": [
+        "IPv4 basics",
+        "Private addresses",
+        "Private address ranges"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "An IPv4 address is 32 bits, written as four numbers separated by dots. Each number is 8 bits, so it runs from 0 to 255. Anything above 255 is not a valid address, which is the easiest question to get right on a test."
+        },
+        {
+          "kind": "p",
+          "text": "Every address splits into two parts: the front names the NETWORK, and the back names the HOST on it. The mask says where the split falls."
+        },
+        {
+          "kind": "p",
+          "text": "Some ranges are private. They are for use inside a home or office, never routed across the internet, and they are reused by everyone. There are exactly three, and the list is worth memorising."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "10.0.0.0 to 10.255.255.255, written 10.0.0.0/8.",
+            "172.16.0.0 to 172.31.255.255, written 172.16.0.0/12. Note it is 16 to 31, not 0 to 255.",
+            "192.168.0.0 to 192.168.255.255, written 192.168.0.0/16."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Also worth knowing: 127.0.0.1 is loopback, meaning this machine itself, and 169.254.x.x is the address a machine gives itself when it asked for one and got no answer, which is a sign that DHCP failed."
+        }
+      ]
+    },
+    {
+      "id": "subnetting",
+      "title": "Subnetting",
+      "key": "Hosts = 2 to the power of the free bits, minus 2.",
+      "covers": [
+        "CIDR and subnet masks",
+        "Usable hosts in a subnet",
+        "Finding the network address",
+        "Finding the broadcast address",
+        "First usable host",
+        "Small subnets",
+        "Splitting a network"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The /24 after an address is the number of bits that belong to the NETWORK. The bits left over belong to the hosts. Everything else is arithmetic on that one number."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "/24 leaves 8 bits. The mask is 255.255.255.0.",
+            "/26 leaves 6 bits. The mask is 255.255.255.192.",
+            "/30 leaves 2 bits. The mask is 255.255.255.252."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The host count is two to the power of the free bits, minus two. The two taken away are the network address itself, which is all host bits zero, and the broadcast address, which is all host bits one. Neither can be given to a machine."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "for bits in (8, 6, 4, 2):\n    print(bits, 2 ** bits - 2)",
+          "run": "python",
+          "output": "8 254\n6 62\n4 14\n2 2"
+        },
+        {
+          "kind": "p",
+          "text": "So a /24 holds 254 machines, not 256. A /30 holds just 2, which is why /30 is used for a link between two routers."
+        },
+        {
+          "kind": "p",
+          "text": "To find which subnet an address is in, work out the BLOCK SIZE: 256 minus the last number of the mask. The subnets then start at multiples of that block, and you count up to the one just below your address."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# 192.168.1.100/26\nmask_last = 192\nblock = 256 - mask_last\nstart = (100 // block) * block\nprint('block', block)\nprint('network', start)\nprint('bcast', start + block - 1)\nprint('first', start + 1)\nprint('last', start + block - 2)",
+          "run": "python",
+          "output": "block 64\nnetwork 64\nbcast 127\nfirst 65\nlast 126"
+        },
+        {
+          "kind": "p",
+          "text": "So 192.168.1.100/26 sits in the subnet 192.168.1.64, its broadcast is 192.168.1.127, and the usable addresses run from .65 to .126. The subnets of a /26 start at 0, 64, 128 and 192."
+        },
+        {
+          "kind": "p",
+          "text": "Splitting a network means borrowing host bits. Each bit you borrow DOUBLES the number of subnets and HALVES the size of each. Going from /24 to /26 borrows two bits: four subnets of 62 hosts each."
+        }
+      ]
+    },
+    {
+      "id": "tcp-and-udp",
+      "title": "TCP and UDP",
+      "key": "TCP checks everything arrived. UDP just sends and hopes.",
+      "covers": [
+        "TCP and UDP",
+        "TCP handshake"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Both live at layer 4 and both carry data between ports. They differ on whether delivery is guaranteed."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "TCP: connection first, every piece acknowledged, lost pieces sent again, order restored. Slower, and certain.",
+            "UDP: no connection, no acknowledgement, no re-sending, no order. Faster, and some of it may vanish."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Use TCP when every byte matters: web pages, email, file transfer, databases. Use UDP when being LATE is worse than being incomplete: live video, voice calls, games, and DNS lookups, which are small enough to simply ask again."
+        },
+        {
+          "kind": "p",
+          "text": "TCP opens with a three-way handshake, and the three message names are a standard question."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "1. The client sends SYN: I want to talk.",
+            "2. The server sends SYN-ACK: heard you, and I want to talk too.",
+            "3. The client sends ACK: heard you. Now data flows."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Closing takes four messages, using FIN, because each side shuts its own direction separately."
+        }
+      ]
+    },
+    {
+      "id": "ports",
+      "title": "The port numbers to know",
+      "key": "A port says which program on the machine. An IP says which machine.",
+      "covers": [
+        "Well known ports"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "An IP address gets you to the right computer. A port gets you to the right program on it. Ports run 0 to 65535, and 0 to 1023 are the well known ones."
+        },
+        {
+          "kind": "p",
+          "text": "The ones for getting onto a machine or moving files:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "20 and 21: FTP, data and control.",
+            "22: SSH, and SFTP goes over it.",
+            "23: Telnet, the old unencrypted one.",
+            "3306: MySQL. 5432: PostgreSQL."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The ones for the web and for mail:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "80: HTTP. 443: HTTPS.",
+            "25: SMTP, sending mail.",
+            "110: POP3. 143: IMAP. Both for reading mail.",
+            "53: DNS. This is the famous UDP one.",
+            "67 and 68: DHCP, server and client."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The pairs are the easiest way to remember them: 80 and 443 for the web, 20 and 21 for FTP, 67 and 68 for DHCP, 22 for the secure shell and 23 for the insecure one."
+        }
+      ]
+    },
+    {
+      "id": "http-status",
+      "title": "HTTP status codes",
+      "key": "The first digit tells you who has the problem.",
+      "covers": [
+        "HTTP status codes",
+        "HTTP status code ranges"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "You do not need to memorise every code. The first digit sorts them into five groups, and that alone answers most questions."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "1xx: still going. Rare.",
+            "2xx: it worked.",
+            "3xx: go somewhere else, a redirect.",
+            "4xx: YOUR request was wrong. The client is at fault.",
+            "5xx: the SERVER broke. Your request may have been fine."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The 4 versus 5 split is the one that is asked: 4 means you, 5 means them."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "200 OK. 201 Created, after a successful POST. 204 No Content.",
+            "301 moved for good. 302 moved for now.",
+            "400 Bad Request. 401 not signed in. 403 signed in but not allowed. 404 not found. 429 too many requests.",
+            "500 Internal Server Error. 502 Bad Gateway. 503 Service Unavailable."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "401 and 403 are the usual trap. 401 means the server does not know who you are, so signing in would help. 403 means it knows exactly who you are and you still may not."
+        }
+      ]
+    },
+    {
+      "id": "dns-dhcp-nat",
+      "title": "DNS, DHCP and NAT",
+      "key": "DNS turns names into addresses. DHCP hands addresses out. NAT shares one.",
+      "covers": [
+        "DNS",
+        "DHCP",
+        "NAT"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Three services you use constantly without seeing them. One sentence each is usually all a question wants."
+        },
+        {
+          "kind": "p",
+          "text": "DNS is the phone book. You type a name, and DNS gives back the IP address, because the network can only route numbers. It usually travels over UDP on port 53, since a lookup is tiny and simply asking again is cheaper than setting up a connection."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "A record: a name to an IPv4 address.",
+            "AAAA record: a name to an IPv6 address.",
+            "CNAME: a name that points at another name.",
+            "MX: where to deliver mail for this name."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "DHCP hands out the settings when a device joins a network: its IP address, the mask, the gateway and which DNS server to use. Without it you would type all four by hand on every device. A machine that gets no answer gives itself a 169.254 address, which is the sign DHCP failed."
+        },
+        {
+          "kind": "p",
+          "text": "NAT lets many devices share ONE public address. Your router swaps the private sender address for its own public one on the way out, remembers which device asked, and swaps it back on the way in. That is why your phone and laptop both look like one address from outside, and the main reason IPv4 has lasted this long."
+        }
+      ]
+    }
+  ]
+}

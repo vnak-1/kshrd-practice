@@ -1,0 +1,234 @@
+{
+  "topic": "html",
+  "sections": [
+    {
+      "id": "structure-and-tags",
+      "title": "Page structure and the usual tags",
+      "key": "head is information about the page. body is what people see.",
+      "covers": [
+        "Document structure",
+        "Common tags",
+        "Headings",
+        "Lists"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Every page has the same skeleton. The doctype is not a tag; it tells the browser to use modern rules rather than a 1990s compatibility mode."
+        },
+        {
+          "kind": "code",
+          "lang": "html",
+          "source": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>My page</title>\n  </head>\n  <body>\n    <h1>Hello</h1>\n  </body>\n</html>"
+        },
+        {
+          "kind": "p",
+          "text": "What goes in head is ABOUT the page and is not drawn: the title shown on the browser tab, the character set, links to stylesheets. What goes in body is what the visitor sees."
+        },
+        {
+          "kind": "p",
+          "text": "Headings run h1 to h6, and the number is the LEVEL, not the size. Do not skip from h1 to h4 to get a smaller look; set the size in CSS. One h1 per page is the usual advice."
+        },
+        {
+          "kind": "p",
+          "text": "Lists come in two kinds, and both hold only li elements as direct children."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "ul: unordered, shown with bullets. Order does not matter.",
+            "ol: ordered, shown with numbers. Order is part of the meaning."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The tags you will meet constantly: p for a paragraph, a for a link with its href, img with src and alt, div as a plain box with no meaning, span as the same thing inside a line of text."
+        },
+        {
+          "kind": "p",
+          "text": "div and span differ in one way. A div is a block: it starts on a new line and fills the width. A span is inline: it sits inside the text and is only as wide as its contents."
+        }
+      ]
+    },
+    {
+      "id": "attributes",
+      "title": "Attributes, id, class and data",
+      "key": "An id must be unique on the page. A class can repeat as often as you like.",
+      "covers": [
+        "Attribute defaults",
+        "Boolean attributes",
+        "id and class",
+        "Data attributes"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "An attribute goes in the opening tag and gives extra information: <a href=\"...\"> or <img alt=\"...\">."
+        },
+        {
+          "kind": "p",
+          "text": "id and class are the two you will use most, and the difference is the rule about repeating. An id names ONE element and must not appear twice on a page. A class is a group and may be on as many elements as you like. An element can carry several classes, separated by spaces."
+        },
+        {
+          "kind": "code",
+          "lang": "html",
+          "source": "<p id=\"intro\" class=\"lead big\">"
+        },
+        {
+          "kind": "p",
+          "text": "Some attributes are BOOLEAN: being there means true, and being absent means false. The value is ignored completely, which is the trap."
+        },
+        {
+          "kind": "code",
+          "lang": "html",
+          "source": "<button disabled>\n<button disabled=\"disabled\">\n<button disabled=\"false\">\n<!-- all three are disabled -->"
+        },
+        {
+          "kind": "p",
+          "text": "To switch a boolean attribute off you must REMOVE it. checked, selected, readonly, required and multiple all work this way."
+        },
+        {
+          "kind": "p",
+          "text": "A data- attribute is how you attach your own information to an element without inventing a name that might clash with a real attribute later. Anything starting with data- is valid HTML and is read in JavaScript through the dataset property."
+        },
+        {
+          "kind": "code",
+          "lang": "html",
+          "source": "<li data-user-id=\"7\">\n<!-- el.dataset.userId is \"7\" -->"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Forms and labels",
+      "key": "The label's for must match the input's id, exactly.",
+      "covers": [
+        "Forms",
+        "Forms and labels"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A form collects answers and sends them somewhere. The two attributes on the form itself are action, the address it goes to, and method, usually GET or POST."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "GET puts the answers in the web address. Use it for searches, which people want to bookmark and share.",
+            "POST puts them in the body of the request. Use it for anything that changes data or is private."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Every input needs a name. The name is the label the server sees; without it, that field is simply not sent."
+        },
+        {
+          "kind": "p",
+          "text": "A label joined to its input is the difference between a form that works for everyone and one that does not. The join is made by matching the label's for to the input's id."
+        },
+        {
+          "kind": "code",
+          "lang": "html",
+          "source": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\">"
+        },
+        {
+          "kind": "p",
+          "text": "They must be the same text exactly. Pointing at the name instead of the id is the usual mistake, and it silently does nothing."
+        },
+        {
+          "kind": "p",
+          "text": "When they match, tapping the words focuses the field, which is a much bigger target on a phone, and a screen reader announces the label when the field is reached."
+        },
+        {
+          "kind": "p",
+          "text": "The type attribute changes both the keyboard shown on a phone and the checking the browser does: text, email, number, password, checkbox, radio, date. Radio buttons that share one name become one group, so only one can be chosen."
+        }
+      ]
+    },
+    {
+      "id": "semantic-html",
+      "title": "Semantic HTML and access",
+      "key": "Pick the tag that says what the thing IS, not what it looks like.",
+      "covers": [
+        "Semantic HTML",
+        "Accessibility"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A div says nothing. Semantic tags say what a part of the page is, and the meaning is used by screen readers, search engines and the browser's own reader modes."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "header, nav, main, article, section, aside, footer for the layout.",
+            "button for something that does an action.",
+            "a for something that goes to an address."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "button or a is the choice people get wrong most. If it goes somewhere, it is a link. If it does something on this page, it is a button. A div with an onclick is neither: it cannot be reached by the keyboard and a screen reader will not announce it."
+        },
+        {
+          "kind": "p",
+          "text": "Four access rules that cost nothing and are asked about."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Every img needs an alt. Describe the picture, or write alt=\"\" when it is only decoration, so it is skipped.",
+            "Every input needs a label joined by for and id.",
+            "Headings must go in order, h1 then h2, because that is how a screen reader builds its table of contents.",
+            "Use the real button and a tags, so the keyboard works without you writing anything."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The best rule: reach for a plain HTML element before an ARIA attribute. A real button is better than a div with role=\"button\", because everything already works."
+        }
+      ]
+    },
+    {
+      "id": "parser-rules",
+      "title": "Rules the browser enforces for you",
+      "key": "The browser repairs bad nesting silently, and your CSS then misses.",
+      "covers": [
+        "Void elements",
+        "Nesting rules",
+        "How the parser changes your markup"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Some tags have no content and no closing tag at all. They are called void elements: img, br, hr, input, meta, link. Writing </img> is wrong. In HTML the slash in <br /> is allowed but does nothing; in JSX it is required."
+        },
+        {
+          "kind": "p",
+          "text": "Nesting is not free-form. Some tags may only hold certain children, and when you break the rule the browser does not show an error. It QUIETLY REARRANGES your markup, and what you then see in the inspector is not what you typed."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "ul and ol may only hold li directly.",
+            "A p may not hold a div. The browser closes the p for you, early.",
+            "A table gets a tbody inserted around its rows even if you did not write one."
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "html",
+          "source": "<p>One <div>Two</div> Three</p>\n<!-- becomes:\n<p>One </p>\n<div>Two</div>\n Three\n<p></p>                        -->"
+        },
+        {
+          "kind": "p",
+          "text": "Look at what happened. The first p closed before the div, the div came out as a sibling rather than a child, and an EMPTY p was left at the end. A rule written for p div now matches nothing, and the reason is invisible in your source file."
+        },
+        {
+          "kind": "p",
+          "text": "This is why the inspector is the truth and your file is only a request. When a selector that looks right matches nothing, check the inspector for a parent you did not write."
+        }
+      ]
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const TIMEOUT_MS = 20_000
 const POOL = 4
 
 const failures = []
-const counts = { node: 0, python: 0, java: 0 }
+const counts = { node: 0, python: 0, java: 0, sqlite: 0 }
 
 function run(cmd, args, opts = {}) {
   return new Promise((resolve) => {
@@ -65,6 +65,13 @@ async function runBlock(block, dir) {
     const file = join(dir, 'note.py')
     writeFileSync(file, `${block.source}\n`)
     return run('python3', ['-I', file], { cwd: dir })
+  }
+  if (block.run === 'sqlite') {
+    // The whole script is on screen, CREATE and INSERT included, so the
+    // reader can see what the table held. No hidden seed to drift from.
+    const file = join(dir, 'note.sql')
+    writeFileSync(file, `${block.source}\n`)
+    return run('sqlite3', ['-batch', '-noheader', ':memory:', `.read ${file}`], { cwd: dir })
   }
   if (block.run === 'java') {
     const file = join(dir, 'Main.java')

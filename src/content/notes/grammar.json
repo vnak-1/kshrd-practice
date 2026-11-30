@@ -1,0 +1,299 @@
+{
+  "topic": "grammar",
+  "sections": [
+    {
+      "id": "sentence-basics",
+      "title": "Where a sentence starts and stops",
+      "key": "Two complete sentences cannot be joined by a comma.",
+      "covers": [
+        "Sentence boundaries",
+        "Word order",
+        "Punctuation",
+        "There is and there are"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A sentence needs a subject and a verb, and it must make sense standing alone. The commonest written mistake in English is joining two of them with a comma. That is called a comma splice."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "WRONG:\n  I was tired, I went home.\n\nRIGHT:\n  I was tired, so I went home.\n  I was tired. I went home.\n  I was tired; I went home.\n  Because I was tired, I went\n  home."
+        },
+        {
+          "kind": "p",
+          "text": "Four fixes: add a joining word, use a full stop, use a semicolon, or make one half depend on the other. All four are correct, so pick the one that reads best."
+        },
+        {
+          "kind": "p",
+          "text": "English word order is fixed: subject, then verb, then object. Adverbs of frequency go BEFORE the main verb but AFTER the verb \"to be\"."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "She always arrives early.\nShe is always early."
+        },
+        {
+          "kind": "p",
+          "text": "Questions turn the order around with a helper verb. \"Where you did go?\" is wrong; \"Where did you go?\" is right. And a question INSIDE another sentence goes back to normal order: \"I asked where he went\", not \"where did he go\"."
+        },
+        {
+          "kind": "p",
+          "text": "There is or there are depends on what comes AFTER it, not before."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "There is a book on the table. One book.",
+            "There are two books on the table. Two books.",
+            "There is some water. Uncountable, so singular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbs",
+      "title": "Verbs",
+      "key": "He, she or it in the present simple takes an -s. The subject decides, not the nearest word.",
+      "covers": [
+        "Subject and verb agreement",
+        "Verb tense",
+        "Verb forms",
+        "Passive voice",
+        "Conditionals"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Agreement first. In the present simple, he, she and it take an -s on the verb. I, you, we and they do not. Apart from the verb \"be\", that -s is the only place English still marks who is doing it."
+        },
+        {
+          "kind": "p",
+          "text": "The trap is a long subject. Find the real subject and ignore anything between it and the verb."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "The box of books IS heavy.\n(the box is, not the books)\n\nEach of the students HAS a desk.\n(each is singular)"
+        },
+        {
+          "kind": "p",
+          "text": "Words that look plural but are singular: each, every, everyone, somebody, nobody, neither, either. They all take the -s."
+        },
+        {
+          "kind": "p",
+          "text": "The tenses you need most, in one line each."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Present simple: habits and facts. I work here.",
+            "Present continuous: happening now. I am working.",
+            "Past simple: finished, with a time. I worked yesterday.",
+            "Present perfect: finished, no time said, still relevant. I have worked here for two years."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "That last pair is the one exams test. Use the past simple with a finished time word such as yesterday or in 2020. Use the present perfect with since, for, already, yet and never. \"I have seen him yesterday\" is wrong for exactly this reason."
+        },
+        {
+          "kind": "p",
+          "text": "The passive turns the object into the subject: be plus the past participle. \"The letter was written by Dara.\" Use it when the doer is unknown or unimportant. In an exam essay, prefer the active voice: it is shorter and clearer."
+        },
+        {
+          "kind": "p",
+          "text": "Conditionals, by the shape of the if-half."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "First, real future: If it rains, I WILL stay.",
+            "Second, imaginary now: If it rained, I WOULD stay.",
+            "Third, the past changed: If it had rained, I WOULD HAVE stayed."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Never put will directly after if in the first conditional. \"If it will rain\" is the classic error."
+        }
+      ]
+    },
+    {
+      "id": "nouns-and-articles",
+      "title": "Nouns, articles and comparing",
+      "key": "Use a or an the first time, and the once the reader knows which one.",
+      "covers": [
+        "Articles",
+        "Countable and uncountable",
+        "Plurals",
+        "Comparatives"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The article rule in one line: a or an introduces something new, and the points at something both of you already know about."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "I bought a book. The book was\nexpensive."
+        },
+        {
+          "kind": "p",
+          "text": "Use an before a VOWEL SOUND, not a vowel letter. It is an hour, because the h is silent, and a university, because it starts with a y sound."
+        },
+        {
+          "kind": "p",
+          "text": "Use no article for plurals and uncountable nouns in general statements: \"Books are expensive\", not \"The books are expensive\", unless you mean particular ones."
+        },
+        {
+          "kind": "p",
+          "text": "Countable and uncountable decides several other words. Uncountable nouns have no plural and take singular verbs: information, advice, furniture, equipment, news, research, money, water. \"Informations\" and \"advices\" are not English words."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Countable: many, few, fewer, a number of.",
+            "Uncountable: much, little, less, an amount of.",
+            "Either: some, any, a lot of, plenty of."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "For comparing, the length of the word decides the form. One syllable takes -er and -est. Three or more take more and most. Two-syllable words go either way, and -y words take -ier."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "tall  taller  tallest\nhappy happier happiest\ncareful  more careful\n         most careful"
+        },
+        {
+          "kind": "p",
+          "text": "Never both at once. \"More taller\" is wrong. And use than, not from or that, after a comparative: \"bigger than mine\"."
+        }
+      ]
+    },
+    {
+      "id": "confusable-words",
+      "title": "Words that get mixed up",
+      "key": "Its means belonging to it. It is means it is.",
+      "covers": [
+        "Commonly confused words",
+        "Prepositions",
+        "Relative clauses"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The apostrophe pairs are the most tested and the easiest to fix, because there is a test you can run in your head: read the long form and see if the sentence still works."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "its = belonging to it. it's = it is or it has.",
+            "their = belonging to them. they're = they are. there = that place.",
+            "your = belonging to you. you're = you are.",
+            "whose = belonging to whom. who's = who is."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The words that change meaning completely:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "affect is the verb, effect is the noun. The rain AFFECTED the match; it had an EFFECT.",
+            "then is about time, than is for comparing.",
+            "lose is to misplace, loose is not tight.",
+            "advice is the noun, advise is the verb.",
+            "practice is the noun, practise is the verb in British English."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Prepositions mostly have to be learned as set phrases, but there are patterns for time and place."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "in: months, years, long periods, and inside a space. In June, in a box.",
+            "on: days, dates, and a surface. On Monday, on the table.",
+            "at: a clock time, and a point. At 5pm, at the door."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Relative clauses join two sentences with who, which or that. Use who for people and which for things. Use that for things in a clause that is ESSENTIAL to the meaning, and put no commas around it."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "The book that I bought was good.\n(which book: essential)\n\nMy car, which is red, is old.\n(extra detail: commas)"
+        },
+        {
+          "kind": "p",
+          "text": "If you can lift the clause out and the sentence still means the same thing, it takes commas and the word which. If lifting it out changes which one you mean, use that and no commas."
+        }
+      ]
+    },
+    {
+      "id": "essay-structure",
+      "title": "Writing the essay",
+      "key": "Plan five minutes, write twenty, check five. The plan is what earns the marks.",
+      "covers": [
+        "Essay structure"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The English part of this exam is writing, not multiple choice, so it is the one place where a method helps more than knowledge. Markers look for a clear position, a clear order, and correct sentences. They are not looking for long words."
+        },
+        {
+          "kind": "p",
+          "text": "Split your time before you write a single sentence."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "5 minutes: decide your position and list three reasons.",
+            "20 minutes: write, following the list, one reason per paragraph.",
+            "5 minutes: read it back and fix mistakes."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The shape that always works, in four or five paragraphs:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Introduction: say what the question is and state YOUR answer in one sentence. Do not keep the reader guessing.",
+            "Body 1: strongest reason. One sentence saying it, then an example, then a sentence linking back to your position.",
+            "Body 2: second reason, same shape.",
+            "Body 3 or the other side: admit one point against you, then say why your position still stands. This gains marks.",
+            "Conclusion: repeat your position in different words. Add nothing new."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Each body paragraph starts with a topic sentence, meaning a sentence that says what this paragraph is about. A marker who reads only your first sentences should still follow the whole argument."
+        },
+        {
+          "kind": "p",
+          "text": "Useful joining phrases, which cost nothing to learn: Firstly. Secondly. In addition. However. On the other hand. For example. As a result. In conclusion."
+        },
+        {
+          "kind": "p",
+          "text": "What loses marks: no clear position, paragraphs that each hold three unrelated ideas, repeating the question in the first line without answering it, and very long sentences. A short correct sentence always beats a long broken one."
+        },
+        {
+          "kind": "p",
+          "text": "In the last five minutes, check these four things in this order: does every verb agree with its subject, is every sentence a full sentence with no comma splices, are the tenses consistent, and are the articles there. Those four are where most of the easy marks sit."
+        }
+      ]
+    }
+  ]
+}

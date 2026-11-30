@@ -1,0 +1,362 @@
+{
+  "topic": "numerical",
+  "sections": [
+    {
+      "id": "percentages",
+      "title": "Percentages",
+      "key": "Percent change is always divided by the ORIGINAL, never the new number.",
+      "covers": [
+        "Percent of a number",
+        "Percent change",
+        "Percent increase",
+        "Working back from a percent",
+        "Successive discounts"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Percent means out of a hundred. To take a percent of something, turn the percent into a decimal and multiply."
+        },
+        {
+          "kind": "p",
+          "text": "For a change, the rule has one hard part: what you divide by. It is always the number you STARTED with."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "change = new - old\npercent = change / old * 100"
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "old, new = 80, 100\nup = (new - old) / old * 100\ndown = (old - new) / new * 100\nprint(round(up, 1))\nprint(round(down, 1))",
+          "run": "python",
+          "output": "25.0\n-20.0"
+        },
+        {
+          "kind": "p",
+          "text": "Going from 80 to 100 is a 25% rise. Going back from 100 to 80 is a 20% fall. The amount is 20 both times, but the starting number is different, so the percents do not match. That asymmetry is the most asked fact in this whole topic."
+        },
+        {
+          "kind": "p",
+          "text": "Working BACKWARDS is the other common shape: you are told the price after a change and asked the price before. Do not subtract the percent. Divide by the multiplier."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# 120 after a 20% rise\nprint(120 / 1.20)\n# 120 after a 20% fall\nprint(120 / 0.80)",
+          "run": "python",
+          "output": "100.0\n150.0"
+        },
+        {
+          "kind": "p",
+          "text": "Two discounts one after the other do NOT add up. A 20% discount then a further 10% is not 30% off, because the second one is taken from the already smaller price. Multiply the multipliers."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "price = 100\nafter = price * 0.80 * 0.90\nprint(after)\nprint(100 - after)",
+          "run": "python",
+          "output": "72.0\n28.0"
+        },
+        {
+          "kind": "p",
+          "text": "So it is 28% off in total, not 30%. The order does not matter: 0.8 times 0.9 is the same as 0.9 times 0.8."
+        }
+      ]
+    },
+    {
+      "id": "profit-and-interest",
+      "title": "Profit, loss and interest",
+      "key": "Profit percent is on the COST price, unless the question says otherwise.",
+      "covers": [
+        "Profit percent",
+        "Loss percent",
+        "Simple interest",
+        "Compound interest"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Profit is selling price minus cost price. The percent is that profit divided by the COST, because cost is what you started with."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "cost, sell = 400, 500\nprofit = sell - cost\nprint(profit / cost * 100)",
+          "run": "python",
+          "output": "25.0"
+        },
+        {
+          "kind": "p",
+          "text": "A loss works the same way with the subtraction the other way round, and it is still divided by the cost."
+        },
+        {
+          "kind": "p",
+          "text": "Interest comes in two kinds, and the difference is whether last year's interest earns interest this year."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Simple: the interest is worked out on the original amount every time. Interest = P x R x T / 100.",
+            "Compound: each year is worked out on the new, bigger total. Total = P x (1 + r) to the power of T."
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "P, r, T = 1000, 0.10, 3\nsimple = P * r * T\ncompound = P * (1 + r) ** T - P\nprint(simple)\nprint(round(compound, 2))",
+          "run": "python",
+          "output": "300.0\n331.0"
+        },
+        {
+          "kind": "p",
+          "text": "Compound gives 331 against simple's 300. The extra 31 is interest that the earlier interest earned. Over three years the gap is small; over twenty it is enormous."
+        },
+        {
+          "kind": "p",
+          "text": "A short cut worth knowing for two years of compounding: the extra over simple is exactly P times r squared."
+        }
+      ]
+    },
+    {
+      "id": "ratio-and-proportion",
+      "title": "Ratio and proportion",
+      "key": "Add the parts of the ratio first. That total is what you divide by.",
+      "covers": [
+        "Sharing in a ratio",
+        "Ratio from a difference",
+        "Inverse proportion",
+        "Fractions of what is left",
+        "Lowest common multiple"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "To share an amount in a ratio, add the numbers of the ratio to get the number of PARTS, divide the amount by that, then multiply each share by its own number."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "total = 600\na, b = 2, 3\npart = total / (a + b)\nprint(part * a, part * b)",
+          "run": "python",
+          "output": "240.0 360.0"
+        },
+        {
+          "kind": "p",
+          "text": "Sometimes you are given the DIFFERENCE instead of the total. The method is identical, except you divide by the difference of the ratio numbers rather than their sum."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# shares 2:5, gap is 90\ngap = 90\nprint(gap / (5 - 2) * 2)\nprint(gap / (5 - 2) * 5)",
+          "run": "python",
+          "output": "60.0\n150.0"
+        },
+        {
+          "kind": "p",
+          "text": "Inverse proportion is when one goes up as the other goes down. More workers, fewer days. The thing that stays the same is the PRODUCT, so multiply the pair you know and divide by the new number."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# 6 workers take 12 days\nwork = 6 * 12\nprint(work / 8)",
+          "run": "python",
+          "output": "9.0"
+        },
+        {
+          "kind": "p",
+          "text": "Fractions of what is LEFT is a careful-reading question. Each fraction applies to the remainder, not the original, so multiply the remainders instead of adding the fractions."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "money = 120\n# spent 1/3, so 2/3 is left\nleft = money * 2 // 3\n# then 1/4 OF THAT, 3/4 left\nleft = left * 3 // 4\nprint(left)",
+          "run": "python",
+          "output": "60"
+        },
+        {
+          "kind": "p",
+          "text": "He spent a third, then a quarter OF WHAT WAS LEFT, and 60 remains. Adding the fractions would have given seven twelfths spent and the wrong answer."
+        },
+        {
+          "kind": "p",
+          "text": "Last, the lowest common multiple. For \"two bells ring together again after how long\", you want the LCM. Multiply the two numbers and divide by their highest common factor."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "from math import gcd\na, b = 12, 18\nprint(a * b // gcd(a, b))",
+          "run": "python",
+          "output": "36"
+        }
+      ]
+    },
+    {
+      "id": "averages",
+      "title": "Averages",
+      "key": "Turn an average back into a TOTAL. Then the question is just adding.",
+      "covers": [
+        "Average and total",
+        "Average when one value is added",
+        "Mean and median"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The single most useful move in this topic: an average times the count gives you the total. Almost every average question is easy once you have the totals."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# 5 people average 40\ntotal = 40 * 5\n# a sixth joins, average is 42\nnew_total = 42 * 6\nprint(new_total - total)",
+          "run": "python",
+          "output": "52"
+        },
+        {
+          "kind": "p",
+          "text": "The sixth person scored 52. Notice you never needed any individual score: two totals and a subtraction did it all."
+        },
+        {
+          "kind": "p",
+          "text": "Mean and median are different, and a question often gives you a set where they differ on purpose."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Mean: add them all up, divide by how many.",
+            "Median: put them IN ORDER, take the middle one. With an even count, take the mean of the middle two."
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "vals = [12, 15, 16, 20, 27]\nmid = len(vals) // 2\nprint(sum(vals) / len(vals))\nprint(sorted(vals)[mid])",
+          "run": "python",
+          "output": "18.0\n16"
+        },
+        {
+          "kind": "p",
+          "text": "The mean is 18 and the median is 16. The big value of 27 drags the mean up, while the median does not notice it. That is why the median is used for things like house prices and salaries."
+        },
+        {
+          "kind": "p",
+          "text": "Always sort before taking a median. Forgetting is the usual mistake when the numbers are given out of order."
+        }
+      ]
+    },
+    {
+      "id": "speed-and-work",
+      "title": "Speed, distance and work",
+      "key": "Average speed is total distance over total time. Never the average of two speeds.",
+      "covers": [
+        "Speed",
+        "Average speed",
+        "Time and work",
+        "Fraction of work left"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Speed, distance and time make one triangle: distance equals speed times time. Cover the one you want and the other two show you the sum."
+        },
+        {
+          "kind": "p",
+          "text": "Units are where marks are lost. To turn km/h into m/s, multiply by 5 and divide by 18. The other way, multiply by 18 and divide by 5."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "print(72 * 5 / 18)",
+          "run": "python",
+          "output": "20.0"
+        },
+        {
+          "kind": "p",
+          "text": "Average speed is the trap. It is the TOTAL distance divided by the TOTAL time. It is not the average of the two speeds, because you spend longer going at the slower one."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "d = 60  # each way\nt = d / 30 + d / 60\nprint(2 * d / t)\nprint((30 + 60) / 2)",
+          "run": "python",
+          "output": "40.0\n45.0"
+        },
+        {
+          "kind": "p",
+          "text": "The real answer is 40, not 45. The slow half took twice as long, so it weighs twice as much in the average."
+        },
+        {
+          "kind": "p",
+          "text": "Work questions use the same idea upside down. Turn \"takes 6 days\" into \"does one sixth of the job per day\", add the rates, then turn the total rate back into days."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "a, b = 6, 12\nrate = 1/a + 1/b\nprint(1 / rate)",
+          "run": "python",
+          "output": "4.0"
+        },
+        {
+          "kind": "p",
+          "text": "Together they take 4 days. Notice it is less than either one alone, which is the check: if your answer is bigger than the fastest worker's time, you added days instead of rates."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# 3 days of a 10-day job are done\ndone = 3 / 10\nprint(1 - done)",
+          "run": "python",
+          "output": "0.7"
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "Basic probability",
+      "key": "Wanted outcomes over total outcomes. Always a number between 0 and 1.",
+      "covers": [
+        "Basic probability"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Probability is the number of outcomes you want, divided by the number of outcomes there are, when every outcome is equally likely."
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# a bag: 3 red, 5 blue\nred, blue = 3, 5\nprint(red / (red + blue))",
+          "run": "python",
+          "output": "0.375"
+        },
+        {
+          "kind": "p",
+          "text": "Two rules carry most questions."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "NOT something: take it away from 1.",
+            "This AND that, when one does not affect the other: multiply.",
+            "This OR that, when they cannot both happen: add."
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "python",
+          "source": "# two coins, both heads\nprint(0.5 * 0.5)\n# at least one head\nprint(1 - 0.5 * 0.5)",
+          "run": "python",
+          "output": "0.25\n0.75"
+        },
+        {
+          "kind": "p",
+          "text": "\"At least one\" is almost always easier through the opposite. Working out \"no heads at all\" and taking it from 1 beats listing every way of getting one or more."
+        },
+        {
+          "kind": "p",
+          "text": "Watch for whether something is put BACK. Drawing two balls without putting the first one back changes the second denominator, because there is one fewer ball in the bag."
+        }
+      ]
+    }
+  ]
+}

@@ -392,7 +392,7 @@ for (const file of files) {
 // claim a subtopic that a real question uses, because that claim is what
 // makes "Read about this" appear under an answer.
 
-const NOTE_RUNNERS = ['node', 'python', 'java']
+const NOTE_RUNNERS = ['node', 'python', 'java', 'sqlite']
 let noteSections = 0
 let noteBlocks = 0
 const coveredByTopic = new Map()

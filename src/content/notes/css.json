@@ -1,0 +1,250 @@
+{
+  "topic": "css",
+  "sections": [
+    {
+      "id": "selectors",
+      "title": "Selectors",
+      "key": "A space means inside. No space means the same element.",
+      "covers": [
+        "Selectors",
+        "Selector syntax",
+        "Pseudo-classes"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A selector answers one question: which elements does this rule apply to? Start with the three basic marks."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "p picks every <p> by tag name. No mark in front.",
+            ".note picks every element with class=\"note\". A dot.",
+            "#top picks the one element with id=\"top\". A hash."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Now the part that trips people up: joining them. A SPACE between two selectors means \"inside\". No space means \"the same element has both\"."
+        },
+        {
+          "kind": "code",
+          "lang": "css",
+          "source": "div p\n  /* every p inside a div */\ndiv.box\n  /* a div that HAS .box */\n.a .b\n  /* a .b inside an .a */\n.a.b\n  /* one element, both */"
+        },
+        {
+          "kind": "p",
+          "text": "Read a selector right to left, the way the browser does. For div.box, ask \"is it a div?\" and \"does it have box?\". For div p, ask \"is it a p?\" then \"is there a div above it?\"."
+        },
+        {
+          "kind": "p",
+          "text": "The combinators go further than a space."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "A > B: B is a DIRECT child of A, not a grandchild.",
+            "A + B: B is the very next sibling after A.",
+            "A ~ B: B is any later sibling of A."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A trap worth knowing: table > tr matches nothing, because the browser quietly inserts a tbody, so tr is a grandchild. Use table tr with a space."
+        },
+        {
+          "kind": "p",
+          "text": "Pseudo-classes start with one colon and pick a STATE or a position."
+        },
+        {
+          "kind": "list",
+          "items": [
+            ":hover while the pointer is on it.",
+            ":focus while it is the keyboard's target.",
+            ":first-child, :last-child, :nth-child(2) by position among siblings.",
+            ":not(.x) for everything that does not match."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Pseudo-ELEMENTS take two colons and make something that is not in the HTML at all: ::before and ::after. They need a content property or nothing appears."
+        }
+      ]
+    },
+    {
+      "id": "specificity",
+      "title": "Specificity and the cascade",
+      "key": "Count ids, then classes, then tags. More specific wins, whatever the order.",
+      "covers": [
+        "Specificity",
+        "The cascade",
+        "Inheritance"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "When two rules set the same property on the same element, one has to win. The browser decides in this order, and it only moves to the next step when the one before is a tie."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "1. Is one marked !important? It wins. Avoid needing this.",
+            "2. Which selector is more SPECIFIC? See the count below.",
+            "3. Still equal? The one written LATER in the file wins."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Specificity is a count of three numbers: ids, then classes, then tags. Compare the first number; only if it ties do you look at the second."
+        },
+        {
+          "kind": "code",
+          "lang": "css",
+          "source": "#top          -> 1, 0, 0\n.a.b          -> 0, 2, 0\ndiv.box       -> 0, 1, 1\nul li a       -> 0, 0, 3\n*             -> 0, 0, 0"
+        },
+        {
+          "kind": "p",
+          "text": "So #top beats .a.b, even though .a.b has more parts, because one id outranks any number of classes. And .a.b beats div.box, because two classes beat one."
+        },
+        {
+          "kind": "p",
+          "text": "A pseudo-class counts as a class. A pseudo-element counts as a tag. :not() itself counts as nothing, but what is INSIDE it counts normally."
+        },
+        {
+          "kind": "p",
+          "text": "Inheritance is a different thing from the cascade, and the two get mixed up. Some properties pass down to children on their own: colour, font, line-height, text-align. Most do NOT: border, padding, margin, background, width. A border on a div does not put a border on every paragraph inside it."
+        }
+      ]
+    },
+    {
+      "id": "box-model",
+      "title": "The box model",
+      "key": "width is the content only, unless you set box-sizing: border-box.",
+      "covers": [
+        "The box model",
+        "Properties"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Every element is a box with four rings, from the inside out: the content, then padding, then border, then margin."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "padding: space INSIDE the border. The background colour reaches it.",
+            "border: the line itself.",
+            "margin: space OUTSIDE the border. Always see-through."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Here is the rule that surprises everyone. By default, width sets the CONTENT only. Padding and border are added on top."
+        },
+        {
+          "kind": "code",
+          "lang": "css",
+          "source": ".box {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid;\n}\n/* really takes up 250px:\n   200 + 20 + 20 + 5 + 5    */"
+        },
+        {
+          "kind": "p",
+          "text": "That is why two boxes set to 50% in a row do not fit side by side once you add padding. The fix is one line, and most projects set it for everything."
+        },
+        {
+          "kind": "code",
+          "lang": "css",
+          "source": "* { box-sizing: border-box; }"
+        },
+        {
+          "kind": "p",
+          "text": "With border-box, width means the whole visible box, and the padding and border are taken from the inside. 200px stays 200px."
+        },
+        {
+          "kind": "p",
+          "text": "One more quirk: margins stack. Two boxes, one with 20px below and the next with 30px above, end up 30px apart, not 50. That is called margin collapsing, and it only happens top-to-bottom, never side-to-side."
+        }
+      ]
+    },
+    {
+      "id": "flexbox",
+      "title": "Flexbox",
+      "key": "justify-content follows the direction. align-items crosses it.",
+      "covers": [
+        "Flexbox"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "display: flex on a parent lays its children out in a line. Everything else is about which line and where on it."
+        },
+        {
+          "kind": "p",
+          "text": "flex-direction sets the MAIN axis: row, the default, goes across; column goes down. The other direction is the CROSS axis."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "justify-content moves things along the main axis.",
+            "align-items moves things along the cross axis."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "That pair is the whole thing, and the reason people get it wrong is that the two swap meaning when you set column."
+        },
+        {
+          "kind": "code",
+          "lang": "css",
+          "source": ".row {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n/* row:    centred across\n   column: centred downward */"
+        },
+        {
+          "kind": "p",
+          "text": "The useful values for justify-content are flex-start, center, flex-end, space-between, which pushes the first and last to the edges, and space-around."
+        },
+        {
+          "kind": "p",
+          "text": "gap adds space between the children without any margin maths, and it does not add space at the outer edges. Use it instead of margins on the children."
+        },
+        {
+          "kind": "p",
+          "text": "By default children sit on ONE line and shrink to fit. Add flex-wrap: wrap to let them fall onto a second line."
+        }
+      ]
+    },
+    {
+      "id": "writing-css",
+      "title": "Writing it correctly",
+      "key": "Property and value are joined by a colon. Each pair ends in a semicolon.",
+      "covers": [
+        "Writing CSS"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The shape never changes: a selector, curly brackets, and inside, pairs of property: value;."
+        },
+        {
+          "kind": "code",
+          "lang": "css",
+          "source": "selector {\n  property: value;\n  another: value;\n}"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "A colon between the name and the value. Not an equals sign.",
+            "A semicolon after each pair. The last one may be left off, but leaving it on means you never break the rule by adding a line.",
+            "A comment is /* like this */. There is no // comment in CSS."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Commas in a selector mean OR, and each part stands on its own. h1, h2 .x applies to every h1, and to any .x inside an h2. It does not apply .x to the h1."
+        },
+        {
+          "kind": "p",
+          "text": "An unknown property or an invalid value is ignored silently. Nothing warns you, so a typo such as colour instead of color simply does nothing at all."
+        }
+      ]
+    }
+  ]
+}

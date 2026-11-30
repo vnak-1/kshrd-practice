@@ -1,0 +1,305 @@
+{
+  "topic": "sql",
+  "sections": [
+    {
+      "id": "clause-order",
+      "title": "The order of the clauses",
+      "key": "SELECT FROM WHERE GROUP BY HAVING ORDER BY LIMIT. Always that order.",
+      "covers": [
+        "SELECT and WHERE",
+        "ORDER BY",
+        "LIMIT",
+        "DISTINCT",
+        "Aliases with AS",
+        "Sorting on two columns"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A query's clauses must be written in one fixed order. Put them in another order and it is a syntax error, not a slower query. This is worth memorising as a sentence."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "SELECT   which columns\nFROM     which table\nWHERE    which rows\nGROUP BY what to bundle\nHAVING   which bundles\nORDER BY how to sort\nLIMIT    how many"
+        },
+        {
+          "kind": "p",
+          "text": "The database does NOT run them in that order, which is why some errors look odd. It finds the rows first and picks the columns nearly last. That is why WHERE cannot use an alias made in SELECT, but ORDER BY can."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE s (\n  name TEXT, mark INT, cls TEXT\n);\nINSERT INTO s VALUES\n  ('Dara', 70, 'A'),\n  ('Sok', 85, 'B'),\n  ('Mey', 70, 'A');\n\nSELECT name, mark AS score\nFROM s\nWHERE mark >= 70\nORDER BY mark DESC, name ASC\nLIMIT 2;",
+          "run": "sqlite",
+          "output": "Sok|85\nDara|70"
+        },
+        {
+          "kind": "p",
+          "text": "Read the sort. ORDER BY takes several columns, and the later ones only break ties in the earlier ones. Sok is first on mark. Dara and Mey tie on 70, so the second column decides, and Dara comes first by name. DESC is highest first, ASC is lowest first and is the default."
+        },
+        {
+          "kind": "p",
+          "text": "AS renames a column in the OUTPUT only. The word AS can be left out, but writing it is clearer."
+        },
+        {
+          "kind": "p",
+          "text": "DISTINCT removes duplicate ROWS from the result, not duplicate values in one column. It applies to everything in the SELECT list together."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE s (\n  cls TEXT, mark INT\n);\nINSERT INTO s VALUES\n  ('A', 70), ('A', 70), ('B', 70);\n\nSELECT DISTINCT cls, mark FROM s;",
+          "run": "sqlite",
+          "output": "A|70\nB|70"
+        },
+        {
+          "kind": "p",
+          "text": "Two rows survived, not one, because DISTINCT looked at the PAIR. The two A rows were identical and collapsed to one."
+        }
+      ]
+    },
+    {
+      "id": "filtering",
+      "title": "LIKE, IN and BETWEEN",
+      "key": "In LIKE, % is any number of characters and _ is exactly one.",
+      "covers": [
+        "LIKE",
+        "IN",
+        "BETWEEN"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "These three shorten a WHERE that would otherwise be long."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "IN (a, b, c) is a shorter OR. The value must be one of the list.",
+            "BETWEEN x AND y includes BOTH ends. 1 AND 3 matches 1, 2 and 3.",
+            "LIKE matches a pattern in text."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The two LIKE wildcards are the part exams ask about. % stands for any run of characters, including none at all. _ stands for exactly one character."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE t (w TEXT);\nINSERT INTO t VALUES\n  ('cat'), ('cart'),\n  ('cut'), ('ca');\n\nSELECT w FROM t\nWHERE w LIKE 'c_t';\n\nSELECT w FROM t\nWHERE w LIKE 'ca%';",
+          "run": "sqlite",
+          "output": "cat\ncut\ncat\ncart\nca"
+        },
+        {
+          "kind": "p",
+          "text": "The first query took cat and cut: c, exactly one character, then t. It refused cart, which has two in the middle, and ca, which has none. The second took everything starting with ca, including ca itself, because % is allowed to match nothing."
+        },
+        {
+          "kind": "p",
+          "text": "So %a% is anywhere, a% is starts with, and %a is ends with."
+        }
+      ]
+    },
+    {
+      "id": "nulls",
+      "title": "NULL, and why it breaks comparisons",
+      "key": "NULL is unknown. Use IS NULL, because = NULL is never true.",
+      "covers": [
+        "Comparing with NULL",
+        "IS NULL",
+        "SUM and NULL",
+        "AVG and NULL",
+        "NULL in arithmetic",
+        "COUNT of a column"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "NULL does not mean zero and does not mean an empty string. It means UNKNOWN. Once you read it that way, every rule below follows."
+        },
+        {
+          "kind": "p",
+          "text": "Is an unknown number equal to 5? Nobody can say. So the answer is not true and not false: it is unknown, and WHERE only keeps rows where the test came out TRUE. That is why = NULL never matches anything, not even a row that is null."
+        },
+        {
+          "kind": "p",
+          "text": "The same goes for arithmetic. Unknown plus 10 is still unknown, so any sum touching a NULL comes out NULL."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE t (n INT);\nINSERT INTO t VALUES\n  (10), (NULL), (20);\n\nSELECT count(*) FROM t;\nSELECT count(n) FROM t;\nSELECT sum(n) FROM t;\nSELECT avg(n) FROM t;\n\nSELECT count(*) FROM t\nWHERE n = NULL;\n\nSELECT count(*) FROM t\nWHERE n IS NULL;",
+          "run": "sqlite",
+          "output": "3\n2\n30\n15.0\n0\n1"
+        },
+        {
+          "kind": "p",
+          "text": "Read that result line by line, it is the whole topic:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "count(*) is 3. It counts ROWS and never looks inside them.",
+            "count(n) is 2. Counting a COLUMN skips the nulls.",
+            "sum is 30, not NULL. The aggregate functions IGNORE nulls rather than being poisoned by them.",
+            "avg is 15, which is 30 divided by TWO, not by three. This is the one that catches people.",
+            "= NULL found nothing, even though a null row is sitting there.",
+            "IS NULL found it. That is the only way to ask."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "So aggregates skip nulls, but a plain + does not. Use COALESCE(n, 0) when you want a null to count as zero."
+        }
+      ]
+    },
+    {
+      "id": "grouping",
+      "title": "GROUP BY and HAVING",
+      "key": "WHERE filters rows before grouping. HAVING filters groups after.",
+      "covers": [
+        "GROUP BY",
+        "GROUP BY and HAVING",
+        "HAVING with COUNT",
+        "WHERE and HAVING",
+        "COUNT(*)"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "GROUP BY bundles rows that share a value, and then each aggregate function gives one answer PER BUNDLE instead of one for the whole table."
+        },
+        {
+          "kind": "p",
+          "text": "The rule that follows: every column in SELECT must either be in the GROUP BY, or be inside an aggregate such as count, sum, avg, min or max. Anything else has no single value for the bundle."
+        },
+        {
+          "kind": "p",
+          "text": "WHERE and HAVING look similar and run at different moments. WHERE runs FIRST, on rows, before any bundling. HAVING runs AFTER, on the finished bundles, and it is the only one that can test a count."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE s (\n  cls TEXT, mark INT\n);\nINSERT INTO s VALUES\n  ('A', 80), ('A', 40), ('A', 90),\n  ('B', 85), ('B', 95),\n  ('C', 70);\n\nSELECT cls, count(*), avg(mark)\nFROM s\nWHERE mark >= 50\nGROUP BY cls\nHAVING count(*) >= 2\nORDER BY cls;",
+          "run": "sqlite",
+          "output": "A|2|85.0\nB|2|90.0"
+        },
+        {
+          "kind": "p",
+          "text": "Follow it through. WHERE threw away the single 40 before anything was bundled. Then the rows were grouped by class. Then HAVING dropped class C, which had only one row left. A's average is 85, the average of 80 and 90, because the 40 was already gone."
+        },
+        {
+          "kind": "p",
+          "text": "That last point is the exam question in one line: move a condition between WHERE and HAVING and the averages change."
+        }
+      ]
+    },
+    {
+      "id": "joins",
+      "title": "Joins and subqueries",
+      "key": "INNER keeps only matches. LEFT keeps every row on the left.",
+      "covers": [
+        "INNER JOIN",
+        "LEFT JOIN",
+        "Subqueries"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A join puts two tables side by side, matching rows with the ON condition. The only question is what happens to a row with no partner."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "INNER JOIN: a row with no match is dropped from both sides.",
+            "LEFT JOIN: every row of the LEFT table is kept, and the right-hand columns come out NULL when there is no match."
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE u (\n  id INT, name TEXT\n);\nCREATE TABLE o (id INT, uid INT);\nINSERT INTO u VALUES\n  (1,'Dara'),\n  (2,'Sok'),\n  (3,'Mey');\nINSERT INTO o VALUES\n  (10,1), (11,1), (12,2);\n\nSELECT u.name, count(o.id)\nFROM u\nLEFT JOIN o ON o.uid = u.id\nGROUP BY u.name\nORDER BY u.name;",
+          "run": "sqlite",
+          "output": "Dara|2\nMey|0\nSok|1"
+        },
+        {
+          "kind": "p",
+          "text": "Mey appears with 0 because LEFT JOIN kept her. With INNER JOIN she would have vanished entirely, and you would never know she had no orders."
+        },
+        {
+          "kind": "p",
+          "text": "Note what was counted: count(o.id), not count(*). For Mey the joined row exists but o.id is NULL, so counting the COLUMN gives 0 while count(*) would have given 1. The null rule from the last section decides the answer here."
+        },
+        {
+          "kind": "p",
+          "text": "A subquery is a query inside a query, in brackets. Use it when the condition needs a number the database has to work out first."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE s (\n  name TEXT, mark INT\n);\nINSERT INTO s VALUES\n  ('Dara', 60),\n  ('Sok', 90),\n  ('Mey', 75);\n\nSELECT name FROM s\nWHERE mark >\n  (SELECT avg(mark) FROM s)\nORDER BY name;",
+          "run": "sqlite",
+          "output": "Sok"
+        },
+        {
+          "kind": "p",
+          "text": "The inner query runs first and gives 75, the average of 60, 90 and 75. The outer query then keeps marks ABOVE 75, so only Sok passes."
+        },
+        {
+          "kind": "p",
+          "text": "Mey is exactly 75 and does not pass, because > does not include the value itself. Change it to >= and Mey appears. That single character is the kind of difference an exam hides in a long question, so read the comparison twice."
+        }
+      ]
+    },
+    {
+      "id": "changing-data",
+      "title": "INSERT, UPDATE and DELETE",
+      "key": "An UPDATE or DELETE with no WHERE hits every row in the table.",
+      "covers": [
+        "INSERT",
+        "UPDATE without WHERE",
+        "DELETE and DROP"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Three commands change data, and all three are easy to write correctly and dangerous to write carelessly."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "INSERT INTO t (a, b)\nVALUES (1, 'x');\n\nUPDATE t SET b = 'y'\nWHERE a = 1;\n\nDELETE FROM t WHERE a = 1;"
+        },
+        {
+          "kind": "p",
+          "text": "The WHERE is optional in the language and compulsory in practice. Leave it off an UPDATE and every row in the table is changed. Leave it off a DELETE and every row is gone. There is no warning and no undo once it is committed."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "source": "CREATE TABLE t (a INT, b TEXT);\nINSERT INTO t VALUES\n  (1,'x'), (2,'x');\n\nUPDATE t SET b = 'y';\nSELECT a, b FROM t ORDER BY a;",
+          "run": "sqlite",
+          "output": "1|y\n2|y"
+        },
+        {
+          "kind": "p",
+          "text": "Both rows changed, because there was no WHERE. A habit worth building: write the WHERE first, run it as a SELECT, check the rows that come back, and only then turn it into an UPDATE."
+        },
+        {
+          "kind": "p",
+          "text": "Last, three words that are not the same thing."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "DELETE removes rows. The table stays, and a WHERE can limit it.",
+            "TRUNCATE empties the whole table quickly. The table stays.",
+            "DROP removes the TABLE ITSELF, structure and all."
+          ]
+        }
+      ]
+    }
+  ]
+}
