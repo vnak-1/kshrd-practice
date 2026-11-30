@@ -1,0 +1,289 @@
+{
+  "topic": "react",
+  "sections": [
+    {
+      "id": "jsx-rules",
+      "title": "The JSX rules",
+      "key": "JSX is JavaScript wearing HTML clothes. Where they clash, JavaScript wins.",
+      "covers": [
+        "JSX rules"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "JSX looks like HTML, but it is turned into JavaScript before it runs. Every odd rule below comes from that one fact."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "className, not class. \"class\" is a JavaScript keyword.",
+            "htmlFor, not for. \"for\" is the loop keyword.",
+            "Every tag must be closed. Write <img /> and <br />, never <img>.",
+            "One parent element only. Wrap siblings in a <div>, or in <> </>, which is a fragment and adds nothing to the page.",
+            "Braces mean \"JavaScript here\": {user.name}, {1 + 2}, {items.map(...)}.",
+            "Event props are camelCase: onClick, onChange, onSubmit.",
+            "Comments are {/* like this */}, because a comment is JavaScript too."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The style prop catches everyone. It takes an OBJECT, not a string, so you see two sets of braces: the outer pair says \"JavaScript here\", and the inner pair is the object itself. The property names are camelCase as well."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "<p style={{ fontSize: 14 }}>\n  Hi\n</p>"
+        },
+        {
+          "kind": "p",
+          "text": "One more trap. Returning several elements needs ONE parent, and the return has to start on the same line as the word return, or JavaScript quietly adds a semicolon and your component returns nothing. Open a bracket on the return line and you are safe."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "return (\n  <>\n    <h1>Title</h1>\n    <p>Text</p>\n  </>\n)"
+        }
+      ]
+    },
+    {
+      "id": "components-and-props",
+      "title": "Components and props",
+      "key": "A component is a function that returns JSX. Props are its one argument.",
+      "covers": [
+        "Components",
+        "Props",
+        "State and props"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "That is the whole definition. A component is a function returning JSX, and you call it by writing it as a tag. Its name must start with a CAPITAL letter, or React treats it as a plain HTML tag and renders nothing useful."
+        },
+        {
+          "kind": "p",
+          "text": "Everything you write as an attribute arrives together, as ONE object, normally called props. That is why you can unpack it with braces in the argument list."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "function Card({ title, wide }) {\n  return <h2>{title}</h2>\n}\n\n<Card title=\"Hi\" wide />"
+        },
+        {
+          "kind": "p",
+          "text": "A prop written with no value, like wide above, arrives as true."
+        },
+        {
+          "kind": "p",
+          "text": "Props are READ ONLY. A component must never change the props it was given. They belong to the parent that passed them down."
+        },
+        {
+          "kind": "p",
+          "text": "props.children is special: it holds whatever you put BETWEEN the opening and closing tags. It is how you write a wrapper component."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "function Box({ children }) {\n  return <div className=\"box\">\n    {children}\n  </div>\n}"
+        },
+        {
+          "kind": "p",
+          "text": "Props versus state, the question that gets asked every time: props come from OUTSIDE and the component cannot change them. State lives INSIDE the component and the component changes it. Props flow down, one way only."
+        },
+        {
+          "kind": "p",
+          "text": "When two components need the same value, you do not pass it sideways. You move the state up to the nearest parent of both and pass it down to each. That is called lifting state up."
+        }
+      ]
+    },
+    {
+      "id": "usestate",
+      "title": "useState and why the old value shows",
+      "key": "Setting state asks for a new render. It does not change the variable now.",
+      "covers": [
+        "useState",
+        "State"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "useState gives you back a pair: the current value, and a function that asks React for a new render with a new value. You unpack the pair with square brackets, because it is an array."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "const [n, setN] = useState(0)"
+        },
+        {
+          "kind": "p",
+          "text": "The argument is only the STARTING value, used on the first render and ignored afterwards."
+        },
+        {
+          "kind": "p",
+          "text": "Now the part that confuses everyone. Calling setN does not change n on the spot. n is a const inside this render, and it keeps its old value until the next render runs."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "function add() {\n  setN(n + 1)\n  console.log(n) // the OLD value\n}"
+        },
+        {
+          "kind": "p",
+          "text": "That also explains why calling setN(n + 1) twice in a row only adds one. Both calls read the same old n. When the new value depends on the old one, pass a FUNCTION instead, and React hands you the latest."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "setN((old) => old + 1)\nsetN((old) => old + 1)\n// now it really adds two"
+        },
+        {
+          "kind": "p",
+          "text": "Last rule: never edit state in place. Do not push to a state array or set a field on a state object. React decides whether to redraw by checking whether the value is a DIFFERENT object, and an edited one is still the same object, so nothing happens. Make a new one."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "setItems([...items, newItem])\nsetUser({ ...user, name: 'Dara' })"
+        }
+      ]
+    },
+    {
+      "id": "lists-and-keys",
+      "title": "Lists and keys",
+      "key": "A key tells React which item is which between two renders.",
+      "covers": [
+        "Lists and keys"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "To show a list you use map, because map gives back an array of JSX, and React renders an array by rendering each item."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "{items.map((item) => (\n  <li key={item.id}>\n    {item.name}\n  </li>\n))}"
+        },
+        {
+          "kind": "p",
+          "text": "Every item needs a key. The key is not for you and not for the browser: it is how React works out, between two renders, which item is the same item. With it, React moves rows. Without it, React has to guess, and it redraws more than it needs to."
+        },
+        {
+          "kind": "p",
+          "text": "Use the item's own stable id. The array position is a bad key, and here is exactly why: delete the first row, and every later item shifts down one position. React sees the same keys 0, 1, 2 in the same places, decides nothing moved, and leaves the old contents where they are. Typed text and checkboxes end up on the wrong rows."
+        },
+        {
+          "kind": "p",
+          "text": "Index as a key is only safe when the list never changes order, never has items added at the front, and never has items removed."
+        },
+        {
+          "kind": "p",
+          "text": "A detail exams like: key is NOT a prop. The component you put it on cannot read props.key. React takes it for itself. If the child needs the id too, pass it a second time under another name."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "<Row key={item.id} id={item.id} />"
+        }
+      ]
+    },
+    {
+      "id": "useeffect",
+      "title": "useEffect and the rules of hooks",
+      "key": "The dependency array decides WHEN the effect runs again.",
+      "covers": [
+        "useEffect",
+        "Rules of hooks"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "useEffect is for reaching outside React: a network request, a timer, a subscription, the document title. It runs AFTER the render is on screen."
+        },
+        {
+          "kind": "p",
+          "text": "The second argument is the whole story. Learn these three shapes."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "useEffect(fn, []) : runs ONCE, after the first render.",
+            "useEffect(fn, [x]) : runs after the first render, and again whenever x has changed.",
+            "useEffect(fn) with no array: runs after EVERY render. This is almost always a bug, and the classic infinite loop is this plus a setState inside."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "If the effect starts something that keeps going, return a function to stop it. React runs that cleanup before the next run of the effect, and once more when the component leaves the screen."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "useEffect(() => {\n  const id = setInterval(\n    tick, 1000,\n  )\n  return () => clearInterval(id)\n}, [])"
+        },
+        {
+          "kind": "p",
+          "text": "In development, React Strict Mode mounts your component, unmounts it and mounts it again on purpose, so an effect you see run twice is usually not broken. It is React checking that your cleanup works. In the built app it runs once."
+        },
+        {
+          "kind": "p",
+          "text": "The rules of hooks are short and absolute. Call hooks at the TOP level of a component, never inside an if, a loop or a nested function, and only from a component or from another hook. React matches hooks to their state by ORDER, so a hook that sometimes runs and sometimes does not shifts everything after it."
+        },
+        {
+          "kind": "p",
+          "text": "If you want a conditional effect, put the condition INSIDE the effect, not around the useEffect call."
+        }
+      ]
+    },
+    {
+      "id": "events-forms-conditions",
+      "title": "Events, forms and showing things conditionally",
+      "key": "Pass the function. Writing brackets calls it during the render.",
+      "covers": [
+        "Event handlers",
+        "Forms",
+        "Conditional rendering"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "An event prop takes a function. The commonest beginner bug is adding brackets, which CALLS the function while rendering and passes its result instead."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "<button onClick={save}>   // right\n<button onClick={save()}> // wrong\n<button onClick={() => save(id)}>"
+        },
+        {
+          "kind": "p",
+          "text": "The third line is how you pass an argument: wrap it in an arrow, so a function is still what gets handed over."
+        },
+        {
+          "kind": "p",
+          "text": "A controlled input is one whose value comes from state. Give it both value and onChange, or React will not let you type: the value is pinned to state, and without onChange the state never moves."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "<input\n  value={name}\n  onChange={(e) =>\n    setName(e.target.value)}\n/>"
+        },
+        {
+          "kind": "p",
+          "text": "Use defaultValue instead of value when you want React to set the starting text and then leave the field alone. That is an uncontrolled input."
+        },
+        {
+          "kind": "p",
+          "text": "For showing something only sometimes, && is the short way, and the ternary is the way with an else."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "{error && <p>{error}</p>}\n{ok ? <Done /> : <Form />}"
+        },
+        {
+          "kind": "p",
+          "text": "One trap with &&. If the left side is the NUMBER 0, React prints 0 on the page instead of showing nothing, because 0 is falsy but is still something React can draw. Compare properly when the value is a count: {count > 0 && <List />}."
+        }
+      ]
+    }
+  ]
+}

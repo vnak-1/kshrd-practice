@@ -1,0 +1,239 @@
+{
+  "topic": "ai",
+  "sections": [
+    {
+      "id": "ai-ml-deep-learning",
+      "title": "AI, machine learning, deep learning",
+      "key": "Three circles inside each other. AI is the biggest, deep learning the smallest.",
+      "covers": [
+        "AI, ML and deep learning",
+        "Kinds of learning",
+        "Overfitting"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "These three words are not three competing things. Each one sits inside the one before it."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Artificial intelligence: any machine doing something we would call clever. A set of hand-written rules counts.",
+            "Machine learning: the part of AI where the machine works the rules out from examples instead of being told them.",
+            "Deep learning: the part of machine learning that uses neural networks with many layers. This is what LLMs are."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Inside machine learning, the split exams ask about is how the examples are labelled."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Supervised: every example comes with the right answer attached. Photos labelled cat or dog. Most classification is this.",
+            "Unsupervised: no answers given. The machine finds groupings by itself. Clustering customers is this.",
+            "Reinforcement: no answers, but a score. The machine tries things and keeps what scored well. Game-playing is this."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Overfitting is the failure everyone meets first. The model learns the training examples so exactly that it memorises their noise. It then scores wonderfully on data it has seen and badly on anything new. The giveaway is a big gap between the training score and the test score."
+        },
+        {
+          "kind": "p",
+          "text": "That is why data is split. You train on one part and judge on a part the model has never seen. Judging on the training data tells you almost nothing."
+        }
+      ]
+    },
+    {
+      "id": "how-an-llm-works",
+      "title": "How a language model works",
+      "key": "It predicts the next token, over and over. That is the whole trick.",
+      "covers": [
+        "How an LLM works",
+        "Tokens",
+        "Context window",
+        "Training and inference"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A large language model does ONE thing: given the text so far, it guesses what comes next. Then it adds that guess to the text and guesses again. Everything else it appears to do falls out of doing that very well."
+        },
+        {
+          "kind": "p",
+          "text": "It does not work in letters or in words. It works in tokens. A token is a common chunk of text: a short word is usually one token, a longer or rarer word is split into several. A rough rule for English is that one token is about four characters, so 100 tokens is about 75 words."
+        },
+        {
+          "kind": "p",
+          "text": "Tokens matter for two practical reasons. Services charge by the token, and the context window is measured in them."
+        },
+        {
+          "kind": "p",
+          "text": "The context window is how much text the model can have in front of it at one time, counting BOTH what you sent and what it is writing back. It is not memory. Nothing outside the window exists for the model, and when a long chat passes the limit the oldest part has to be dropped or summarised."
+        },
+        {
+          "kind": "p",
+          "text": "Two words for two different moments. Training is the long, expensive run that produces the model, done once, on many machines. Inference is one use of the finished model to answer one prompt. Chatting with a model is inference."
+        },
+        {
+          "kind": "p",
+          "text": "So the model does NOT learn from your chat. The weights do not change while you talk to it. If it seems to remember, something outside the model is storing notes and putting them back into the prompt."
+        }
+      ]
+    },
+    {
+      "id": "local-llms",
+      "title": "Running a model on your own machine",
+      "key": "A local LLM is private, free to run and works offline. It costs you memory.",
+      "covers": [
+        "Local LLMs",
+        "Running a model locally",
+        "Quantization",
+        "Open-weight models"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A local LLM is a model running on your own computer instead of on a company's server. Your text never leaves the machine."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Privacy: the data stays with you, which matters for company or medical text.",
+            "Cost: no charge per use once it is downloaded.",
+            "Offline: it works with no internet at all.",
+            "Control: the model does not change under you when a company ships a new version."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "What it costs is hardware. The model has to fit in memory, and on a graphics card that memory is called VRAM. Too big for the card means it either runs very slowly off the normal memory and disk, or does not run at all."
+        },
+        {
+          "kind": "p",
+          "text": "Quantization is the trick that makes models fit. The numbers inside a model are stored at full precision, usually 16 bits each. Quantizing stores them with fewer bits, often 4. The file becomes roughly a quarter of the size and runs faster, and the answers get a little worse. For most uses that trade is worth it."
+        },
+        {
+          "kind": "p",
+          "text": "Open-weight means the trained numbers themselves can be downloaded, which is what makes running it locally possible at all. Llama, Qwen, Gemma and Mistral are the usual families. Note the phrase: open WEIGHTS is not the same as open source, because the training data and the licence are often not open."
+        },
+        {
+          "kind": "p",
+          "text": "The common tools are Ollama, which is the simplest, LM Studio, which gives you a window to click in, and llama.cpp, which is the engine underneath a lot of the others."
+        }
+      ]
+    },
+    {
+      "id": "prompting-and-sampling",
+      "title": "Prompting, temperature and hallucination",
+      "key": "The model always answers. Being sure is not the same as being right.",
+      "covers": [
+        "Prompting",
+        "Sampling settings",
+        "Hallucination"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A prompt is simply the text you give the model. A system prompt is a standing instruction put in front of the conversation, setting the role and the rules, and the user does not normally see it."
+        },
+        {
+          "kind": "p",
+          "text": "Two prompting words come up a lot. Zero-shot means you ask with no examples. Few-shot means you include two or three worked examples first, which usually lifts the quality on a fiddly format."
+        },
+        {
+          "kind": "p",
+          "text": "Temperature controls how adventurous the next-token pick is. Near 0 the model almost always takes its top choice, so answers are steady and repeatable. Higher, and it takes less likely choices more often, so answers are more varied and less reliable. Low for facts, code and extraction. Higher for brainstorming."
+        },
+        {
+          "kind": "p",
+          "text": "A hallucination is the model stating something false as though it were fact. It is not lying, and it is not a bug that will be patched out. It is what a next-token guesser does when a plausible-sounding string of words is not actually true."
+        },
+        {
+          "kind": "p",
+          "text": "That is why you check names, numbers, dates and quotes against a real source, and why the fix that works best is giving the model the source material instead of trusting its memory."
+        }
+      ]
+    },
+    {
+      "id": "rag-and-fine-tuning",
+      "title": "RAG, embeddings and fine-tuning",
+      "key": "RAG gives the model new facts. Fine-tuning teaches it new behaviour.",
+      "covers": [
+        "RAG",
+        "Embeddings",
+        "Fine-tuning"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A model only knows what was in its training data, which stops at a date and contains none of your own documents. There are two ways to fix that, and exams like asking which one fits."
+        },
+        {
+          "kind": "p",
+          "text": "RAG stands for retrieval augmented generation. Before answering, you search your own documents for the pieces that look relevant, and paste those pieces into the prompt. The model then answers from text it can actually see."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "It needs no training, so it is cheap and quick to set up.",
+            "Change a document and the answer changes at once.",
+            "You can show which source each answer came from."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The searching usually uses embeddings. An embedding turns a piece of text into a long list of numbers that stands for its MEANING, so two texts that mean similar things end up near each other. That finds a passage about \"how to reset my password\" when the question said \"I am locked out\", which a keyword search would miss."
+        },
+        {
+          "kind": "p",
+          "text": "Fine-tuning is the other way. You carry on training the model on your own examples, and the weights themselves change. It is slower, costs more, and has to be redone when your data changes."
+        },
+        {
+          "kind": "p",
+          "text": "The rule of thumb: if the problem is the model not KNOWING something, use RAG. If the problem is the model not BEHAVING the way you want, a format, a tone, a house style, fine-tune. Most real projects try RAG first."
+        }
+      ]
+    },
+    {
+      "id": "nlp-tasks",
+      "title": "The usual language tasks",
+      "key": "Classification picks a label. Generation writes new text.",
+      "covers": [
+        "NLP tasks"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Natural language processing is the older field that language models now do most of. The task names are still used, and they split into two shapes."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Classification: the answer is one label from a fixed list. Spam or not spam. Positive, negative or neutral.",
+            "Generation: the answer is new text, and there is no fixed list. Summarising, translating, answering a question."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "The named tasks worth knowing:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Sentiment analysis: is this text positive or negative? Classification.",
+            "Named entity recognition, NER: find the people, places, organisations and dates inside the text.",
+            "Part-of-speech tagging: mark each word as noun, verb, adjective and so on.",
+            "Parsing: work out the grammatical structure of a sentence.",
+            "Summarisation and translation: both generation."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A useful check for a question: if a wrong answer could only ever be one of a few fixed words, you are looking at classification. If a wrong answer could be any sentence at all, it is generation."
+        }
+      ]
+    }
+  ]
+}

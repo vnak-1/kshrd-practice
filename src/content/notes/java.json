@@ -1,0 +1,417 @@
+{
+  "topic": "java",
+  "sections": [
+    {
+      "id": "basics-and-numbers",
+      "title": "Types, numbers and the operators",
+      "key": "Two ints divide into an int. The decimals are cut off, not rounded.",
+      "covers": [
+        "Static typing",
+        "Casting",
+        "Integer division",
+        "Integer divide by zero",
+        "int overflow",
+        "Compound assignment",
+        "i++ and ++i",
+        "char arithmetic",
+        "Statements end with ;"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Java is statically typed: every variable is given a type when it is written, and it cannot hold anything else. The compiler refuses before the program ever runs. Coming from Python, this is the big change."
+        },
+        {
+          "kind": "p",
+          "text": "Every statement ends in a semicolon. A missing one is a compile error, and exams love a question that is only about that."
+        },
+        {
+          "kind": "p",
+          "text": "Now the number rules, which is where output questions live. When BOTH sides of a divide are whole numbers, the answer is a whole number and the rest is thrown away."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  public static void main(\n      String[] args) {\n    System.out.println(5 / 2);\n    System.out.println(5 % 2);\n    System.out.println(5.0 / 2);\n    System.out.println((int) 3.9);\n  }\n}",
+          "run": "java",
+          "output": "2\n1\n2.5\n3"
+        },
+        {
+          "kind": "p",
+          "text": "Note the last one. Casting to int also CUTS, it does not round, so 3.9 becomes 3. Make one side a decimal and you get a decimal answer, which is why 5.0 / 2 is 2.5."
+        },
+        {
+          "kind": "p",
+          "text": "Dividing a whole number by zero throws ArithmeticException. Dividing a double by zero does not: it gives Infinity. Two different behaviours for what looks like one mistake."
+        },
+        {
+          "kind": "p",
+          "text": "An int holds about plus or minus two thousand million. Go past the top and it wraps round to the bottom instead of growing. Nothing warns you."
+        },
+        {
+          "kind": "p",
+          "text": "A char is a number underneath. Add to it and you get an int, unless you cast back."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  public static void main(\n      String[] args) {\n    char c = (char) ('A' + 1);\n    System.out.println('A' + 1);\n    System.out.println(c);\n  }\n}",
+          "run": "java",
+          "output": "66\nB"
+        },
+        {
+          "kind": "p",
+          "text": "Last pair. i++ gives the value BEFORE adding, ++i gives it after. On a line by itself they are the same, so it only matters when the result is used. And a compound assignment such as n += 1.5 has a hidden cast inside it, so it compiles on an int where n = n + 1.5 would not."
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "key": "Use .equals to compare text. == asks a different question.",
+      "covers": [
+        "Strings are immutable",
+        "String == vs equals",
+        "String length",
+        "substring",
+        "String concatenation order"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "A String cannot be changed. Every method that looks like it edits one actually returns a NEW String, and the old one is untouched. If you do not catch the result, nothing happens."
+        },
+        {
+          "kind": "p",
+          "text": "That immutability is why == is the wrong tool. == asks \"are these the same object in memory?\", and .equals asks \"is the text the same?\". You almost always mean the second."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  public static void main(\n      String[] args) {\n    String x = \"hi\";\n    String y = \"hi\";\n    String z = new String(\"hi\");\n    boolean same = x.equals(z);\n    System.out.println(x == y);\n    System.out.println(x == z);\n    System.out.println(same);\n  }\n}",
+          "run": "java",
+          "output": "true\nfalse\ntrue"
+        },
+        {
+          "kind": "p",
+          "text": "x == y was true only because Java keeps one shared copy of identical text written directly in the code. The word new forces a separate object, and == turns false at once. This is why you cannot trust ==, even when it seems to work."
+        },
+        {
+          "kind": "p",
+          "text": "Two length traps. A String uses length() with brackets, an array uses length with none. And substring takes a start that is included and an end that is NOT, so \"hello\".substring(1, 3) is \"el\"."
+        },
+        {
+          "kind": "p",
+          "text": "Last, the plus sign. Java works left to right, so whether you get adding or joining depends on the order."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  public static void main(\n      String[] args) {\n    String a1 = \"Hi\" + 1 + 2;\n    String a2 = 1 + 2 + \"Hi\";\n    System.out.println(a1);\n    System.out.println(a2);\n  }\n}",
+          "run": "java",
+          "output": "Hi12\n3Hi"
+        },
+        {
+          "kind": "p",
+          "text": "In the first, \"Hi\" + 1 is already text, so the 2 is joined on. In the second, 1 + 2 are both numbers and get added first, and only then is the text met. Read these left to right and they are easy."
+        },
+        {
+          "kind": "p",
+          "text": "Joining strings in a loop makes a new object every time. Use StringBuilder with .append when there are many."
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "key": "An array has a fixed size, and it is filled in for you.",
+      "covers": [
+        "Array length",
+        "Array default values",
+        "2D arrays"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "An array's size is fixed when you make it and can never change. Use length with NO brackets to read it, unlike a String."
+        },
+        {
+          "kind": "p",
+          "text": "A new array is not empty. Java fills it with a default: 0 for number types, false for boolean, and null for anything that is an object, including String."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  public static void main(\n      String[] args) {\n    int[] n = new int[3];\n    String[] s = new String[2];\n    System.out.println(n.length);\n    System.out.println(n[0]);\n    System.out.println(s[0]);\n  }\n}",
+          "run": "java",
+          "output": "3\n0\nnull"
+        },
+        {
+          "kind": "p",
+          "text": "Reading past the end throws ArrayIndexOutOfBoundsException. The last valid position is length - 1, so a loop uses i < n.length, never i <= n.length."
+        },
+        {
+          "kind": "p",
+          "text": "A 2D array is an array of arrays. n[r].length gives the width of one row, and rows do not all have to be the same length."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "int[][] g = new int[2][3];\ng[1][2] = 7;\n// g.length is 2 (rows)\n// g[0].length is 3 (columns)"
+        }
+      ]
+    },
+    {
+      "id": "methods-and-pass-by-value",
+      "title": "Methods, and what gets passed",
+      "key": "Java is always pass by value. Always, with no exception.",
+      "covers": [
+        "Method overloading",
+        "Pass by value",
+        "Pass by value with objects"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Overloading is having several methods with the SAME name and different parameter lists. Java picks by the types you pass. The return type alone is not enough to tell them apart."
+        },
+        {
+          "kind": "p",
+          "text": "Now the rule people get wrong. Java always passes a COPY. Change the parameter inside the method and the caller never sees it."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  static void bump(int n) {\n    n = n + 1;\n  }\n  public static void main(\n      String[] args) {\n    int n = 1;\n    bump(n);\n    System.out.println(n);\n  }\n}",
+          "run": "java",
+          "output": "1"
+        },
+        {
+          "kind": "p",
+          "text": "With an object it LOOKS different, but the rule has not changed. What gets copied is the arrow pointing at the object, not the object itself. So both arrows point at one thing, and editing through either is visible to both."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "import java.util.ArrayList;\n\npublic class Main {\n  static void add(\n      ArrayList<String> list) {\n    list.add(\"x\");\n  }\n  static void swap(\n      ArrayList<String> list) {\n    list = new ArrayList<>();\n    list.add(\"y\");\n  }\n  public static void main(\n      String[] args) {\n    ArrayList<String> a =\n      new ArrayList<>();\n    add(a);\n    swap(a);\n    System.out.println(a);\n  }\n}",
+          "run": "java",
+          "output": "[x]"
+        },
+        {
+          "kind": "p",
+          "text": "add changed the object both arrows point at, so it shows. swap pointed its own copy of the arrow somewhere new, which the caller never sees. That is pass by value, exactly as stated."
+        }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "switch and do-while",
+      "key": "A switch case without break falls through into the next one.",
+      "covers": [
+        "switch fall-through",
+        "do-while"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "In the old switch form, a case does not stop at the next case. Without break, the program keeps running straight down through the cases below it. That is called falling through."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  public static void main(\n      String[] args) {\n    int n = 2;\n    switch (n) {\n      case 1:\n        System.out.print(1);\n      case 2:\n        System.out.print(2);\n      case 3:\n        System.out.print(3);\n        break;\n      default:\n        System.out.print(0);\n    }\n  }\n}",
+          "run": "java",
+          "output": "23"
+        },
+        {
+          "kind": "p",
+          "text": "It started at case 2 and kept going until it met a break, so it printed 2 AND 3. default is not special here: it would have been reached as well if the break had not stopped it."
+        },
+        {
+          "kind": "p",
+          "text": "The other loop question is do-while. A while loop checks first, so it can run zero times. A do-while runs the body FIRST and checks afterwards, so it always runs at least once, even when the condition was false from the start. Note the semicolon after the while."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "int i = 10;\ndo {\n  System.out.println(i);\n  i++;\n} while (i < 5);\n// prints 10 once"
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "title": "Classes, inheritance and interfaces",
+      "key": "The reference type decides what you may call. The object decides what runs.",
+      "covers": [
+        "Polymorphism and overriding",
+        "extends vs implements",
+        "Abstract classes",
+        "Interface default methods",
+        "Constructor chaining",
+        "super constructor order",
+        "private access",
+        "static fields",
+        "final fields"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The four pillars, in one line each. Encapsulation: keep fields private and reach them through methods. Inheritance: a class can build on another. Polymorphism: one call, different behaviour depending on the real object. Abstraction: name what a thing does and hide how."
+        },
+        {
+          "kind": "p",
+          "text": "A class extends ONE class and implements ANY NUMBER of interfaces. That is the whole difference between the two words, and it is why Java has no multiple inheritance of classes."
+        },
+        {
+          "kind": "p",
+          "text": "Overriding is not overloading. Overriding replaces a parent method with the same name AND the same parameters. Overloading adds a method with the same name and DIFFERENT parameters. One is about inheritance, the other is not."
+        },
+        {
+          "kind": "p",
+          "text": "Polymorphism is the behaviour exams test. The variable's declared type decides which methods you are ALLOWED to call. The object actually there decides which version RUNS."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "class Animal {\n  void speak() {\n    System.out.println(\"...\");\n  }\n}\nclass Dog extends Animal {\n  void speak() {\n    System.out.println(\"Woof\");\n  }\n  void fetch() {\n    System.out.println(\"ball\");\n  }\n}\npublic class Main {\n  public static void main(\n      String[] args) {\n    Animal a = new Dog();\n    a.speak();\n    // a.fetch() would NOT compile\n  }\n}",
+          "run": "java",
+          "output": "Woof"
+        },
+        {
+          "kind": "p",
+          "text": "a.speak() printed Woof because the object is a Dog. a.fetch() would not even compile, because the compiler only sees an Animal. Declared type for what is allowed, real object for what happens."
+        },
+        {
+          "kind": "p",
+          "text": "Constructors run from the top of the family down. The parent's constructor finishes before the child's body starts, so a child is never built on an unfinished parent. super(...) must be the FIRST line if you write it. this(...) calls another constructor in the same class, and it must be first too, so you can never have both."
+        },
+        {
+          "kind": "p",
+          "text": "Abstract class or interface? An abstract class can hold state and normal methods and is for things that ARE a kind of something. An interface is a promise about what a class can DO. A class can only have one parent class but many interfaces, so when in doubt about sharing behaviour widely, use an interface."
+        },
+        {
+          "kind": "p",
+          "text": "An interface can have a default method with a body. That was added so new methods could be put into an existing interface without breaking every class that already implemented it."
+        },
+        {
+          "kind": "p",
+          "text": "Three keywords to keep straight. private means this class only, and even a child class cannot see it. static means the field belongs to the CLASS, so every object shares one copy. final means it can be set once and never changed after."
+        }
+      ]
+    },
+    {
+      "id": "exceptions",
+      "title": "Exceptions",
+      "key": "Checked exceptions must be handled. Unchecked ones are your bugs.",
+      "covers": [
+        "Exceptions",
+        "Null and exceptions",
+        "throw vs throws",
+        "finally and return"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "An exception is Java stopping and saying something went wrong. You catch what you can deal with and let the rest stop the program."
+        },
+        {
+          "kind": "p",
+          "text": "The split that exams ask about is checked against unchecked. A CHECKED exception must be caught or declared, or the code will not compile: IOException is the usual example, for things outside your control. An UNCHECKED exception, meaning anything under RuntimeException, does not have to be handled, because it stands for a bug in your own code."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "NullPointerException: used a reference that was null.",
+            "ArrayIndexOutOfBoundsException: went past the end of an array.",
+            "ArithmeticException: divided a whole number by zero.",
+            "NumberFormatException: asked for a number from text that was not one."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "All four are unchecked, which is why your code compiles happily and then falls over while running."
+        },
+        {
+          "kind": "p",
+          "text": "throw and throws are two different words. throw THROWS one right now, in the body. throws is part of the method signature and warns callers that this method might throw one."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "void read() throws IOException {\n  if (bad) {\n    throw new IOException(\"no\");\n  }\n}"
+        },
+        {
+          "kind": "p",
+          "text": "finally runs either way, exception or not, and it is where you close things. The trap: a return inside finally beats a return in the try, and quietly throws away the exception as well. Never return from a finally block."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  static int f() {\n    try {\n      return 1;\n    } finally {\n      return 2;\n    }\n  }\n  public static void main(\n      String[] args) {\n    System.out.println(f());\n  }\n}",
+          "run": "java",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "ArrayList, HashMap and HashSet",
+      "key": "List keeps order and duplicates. Set refuses duplicates. Map is key to value.",
+      "covers": [
+        "ArrayList remove",
+        "HashMap lookups",
+        "HashSet and duplicates",
+        "Generics and wrapper types",
+        "Integer caching"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Three shapes, three jobs."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "List, usually ArrayList: ordered, positions, duplicates allowed.",
+            "Set, usually HashSet: no duplicates, no order you can rely on.",
+            "Map, usually HashMap: look a value up by a key. Keys are unique."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A collection cannot hold the plain types such as int. It holds objects, so you write the wrapper class: Integer, Double, Character, Boolean. Java converts between them for you, which is called autoboxing."
+        },
+        {
+          "kind": "p",
+          "text": "That conversion hides a sharp edge. Java keeps one shared Integer object for small numbers, roughly -128 to 127, so == seems to work until the number gets bigger."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "public class Main {\n  public static void main(\n      String[] args) {\n    Integer a = 127, b = 127;\n    Integer c = 128, d = 128;\n    System.out.println(a == b);\n    System.out.println(c == d);\n  }\n}",
+          "run": "java",
+          "output": "true\nfalse"
+        },
+        {
+          "kind": "p",
+          "text": "Same lesson as String: use .equals on objects. == on wrappers is a bug that passes its first test."
+        },
+        {
+          "kind": "p",
+          "text": "The ArrayList.remove trap is worth memorising. remove(int) removes by POSITION, and remove(Object) removes by value. With a list of Integers, remove(1) takes the item at position 1, and you need remove(Integer.valueOf(1)) to remove the number 1."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n  public static void main(\n      String[] args) {\n    List<Integer> n =\n      new ArrayList<>();\n    n.add(10);\n    n.add(20);\n    n.add(30);\n    n.remove(1);\n    System.out.println(n);\n  }\n}",
+          "run": "java",
+          "output": "[10, 30]"
+        },
+        {
+          "kind": "p",
+          "text": "It removed 20, the item at position 1, not the value 1. For a map, get on a missing key returns null rather than throwing, and putting the same key twice REPLACES the old value instead of adding a second entry."
+        }
+      ]
+    }
+  ]
+}

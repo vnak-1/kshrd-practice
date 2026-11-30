@@ -1,0 +1,316 @@
+{
+  "topic": "nextjs",
+  "sections": [
+    {
+      "id": "what-next-adds",
+      "title": "What Next.js adds to React",
+      "key": "You still write React. Next.js adds routing, a server and a build.",
+      "covers": [
+        "Basics"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "React on its own draws things on a screen. It has no opinion about web addresses, no server, and no build setup. Every real app needs all three, so people used to glue them together by hand."
+        },
+        {
+          "kind": "p",
+          "text": "Next.js is that glue, made official. Every component you write is still a React component. Nothing about JSX, props, state or hooks changes."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Routing from your folders, instead of a list of routes you write.",
+            "Rendering on a server, so the first screen arrives as finished HTML.",
+            "A build step that splits and shrinks your code for you."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "There are two routers in the world, and exam questions mix them up. The App Router is the current one and uses a folder called app. The Pages Router is the older one and uses a folder called pages. Learn the App Router, and learn the two old function names, because old questions still ask for them."
+        }
+      ]
+    },
+    {
+      "id": "rendering-strategies",
+      "title": "SSR, SSG, ISR and CSR",
+      "key": "The question is always: WHEN is the HTML built, and WHERE?",
+      "covers": [
+        "Rendering strategies",
+        "Choosing a strategy"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "All four names answer the same two questions. Learn them as a table, not as four separate facts."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "SSG, static: built ONCE, at build time, on the server. Every visitor gets the same file.",
+            "SSR, server-side: built on the server, ONCE PER REQUEST. Each visitor can see something different.",
+            "ISR, incremental: built like SSG, then rebuilt by itself after a number of seconds you set.",
+            "CSR, client-side: built in the visitor's BROWSER, after the JavaScript loads."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "SSG is the fastest to serve, because the answer already exists as a file. It cannot show anything that changes per visitor."
+        },
+        {
+          "kind": "p",
+          "text": "SSR is slower for every visit, because work happens on each one, but it can read who is asking. Use it when the page depends on the person or on data that must be fresh to the second."
+        },
+        {
+          "kind": "p",
+          "text": "ISR is the middle. Serve a static file, but let it go stale and rebuild in the background. A news list that may be a minute old is the classic case."
+        },
+        {
+          "kind": "p",
+          "text": "CSR means the first thing the browser gets is almost empty, then JavaScript fills it in. That is slower to first paint and weaker for search engines, which is the drawback exams ask about."
+        },
+        {
+          "kind": "p",
+          "text": "How to choose, in one line each: a blog post is SSG, a dashboard showing the signed-in user is SSR, a news list is ISR, and a part of a page that only matters after a click can be CSR."
+        }
+      ]
+    },
+    {
+      "id": "server-and-client-components",
+      "title": "Server and client components",
+      "key": "In the App Router everything is a server component until you say otherwise.",
+      "covers": [
+        "Server and client components"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "This is the biggest idea in the App Router, and the most asked. In the app folder every component is a SERVER component by default. It runs on the server, and its JavaScript is never sent to the browser."
+        },
+        {
+          "kind": "p",
+          "text": "That is why it makes pages fast. The code never ships."
+        },
+        {
+          "kind": "p",
+          "text": "A server component can do things a browser component cannot: read a database directly, read a file, use a secret key."
+        },
+        {
+          "kind": "p",
+          "text": "What it cannot do is anything that needs the browser."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "No useState or useEffect, because there is no re-rendering there.",
+            "No onClick or any other event handler.",
+            "No window, no document, no localStorage."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "When you need any of those, put the words \"use client\" at the very top of the file, above every import. It is a directive, not code, and the build tool reads it before anything else, so nothing may come above it."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "'use client'\n\nimport { useState } from 'react'\n\nexport function Counter() {\n  const [n, setN] = useState(0)\n  const add = () => setN(n + 1)\n  return (\n    <button onClick={add}>\n      {n}\n    </button>\n  )\n}"
+        },
+        {
+          "kind": "p",
+          "text": "A catch that exams like: \"use client\" does NOT mean \"only in the browser\". The component is still rendered to HTML on the server first, so the first screen is not blank. The word client means its JavaScript is also sent down, so it can wake up and handle clicks. That waking up is called hydration."
+        },
+        {
+          "kind": "p",
+          "text": "Keep \"use client\" as low down the tree as you can. It applies to the file AND to everything it imports, so putting it at the top of your layout turns the whole app into client code."
+        }
+      ]
+    },
+    {
+      "id": "routing-and-files",
+      "title": "Routing, file names and links",
+      "key": "Folders make the address. File names say what each file is for.",
+      "covers": [
+        "Routing",
+        "File conventions",
+        "Navigation"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "There is no route table. The folders inside app ARE the addresses, and a folder becomes a real page only when it holds a page file."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "app/page.tsx\n  ->  /\napp/about/page.tsx\n  ->  /about\napp/blog/[id]/page.tsx\n  ->  /blog/anything"
+        },
+        {
+          "kind": "p",
+          "text": "Square brackets make a dynamic part. Whatever the visitor typed arrives in params. In current Next.js params is a promise, so you await it."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "async function Page({ params }) {\n  const { id } = await params\n  return <h1>{id}</h1>\n}\nexport default Page"
+        },
+        {
+          "kind": "p",
+          "text": "The other file names each have one job, and they are named after that job rather than after a number or a convention you must memorise."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "page.tsx: the thing a visitor sees at this address.",
+            "layout.tsx: shared chrome around pages, such as a nav bar. It does not redraw when you move between pages inside it.",
+            "loading.tsx: shown automatically while the page is being fetched.",
+            "error.tsx: shown when your code in this part throws. It must be a client component.",
+            "not-found.tsx: your own 404.",
+            "route.ts: an API endpoint that returns data, NOT a page."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A folder in round brackets, such as (marketing), groups files without appearing in the address. Use it to give one section its own layout while keeping short URLs."
+        },
+        {
+          "kind": "p",
+          "text": "For moving between pages, use Link from next/link, not a plain anchor tag. An anchor reloads the whole app and throws away all your state. Link fetches only the new part, and starts fetching it before the click when the link is on screen."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "import Link from 'next/link'\n\n<Link href=\"/about\">About</Link>"
+        }
+      ]
+    },
+    {
+      "id": "data-and-caching",
+      "title": "Fetching data, and the caching change",
+      "key": "Fetch straight inside a server component. Then check which caching model you are on.",
+      "covers": [
+        "Data fetching and caching",
+        "Server Actions"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "In a server component you do not need useEffect, and you do not need a loading state. The component itself can be async, and you await the data inside it."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "async function Page() {\n  const res = await fetch(url)\n  const items = await res.json()\n  return <List items={items} />\n}\nexport default Page"
+        },
+        {
+          "kind": "p",
+          "text": "Caching is the part that has MOVED, so be careful with old tutorials and with your own memory. Checked on nextjs.org on 30 November 2026, there are two models, and which one you are on depends on a flag in next.config."
+        },
+        {
+          "kind": "p",
+          "text": "The older model, and still the one most tutorials show: a fetch is NOT cached by default. You opt in."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "// kept, and reused\nfetch(url, {\n  cache: 'force-cache',\n})\n\n// rebuilt after 60 seconds\nfetch(url, {\n  next: { revalidate: 60 },\n})\n\n// never reused\nfetch(url, { cache: 'no-store' })"
+        },
+        {
+          "kind": "p",
+          "text": "The newer model is called Cache Components, turned on with cacheComponents: true, and new apps made with create-next-app already have it. There you mark what to cache with a directive instead, and anything not marked is fetched fresh."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "import { cacheLife } from\n  'next/cache'\n\nexport async function getUsers() {\n  'use cache'\n  cacheLife('hours')\n  return db.query('...')\n}"
+        },
+        {
+          "kind": "p",
+          "text": "For an exam, learn the older model first: force-cache, no-store and revalidate are what questions ask about. Knowing that a newer model exists is enough, and worth a sentence if you are asked to talk about it."
+        },
+        {
+          "kind": "p",
+          "text": "Last, Server Actions. A function with \"use server\" at the top can be called from a form or a button in the browser, but it RUNS on the server. It saves you writing an API route by hand for simple writes."
+        }
+      ]
+    },
+    {
+      "id": "pages-router-names",
+      "title": "The two old Pages Router names",
+      "key": "getServerSideProps is SSR. getStaticProps is SSG.",
+      "covers": [
+        "Pages Router names"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Before the App Router, you chose how a page was built by exporting a function with a particular name. Those two names are still asked about, so learn the pair."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "getServerSideProps: runs on EVERY request. That is SSR.",
+            "getStaticProps: runs once at BUILD time. That is SSG. Add a revalidate number to it and you get ISR."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A memory hook: the one with Server in its name runs on the server every time, and the one with Static in its name makes a static file."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "export async function\ngetStaticProps() {\n  return {\n    props: { items },\n    // this line makes it ISR\n    revalidate: 60,\n  }\n}"
+        },
+        {
+          "kind": "p",
+          "text": "In the App Router both are gone. You just fetch inside a server component, and the caching settings decide which of the two it behaves like."
+        }
+      ]
+    },
+    {
+      "id": "the-smaller-pieces",
+      "title": "Env, metadata, API routes, images",
+      "key": "NEXT_PUBLIC_ is the only prefix that reaches the browser.",
+      "covers": [
+        "Environment variables",
+        "Metadata",
+        "API routes",
+        "Images"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Environment variables first, because getting this wrong leaks a secret. A variable stays on the server unless its name starts with NEXT_PUBLIC_. That prefix bakes the value into the JavaScript sent to every visitor, so it must never hold a key."
+        },
+        {
+          "kind": "code",
+          "lang": "text",
+          "source": "# server only\nDATABASE_URL=...\n\n# also sent to the browser\nNEXT_PUBLIC_SITE=..."
+        },
+        {
+          "kind": "p",
+          "text": "Metadata, meaning the page title and the description search engines read, is an export, not a tag you write in the head."
+        },
+        {
+          "kind": "code",
+          "lang": "tsx",
+          "source": "export const metadata = {\n  title: 'My page',\n  description: 'What it is about',\n}"
+        },
+        {
+          "kind": "p",
+          "text": "An API route is a file called route.ts, and you export a function named after the HTTP method. It returns data, not a page."
+        },
+        {
+          "kind": "code",
+          "lang": "javascript",
+          "source": "// app/api/items/route.ts\nexport async function GET() {\n  const body = { ok: true }\n  return Response.json(body)\n}"
+        },
+        {
+          "kind": "p",
+          "text": "Last, the Image component from next/image. Use it instead of a plain img tag: it resizes the picture for the screen asking, serves newer formats, loads pictures only when they come into view, and keeps space for them so the page does not jump while they arrive."
+        }
+      ]
+    }
+  ]
+}
