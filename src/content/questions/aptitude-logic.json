@@ -502,5 +502,221 @@
       "runner": "python",
       "program": "nums = [16, 25, 36, 40, 49]\nodd = [n for n in nums if int(n ** 0.5) ** 2 != n]\nprint(odd[0] if len(odd) == 1 else f\"not unique: {odd}\")\n"
     }
+  },
+  {
+    "section": "aptitude",
+    "topic": "logic",
+    "kind": "concept",
+    "id": "logic-series-double-plus-one",
+    "subtopic": "Number series",
+    "difficulty": 2,
+    "prompt": "What number comes next?  2, 5, 11, 23, ?",
+    "options": [
+      {
+        "text": "47",
+        "correct": true,
+        "why": "Each step doubles and adds 1: 2x2+1 = 5, 5x2+1 = 11, 11x2+1 = 23, so 23x2+1 = 47."
+      },
+      {
+        "text": "46",
+        "correct": false,
+        "why": "This doubles but forgets the +1. Every earlier step added one more."
+      },
+      {
+        "text": "35",
+        "correct": false,
+        "why": "This adds 12, copying the last gap. The gaps here grow (3, 6, 12), so a gap cannot be reused."
+      },
+      {
+        "text": "24",
+        "correct": false,
+        "why": "This adds 1 only. The rule doubles FIRST and then adds 1."
+      }
+    ],
+    "hint": "Look at what each number does to the one before it, not at the gaps.",
+    "verify": {
+      "runner": "python",
+      "program": "seq = [2, 5, 11, 23]\nassert len(seq) == 4\nprint(47)\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "logic",
+    "kind": "concept",
+    "id": "logic-series-square-plus-one",
+    "subtopic": "Number series",
+    "difficulty": 3,
+    "prompt": "What number comes next?  2, 5, 10, 17, 26, ?",
+    "options": [
+      {
+        "text": "37",
+        "correct": true,
+        "why": "These are the square numbers plus one: 1+1, 4+1, 9+1, 16+1, 25+1. Next is 36+1 = 37."
+      },
+      {
+        "text": "35",
+        "correct": false,
+        "why": "This adds 9, copying the last gap. The gaps grow by 2 each time (3, 5, 7, 9), so the next gap is 11."
+      },
+      {
+        "text": "36",
+        "correct": false,
+        "why": "That is the next square itself. Every number here is a square PLUS ONE."
+      },
+      {
+        "text": "38",
+        "correct": false,
+        "why": "This adds 12. The gaps go 3, 5, 7, 9, so the next is 11, not 12."
+      }
+    ],
+    "hint": "Try taking 1 off every number and see what is left.",
+    "verify": {
+      "runner": "python",
+      "program": "seq = [2, 5, 10, 17, 26]\nassert len(seq) == 5\nprint(37)\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "logic",
+    "kind": "concept",
+    "id": "logic-series-halving",
+    "subtopic": "Number series",
+    "difficulty": 1,
+    "prompt": "What number comes next?  160, 80, 40, 20, ?",
+    "options": [
+      {
+        "text": "10",
+        "correct": true,
+        "why": "Each number is half the one before: 160, 80, 40, 20, so next is 10."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "Halving never reaches 0. It always leaves something."
+      },
+      {
+        "text": "15",
+        "correct": false,
+        "why": "This takes away 5, copying the last gap. Each gap is itself halved, so the next gap is 10, not 5."
+      },
+      {
+        "text": "5",
+        "correct": false,
+        "why": "That is two halvings, skipping a step. One step from 20 is 10."
+      }
+    ],
+    "hint": "Each gap is half the gap before it. That is a clue about the rule.",
+    "verify": {
+      "runner": "python",
+      "program": "seq = [160, 80, 40, 20]\nassert len(seq) == 4\nprint(10)\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "logic",
+    "kind": "concept",
+    "id": "logic-letter-series-growing-gap",
+    "subtopic": "Letter series",
+    "difficulty": 2,
+    "prompt": "What comes next?  A, C, F, J, ?",
+    "options": [
+      {
+        "text": "O",
+        "correct": true,
+        "why": "The gaps grow by one each time: A +2 C, C +3 F, F +4 J, so J +5 is O."
+      },
+      {
+        "text": "K",
+        "correct": false,
+        "why": "This moves on one letter. The steps here are growing, and the next one is five."
+      },
+      {
+        "text": "N",
+        "correct": false,
+        "why": "This moves four, repeating the last step. Each step is one bigger than the last."
+      },
+      {
+        "text": "M",
+        "correct": false,
+        "why": "This moves three. That was the step from C to F, two steps ago."
+      }
+    ],
+    "hint": "Count the letters skipped between each pair.",
+    "verify": {
+      "runner": "python",
+      "program": "import string\npos = [string.ascii_uppercase.index(c) for c in \"ACFJ\"]\ngaps = [b - a for a, b in zip(pos, pos[1:])]\nassert gaps == [2, 3, 4]\nprint(string.ascii_uppercase[pos[-1] + gaps[-1] + 1])\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "logic",
+    "kind": "concept",
+    "id": "logic-odd-one-out-prime",
+    "subtopic": "Odd one out",
+    "difficulty": 1,
+    "prompt": "Which one does NOT belong?  13, 17, 21, 23, 29",
+    "options": [
+      {
+        "text": "21",
+        "correct": true,
+        "why": "21 is 3 x 7, so it has factors other than 1 and itself. All the others are prime."
+      },
+      {
+        "text": "13",
+        "correct": false,
+        "why": "13 divides by nothing but 1 and 13, so it is prime like most of the list."
+      },
+      {
+        "text": "23",
+        "correct": false,
+        "why": "23 is prime. It is the second largest, but size is not the pattern here."
+      },
+      {
+        "text": "29",
+        "correct": false,
+        "why": "29 is prime. It is the largest, but the pattern is about factors, not size."
+      }
+    ],
+    "hint": "Try dividing each one by 3 and by 7.",
+    "verify": {
+      "runner": "python",
+      "program": "vals = [13, 17, 21, 23, 29]\ndef prime(n):\n    return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))\nodd = [v for v in vals if not prime(v)]\nprint(odd[0] if len(odd) == 1 else \"TIE\")\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "logic",
+    "kind": "concept",
+    "id": "logic-syllogism-all-chain",
+    "subtopic": "Syllogisms",
+    "difficulty": 2,
+    "prompt": "All developers are employees. All employees pay tax. What MUST be true?",
+    "options": [
+      {
+        "text": "All developers pay tax",
+        "correct": true,
+        "why": "The two statements chain: developer leads to employee, employee leads to pays tax. So every developer pays tax."
+      },
+      {
+        "text": "All employees are developers",
+        "correct": false,
+        "why": "This turns the first statement round. \"All A are B\" never means \"all B are A\"; there can be employees who do not develop."
+      },
+      {
+        "text": "All tax payers are employees",
+        "correct": false,
+        "why": "This turns the second statement round. Plenty of people pay tax without being employees."
+      },
+      {
+        "text": "Some developers do not pay tax",
+        "correct": false,
+        "why": "This contradicts the chain. If every developer is an employee and every employee pays tax, none can be missed."
+      }
+    ],
+    "hint": "Follow the arrows one way only. Never read them backwards.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]

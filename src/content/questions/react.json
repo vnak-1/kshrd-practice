@@ -726,5 +726,225 @@
     ],
     "hint": "React identifies a hook by the order it was called in.",
     "kind": "concept"
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-props-children",
+    "subtopic": "Props",
+    "difficulty": 2,
+    "prompt": "What does props.children hold?",
+    "code": {
+      "lang": "jsx",
+      "source": "<Card>\n  <p>hello</p>\n</Card>"
+    },
+    "options": [
+      {
+        "text": "Whatever was written between the component's opening and closing tags",
+        "correct": true,
+        "why": "It is how a component wraps content it was not written to know about. <Card>hi</Card> passes \"hi\" in as children, so Card can put it wherever it likes."
+      },
+      {
+        "text": "A list of the component's child components only",
+        "correct": false,
+        "why": "It can be plain text, a number, or anything else you put between the tags. It is not limited to components."
+      },
+      {
+        "text": "Every prop that was passed in",
+        "correct": false,
+        "why": "That is props itself. children is one prop among them, filled from between the tags."
+      },
+      {
+        "text": "The components rendered below it in the file",
+        "correct": false,
+        "why": "Position in the file means nothing. children comes from how the component is USED."
+      }
+    ],
+    "hint": "What is between <Card> and </Card>?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-lifting-state-up",
+    "subtopic": "State",
+    "difficulty": 3,
+    "prompt": "Two sibling components need to share the same value. Where should it live?",
+    "options": [
+      {
+        "text": "In their closest shared parent, passed down as props",
+        "correct": true,
+        "why": "State only flows downwards, so a value two siblings both need has to sit above both of them. The parent holds it and hands each child what it needs."
+      },
+      {
+        "text": "In both components, kept in step with an effect",
+        "correct": false,
+        "why": "Two copies of the same truth drift apart. Keeping them in step by hand is the bug this pattern exists to avoid."
+      },
+      {
+        "text": "In whichever sibling changes it, read by the other",
+        "correct": false,
+        "why": "A component cannot reach into its sibling. There is no path sideways."
+      },
+      {
+        "text": "In a global variable outside React",
+        "correct": false,
+        "why": "React would not re-render when it changed, because nothing told React it had."
+      }
+    ],
+    "hint": "Which way does data flow in React?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-key-not-a-prop",
+    "subtopic": "Lists and keys",
+    "difficulty": 3,
+    "prompt": "Inside a list item component, what does props.key give you?",
+    "options": [
+      {
+        "text": "undefined, because key is used by React and never passed through",
+        "correct": true,
+        "why": "key is read by React to match items between renders and is then stripped. If the child needs the value, it must be passed again under another name, such as id."
+      },
+      {
+        "text": "The key you set on the element",
+        "correct": false,
+        "why": "This is the usual assumption and it is why the bug is confusing. key never reaches the component."
+      },
+      {
+        "text": "The item's position in the array",
+        "correct": false,
+        "why": "That is the index, and only if you passed it. key is not handed over at all."
+      },
+      {
+        "text": "An error, because key is reserved",
+        "correct": false,
+        "why": "Reading it is allowed. It is simply not there, so you get undefined rather than a crash."
+      }
+    ],
+    "hint": "Who is key actually for: your component, or React?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-map-returns-array",
+    "subtopic": "Lists and keys",
+    "difficulty": 2,
+    "prompt": "Why is .map used to render a list in JSX, rather than .forEach?",
+    "options": [
+      {
+        "text": "map RETURNS a new array of elements, and forEach returns undefined",
+        "correct": true,
+        "why": "JSX renders whatever the expression evaluates to. map hands back an array of elements, which React draws. forEach hands back nothing, so nothing appears."
+      },
+      {
+        "text": "forEach is slower than map",
+        "correct": false,
+        "why": "Speed is not the reason, and the difference is tiny either way. The problem is that forEach gives nothing back to render."
+      },
+      {
+        "text": "forEach cannot be used inside braces",
+        "correct": false,
+        "why": "It can be written there. It just evaluates to undefined, so the list comes out empty."
+      },
+      {
+        "text": "map adds the key prop automatically",
+        "correct": false,
+        "why": "It does not. You still have to set key yourself on each item, or React warns."
+      }
+    ],
+    "hint": "What does each one hand back when it finishes?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-defaultvalue-vs-value",
+    "subtopic": "Forms",
+    "difficulty": 3,
+    "prompt": "You want an input that starts with text but which React does not control. Which do you use?",
+    "options": [
+      {
+        "text": "defaultValue",
+        "correct": true,
+        "why": "defaultValue sets the starting text and then leaves the field alone, so the browser owns it. That is an uncontrolled input."
+      },
+      {
+        "text": "value, with no onChange",
+        "correct": false,
+        "why": "value makes React the owner. With no onChange the field is frozen and you cannot type in it at all."
+      },
+      {
+        "text": "value, with an onChange",
+        "correct": false,
+        "why": "That works, but it makes the input CONTROLLED, which is what the question asks to avoid."
+      },
+      {
+        "text": "placeholder",
+        "correct": false,
+        "why": "A placeholder is grey hint text that disappears as you type. It is not a value and never gets submitted."
+      }
+    ],
+    "hint": "Which one sets the start and then lets go?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-strict-mode-double-effect",
+    "subtopic": "useEffect",
+    "difficulty": 3,
+    "prompt": "In development your effect runs twice on mount. Why?",
+    "options": [
+      {
+        "text": "Strict Mode deliberately runs it twice to expose a missing cleanup",
+        "correct": true,
+        "why": "React mounts, unmounts and remounts the component in development only. An effect that is correctly cleaned up survives this; one that is not shows a doubled timer or listener."
+      },
+      {
+        "text": "The component is rendered twice because of a bug in your code",
+        "correct": false,
+        "why": "It is deliberate, and only in development. Production runs the effect once."
+      },
+      {
+        "text": "The dependency array is wrong",
+        "correct": false,
+        "why": "A wrong dependency array makes an effect run on the wrong UPDATES. This happens on mount, before anything has changed."
+      },
+      {
+        "text": "It happens in production too, so the effect must be made idempotent",
+        "correct": false,
+        "why": "It does not happen in production. The doubling is a development-only check."
+      }
+    ],
+    "hint": "Is it telling you about a bug in React, or looking for one in your effect?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]

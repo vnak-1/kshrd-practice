@@ -510,5 +510,285 @@
       "runner": "review",
       "reviewed": true
     }
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-inline-style-wins",
+    "subtopic": "Specificity",
+    "difficulty": 2,
+    "prompt": "What colour is the paragraph?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\n.a { color: red; }\n</style>\n<p class=\"a\"\n   style=\"color: green\">hi</p>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\n.a { color: red; }\n</style>\n<p class=\"a\"\n   style=\"color: green\">hi</p>`)\nconst { document } = dom.window\nconst NAMES = {\n  'rgb(255, 0, 0)': 'red',\n  'rgb(0, 128, 0)': 'green',\n  'rgb(0, 0, 255)': 'blue',\n  'rgb(255, 165, 0)': 'orange',\n}\nconst colourOf = (sel) => {\n  const c = dom.window.getComputedStyle(\n    document.querySelector(sel)).color\n  return NAMES[c] ?? c\n}\nconsole.log(colourOf('p'))\n"
+    },
+    "options": [
+      {
+        "text": "green",
+        "correct": true,
+        "why": "A style written on the element itself beats any selector in a stylesheet. It sits above classes and even above ids."
+      },
+      {
+        "text": "red",
+        "correct": false,
+        "why": "The class rule loses. An inline style is more specific than any selector, whatever the stylesheet says."
+      },
+      {
+        "text": "black",
+        "correct": false,
+        "why": "Both rules set a colour, so the paragraph is not left at the default."
+      },
+      {
+        "text": "blue",
+        "correct": false,
+        "why": "No rule here asks for blue."
+      }
+    ],
+    "hint": "One of these two is not in the stylesheet at all."
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-important-beats-id",
+    "subtopic": "Specificity",
+    "difficulty": 3,
+    "prompt": "What colour is the paragraph?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\n#x { color: blue; }\n.a { color: green !important; }\n</style>\n<p id=\"x\" class=\"a\">hi</p>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\n#x { color: blue; }\n.a { color: green !important; }\n</style>\n<p id=\"x\" class=\"a\">hi</p>`)\nconst { document } = dom.window\nconst NAMES = {\n  'rgb(255, 0, 0)': 'red',\n  'rgb(0, 128, 0)': 'green',\n  'rgb(0, 0, 255)': 'blue',\n  'rgb(255, 165, 0)': 'orange',\n}\nconst colourOf = (sel) => {\n  const c = dom.window.getComputedStyle(\n    document.querySelector(sel)).color\n  return NAMES[c] ?? c\n}\nconsole.log(colourOf('p'))\n"
+    },
+    "options": [
+      {
+        "text": "green",
+        "correct": true,
+        "why": "!important lifts a rule above the normal specificity contest. A class with !important beats a plain id rule."
+      },
+      {
+        "text": "blue",
+        "correct": false,
+        "why": "An id normally beats a class, which is why this looks right. !important changes the contest, and the class wins."
+      },
+      {
+        "text": "red",
+        "correct": false,
+        "why": "No rule here asks for red."
+      },
+      {
+        "text": "black",
+        "correct": false,
+        "why": "Both rules set a colour, so the default never applies."
+      }
+    ],
+    "hint": "One of the two rules is not playing by the usual rules."
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-two-classes-beat-one",
+    "subtopic": "Specificity",
+    "difficulty": 3,
+    "prompt": "What colour is the paragraph?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\n.a.b { color: green; }\n.a { color: red; }\n</style>\n<p class=\"a b\">hi</p>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\n.a.b { color: green; }\n.a { color: red; }\n</style>\n<p class=\"a b\">hi</p>`)\nconst { document } = dom.window\nconst NAMES = {\n  'rgb(255, 0, 0)': 'red',\n  'rgb(0, 128, 0)': 'green',\n  'rgb(0, 0, 255)': 'blue',\n  'rgb(255, 165, 0)': 'orange',\n}\nconst colourOf = (sel) => {\n  const c = dom.window.getComputedStyle(\n    document.querySelector(sel)).color\n  return NAMES[c] ?? c\n}\nconsole.log(colourOf('p'))\n"
+    },
+    "options": [
+      {
+        "text": "green",
+        "correct": true,
+        "why": "Two classes in one selector are more specific than one, so .a.b wins even though .a is written AFTER it. Order only decides a tie."
+      },
+      {
+        "text": "red",
+        "correct": false,
+        "why": "This assumes the later rule always wins. Order is the last tie-breaker, used only when specificity is equal, and here it is not."
+      },
+      {
+        "text": "blue",
+        "correct": false,
+        "why": "No rule here asks for blue."
+      },
+      {
+        "text": "black",
+        "correct": false,
+        "why": "Both rules match the paragraph, so it is not left at the default."
+      }
+    ],
+    "hint": "Count the classes in each selector before you look at the order."
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-universal-is-weakest",
+    "subtopic": "Specificity",
+    "difficulty": 2,
+    "prompt": "What colour is the paragraph?",
+    "code": {
+      "lang": "html",
+      "source": "<style>\n* { color: red; }\np { color: green; }\n</style>\n<p>hi</p>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<style>\n* { color: red; }\np { color: green; }\n</style>\n<p>hi</p>`)\nconst { document } = dom.window\nconst NAMES = {\n  'rgb(255, 0, 0)': 'red',\n  'rgb(0, 128, 0)': 'green',\n  'rgb(0, 0, 255)': 'blue',\n  'rgb(255, 165, 0)': 'orange',\n}\nconst colourOf = (sel) => {\n  const c = dom.window.getComputedStyle(\n    document.querySelector(sel)).color\n  return NAMES[c] ?? c\n}\nconsole.log(colourOf('p'))\n"
+    },
+    "options": [
+      {
+        "text": "green",
+        "correct": true,
+        "why": "The universal selector * has the lowest specificity of all, so any real selector, even a plain tag name, beats it."
+      },
+      {
+        "text": "red",
+        "correct": false,
+        "why": "This assumes * is strong because it matches everything. Matching widely and winning are different things, and * is the weakest selector there is."
+      },
+      {
+        "text": "blue",
+        "correct": false,
+        "why": "No rule here asks for blue."
+      },
+      {
+        "text": "orange",
+        "correct": false,
+        "why": "No rule here asks for orange."
+      }
+    ],
+    "hint": "Which selector is the least specific thing you can write?"
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-nth-child-even",
+    "subtopic": "Pseudo-classes",
+    "difficulty": 2,
+    "prompt": "How many elements does li:nth-child(even) match?",
+    "code": {
+      "lang": "html",
+      "source": "<ul>\n  <li>one</li>\n  <li>two</li>\n  <li>three</li>\n  <li>four</li>\n</ul>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<ul>\n  <li>one</li>\n  <li>two</li>\n  <li>three</li>\n  <li>four</li>\n</ul>`)\nconst { document } = dom.window\nconsole.log(document.querySelectorAll('li:nth-child(even)').length)\n"
+    },
+    "options": [
+      {
+        "text": "2",
+        "correct": true,
+        "why": "even picks the 2nd and the 4th. Counting starts at 1, not at 0, so \"two\" and \"four\" match."
+      },
+      {
+        "text": "4",
+        "correct": false,
+        "why": "That is every list item. even takes only half of them."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "Two of the four are in an even position, not one."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "This assumes counting starts at 0, which would make the first item even. CSS counts from 1."
+      }
+    ],
+    "hint": "Does CSS start counting at 0 or at 1?"
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-attribute-selector",
+    "subtopic": "Selectors",
+    "difficulty": 2,
+    "prompt": "How many elements does a[href] match?",
+    "code": {
+      "lang": "html",
+      "source": "<a href=\"/one\">one</a>\n<a>two</a>\n<a href=\"\">three</a>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<a href=\"/one\">one</a>\n<a>two</a>\n<a href=\"\">three</a>`)\nconst { document } = dom.window\nconsole.log(document.querySelectorAll('a[href]').length)\n"
+    },
+    "options": [
+      {
+        "text": "2",
+        "correct": true,
+        "why": "[href] asks only whether the attribute is PRESENT. The first and third have it, and an empty value still counts as present. The middle one has no href at all."
+      },
+      {
+        "text": "3",
+        "correct": false,
+        "why": "The middle anchor has no href attribute, so it does not match."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "An empty href still counts. The attribute is there, and [href] does not look at the value."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "Two of the three anchors do carry an href."
+      }
+    ],
+    "hint": "Does [href] care what the value is, or only that it exists?"
+  },
+  {
+    "section": "technical",
+    "topic": "css",
+    "kind": "output",
+    "id": "css-last-of-type",
+    "subtopic": "Pseudo-classes",
+    "difficulty": 2,
+    "prompt": "How many elements does p:last-of-type match?",
+    "code": {
+      "lang": "html",
+      "source": "<div>\n  <p>one</p>\n  <p>two</p>\n  <span>s</span>\n</div>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<div>\n  <p>one</p>\n  <p>two</p>\n  <span>s</span>\n</div>`)\nconst { document } = dom.window\nconsole.log(document.querySelectorAll('p:last-of-type').length)\n"
+    },
+    "options": [
+      {
+        "text": "1",
+        "correct": true,
+        "why": ":last-of-type means the last p among its siblings. That is \"two\", even though a span comes after it, because only other p elements are counted."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "This assumes the span blocks it. :last-of-type only looks at elements of the same type."
+      },
+      {
+        "text": "2",
+        "correct": false,
+        "why": "Only one of the two paragraphs can be the last one."
+      },
+      {
+        "text": "3",
+        "correct": false,
+        "why": "There are only two paragraphs, and the span is not a p."
+      }
+    ],
+    "hint": "Last of WHICH type? Does the span count?"
   }
 ]

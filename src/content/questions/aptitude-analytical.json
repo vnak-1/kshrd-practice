@@ -346,5 +346,233 @@
       "runner": "python",
       "program": "from itertools import combinations\nprint(len(list(combinations(range(6), 2))))\n"
     }
+  },
+  {
+    "section": "aptitude",
+    "topic": "analytical",
+    "kind": "concept",
+    "id": "apt-table-biggest-rise",
+    "subtopic": "Data interpretation",
+    "difficulty": 2,
+    "prompt": "Which shop had the biggest RISE from January to February?",
+    "code": {
+      "lang": "table",
+      "source": "Shop  Jan  Feb  Mar\nA      40   55   45\nB      60   50   70\nC      30   42   35"
+    },
+    "options": [
+      {
+        "text": "A",
+        "correct": true,
+        "why": "A goes 40 to 55, a rise of 15, the biggest of the three."
+      },
+      {
+        "text": "B",
+        "correct": false,
+        "why": "B goes 60 to 50, which is a FALL of 10, not a rise."
+      },
+      {
+        "text": "C",
+        "correct": false,
+        "why": "C does rise, 30 to 42, but that is 12 against 15."
+      },
+      {
+        "text": "None of them rose",
+        "correct": false,
+        "why": "Two of the three rose between January and February."
+      }
+    ],
+    "hint": "Work out February take away January for each row.",
+    "verify": {
+      "runner": "python",
+      "program": "rows = {'A': [40, 55, 45], 'B': [60, 50, 70], 'C': [30, 42, 35]}\nrise = {k: v[1] - v[0] for k, v in rows.items()}\nbest = max(rise.values())\nwin = [k for k, v in rise.items() if v == best]\nprint(win[0] if len(win) == 1 else \"TIE\")\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "analytical",
+    "kind": "concept",
+    "id": "apt-table-column-total",
+    "subtopic": "Data interpretation",
+    "difficulty": 2,
+    "prompt": "What did all three shops sell together in March?",
+    "options": [
+      {
+        "text": "150",
+        "correct": true,
+        "why": "March is a column. Add down it: 45 + 70 + 35 = 150."
+      },
+      {
+        "text": "130",
+        "correct": false,
+        "why": "That is the January column. The question asks about March."
+      },
+      {
+        "text": "115",
+        "correct": false,
+        "why": "This misses shop C. All three shops are asked for."
+      },
+      {
+        "text": "180",
+        "correct": false,
+        "why": "That is shop B across all three months, reading along instead of down."
+      }
+    ],
+    "hint": "This one reads DOWN the column, not along the row.",
+    "verify": {
+      "runner": "python",
+      "program": "rows = {'A': [40, 55, 45], 'B': [60, 50, 70], 'C': [30, 42, 35]}\nprint(sum(v[2] for v in rows.values()))\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "analytical",
+    "kind": "concept",
+    "id": "apt-table-highest-single-subject",
+    "subtopic": "Data interpretation",
+    "difficulty": 2,
+    "prompt": "Who scored highest in any ONE subject, and what was it?",
+    "code": {
+      "lang": "table",
+      "source": "Name  Mat  Eng  Sci\nSary   80   60   70\nBora   65   75   85\nChan   90   55   60"
+    },
+    "options": [
+      {
+        "text": "Chan, 90",
+        "correct": true,
+        "why": "The biggest single number anywhere in the table is 90, in Chan's row."
+      },
+      {
+        "text": "Bora, 85",
+        "correct": false,
+        "why": "85 is Bora's best and it is high, but 90 appears in the table and beats it."
+      },
+      {
+        "text": "Sary, 80",
+        "correct": false,
+        "why": "80 is Sary's best. Two higher single scores appear elsewhere."
+      },
+      {
+        "text": "Chan, 55",
+        "correct": false,
+        "why": "That is Chan's LOWEST subject, not the highest single score in the table."
+      }
+    ],
+    "hint": "Ignore rows and columns. Just find the biggest number anywhere.",
+    "verify": {
+      "runner": "python",
+      "program": "rows = {'Sary': [80, 60, 70], 'Bora': [65, 75, 85], 'Chan': [90, 55, 60]}\ntop = {k: max(v) for k, v in rows.items()}\nbest = max(top.values())\nwin = [k for k, v in top.items() if v == best]\nprint(f\"{win[0]}, {best}\" if len(win) == 1 else \"TIE\")\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "analytical",
+    "kind": "concept",
+    "id": "apt-table-lowest-row-total",
+    "subtopic": "Data interpretation",
+    "difficulty": 3,
+    "prompt": "Who has the LOWEST total across the three subjects?",
+    "code": {
+      "lang": "table",
+      "source": "Name  Mat  Eng  Sci\nSary   80   60   70\nBora   65   75   85\nChan   90   55   60"
+    },
+    "options": [
+      {
+        "text": "Chan",
+        "correct": true,
+        "why": "Chan totals 90 + 55 + 60 = 205, the lowest of the three, even though Chan also has the single highest score in the table."
+      },
+      {
+        "text": "Bora",
+        "correct": false,
+        "why": "Bora totals 225, the HIGHEST of the three, not the lowest."
+      },
+      {
+        "text": "Sary",
+        "correct": false,
+        "why": "Sary totals 210, which is low but still above 205."
+      },
+      {
+        "text": "They are all equal",
+        "correct": false,
+        "why": "The totals are 210, 225 and 205."
+      }
+    ],
+    "hint": "A big score in one subject does not decide the total.",
+    "verify": {
+      "runner": "python",
+      "program": "rows = {'Sary': [80, 60, 70], 'Bora': [65, 75, 85], 'Chan': [90, 55, 60]}\ntot = {k: sum(v) for k, v in rows.items()}\nlow = min(tot.values())\nwin = [k for k, v in tot.items() if v == low]\nprint(win[0] if len(win) == 1 else \"TIE\")\n"
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "analytical",
+    "kind": "concept",
+    "id": "apt-puzzle-finish-order",
+    "subtopic": "Ordering puzzle",
+    "difficulty": 2,
+    "prompt": "Sok finished before Dara. Vuth finished after Dara. Mony finished before Sok. Who finished FIRST?",
+    "options": [
+      {
+        "text": "Mony",
+        "correct": true,
+        "why": "Sok is before Dara and Dara is before Vuth, so the order so far is Sok, Dara, Vuth. Mony is before Sok, which puts Mony at the front."
+      },
+      {
+        "text": "Sok",
+        "correct": false,
+        "why": "Sok is ahead of Dara and Vuth, but Mony is stated to be ahead of Sok."
+      },
+      {
+        "text": "Dara",
+        "correct": false,
+        "why": "Dara has Sok in front and Vuth behind, so Dara is in the middle, not first."
+      },
+      {
+        "text": "Vuth",
+        "correct": false,
+        "why": "Vuth finished AFTER Dara, so Vuth is behind at least two others."
+      }
+    ],
+    "hint": "Lay them out in a line one clue at a time.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "aptitude",
+    "topic": "analytical",
+    "kind": "concept",
+    "id": "apt-puzzle-mislabelled-boxes",
+    "subtopic": "Deduction puzzle",
+    "difficulty": 3,
+    "prompt": "Three boxes hold pens, books, or one of each. EVERY label is wrong. You take one item from the box labelled MIXED and it is a pen. What is really in that box?",
+    "options": [
+      {
+        "text": "Only pens",
+        "correct": true,
+        "why": "Its label says mixed and every label is wrong, so it is not mixed. That leaves only pens or only books, and you drew a pen, so it is only pens."
+      },
+      {
+        "text": "Only books",
+        "correct": false,
+        "why": "You drew a pen out of it, so it cannot hold only books."
+      },
+      {
+        "text": "One of each",
+        "correct": false,
+        "why": "That is what the label says, and you are told every label is wrong."
+      },
+      {
+        "text": "There is not enough information",
+        "correct": false,
+        "why": "There is. The wrong label rules out mixed, and the pen you drew rules out books, which leaves one option."
+      }
+    ],
+    "hint": "The label being wrong is a clue, not just a warning.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]

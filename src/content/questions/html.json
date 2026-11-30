@@ -310,5 +310,285 @@
       }
     ],
     "hint": "Why does a form seem to reload when you click a plain button?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "output",
+    "id": "html-input-default-type",
+    "subtopic": "Attribute defaults",
+    "difficulty": 1,
+    "prompt": "An <input> has no type attribute. What type is it?",
+    "code": {
+      "lang": "html",
+      "source": "<form>\n  <input>\n</form>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<form>\n  <input>\n</form>`)\nconst { document } = dom.window\nconsole.log(document.querySelector('input').type)\n"
+    },
+    "options": [
+      {
+        "text": "text",
+        "correct": true,
+        "why": "An input with no type behaves as a text box. That is the default, which is why you can leave it off for an ordinary field."
+      },
+      {
+        "text": "none",
+        "correct": false,
+        "why": "There is no \"none\" type. Leaving it off gives you a working text box, not nothing."
+      },
+      {
+        "text": "submit",
+        "correct": false,
+        "why": "submit is the default for a BUTTON inside a form, not for an input."
+      },
+      {
+        "text": "An error, type is required",
+        "correct": false,
+        "why": "type is optional. The browser just falls back to text."
+      }
+    ],
+    "hint": "What kind of field do you get if you write only <input>?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "output",
+    "id": "html-checkbox-default-value",
+    "subtopic": "Attribute defaults",
+    "difficulty": 3,
+    "prompt": "A checkbox has no value attribute. What does its value read as?",
+    "code": {
+      "lang": "html",
+      "source": "<input type=\"checkbox\" name=\"ok\">"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<input type=\"checkbox\" name=\"ok\">`)\nconst { document } = dom.window\nconsole.log(document.querySelector('input').value)\n"
+    },
+    "options": [
+      {
+        "text": "on",
+        "correct": true,
+        "why": "A checkbox with no value sends the string \"on\" when ticked. This surprises people reading form data on the server, who expect true or the field name."
+      },
+      {
+        "text": "true",
+        "correct": false,
+        "why": "It reads as a string, and the string is not \"true\". Whether it was ticked is a separate thing, called checked."
+      },
+      {
+        "text": "ok",
+        "correct": false,
+        "why": "That is the name, which says WHICH field it is. The value is what gets sent for it."
+      },
+      {
+        "text": "An empty string",
+        "correct": false,
+        "why": "An unset value on a checkbox does not come out empty. The default is \"on\"."
+      }
+    ],
+    "hint": "What actually arrives at the server when a bare checkbox is ticked?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "output",
+    "id": "html-select-first-option-default",
+    "subtopic": "Forms",
+    "difficulty": 2,
+    "prompt": "No option is marked selected. What is the select's value?",
+    "code": {
+      "lang": "html",
+      "source": "<select>\n  <option value=\"a\">A</option>\n  <option value=\"b\">B</option>\n</select>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<select>\n  <option value=\"a\">A</option>\n  <option value=\"b\">B</option>\n</select>`)\nconst { document } = dom.window\nconsole.log(document.querySelector('select').value)\n"
+    },
+    "options": [
+      {
+        "text": "a",
+        "correct": true,
+        "why": "A select with nothing marked selected falls back to its FIRST option. This is why a \"Please choose\" row has to be added by hand if you want one."
+      },
+      {
+        "text": "b",
+        "correct": false,
+        "why": "Nothing points at the second option. The fallback is the first, not the last."
+      },
+      {
+        "text": "An empty string",
+        "correct": false,
+        "why": "It is only empty if the select has no options at all. Here it has two."
+      },
+      {
+        "text": "A, the label",
+        "correct": false,
+        "why": "That is the text shown to the user. The value is what the value attribute says, and here that is the lower-case a."
+      }
+    ],
+    "hint": "If nothing is chosen, what does the browser fall back to?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "output",
+    "id": "html-disabled-is-boolean",
+    "subtopic": "Boolean attributes",
+    "difficulty": 3,
+    "prompt": "Is this button disabled?",
+    "code": {
+      "lang": "html",
+      "source": "<button disabled=\"false\">\n  Go\n</button>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<button disabled=\"false\">\n  Go\n</button>`)\nconst { document } = dom.window\nconsole.log(document.querySelector('button').disabled)\n"
+    },
+    "options": [
+      {
+        "text": "true",
+        "correct": true,
+        "why": "disabled is a BOOLEAN attribute: being present is what disables it, and the value is ignored. To enable the button you must remove the attribute."
+      },
+      {
+        "text": "false",
+        "correct": false,
+        "why": "The value says false, which is exactly the trap. A boolean attribute is read by presence, not by what it is set to."
+      },
+      {
+        "text": "An error, false is not allowed",
+        "correct": false,
+        "why": "Any value is allowed and all of them mean the same thing. Nothing is rejected."
+      },
+      {
+        "text": "Only after JavaScript runs",
+        "correct": false,
+        "why": "No script is involved. The parser sets it from the markup."
+      }
+    ],
+    "hint": "How do you turn a boolean attribute OFF?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "output",
+    "id": "html-form-elements-count",
+    "subtopic": "Forms",
+    "difficulty": 2,
+    "prompt": "How many items are in this form's elements list?",
+    "code": {
+      "lang": "html",
+      "source": "<form>\n  <input name=\"a\">\n  <input name=\"b\">\n  <button>Send</button>\n</form>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<form>\n  <input name=\"a\">\n  <input name=\"b\">\n  <button>Send</button>\n</form>`)\nconst { document } = dom.window\nconsole.log(document.querySelector('form').elements.length)\n"
+    },
+    "options": [
+      {
+        "text": "3",
+        "correct": true,
+        "why": "form.elements holds every form CONTROL, and a button is one. Two inputs plus the button makes three."
+      },
+      {
+        "text": "2",
+        "correct": false,
+        "why": "This counts only the inputs. A button is a form control too."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "All three controls are inside the form, not just one."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "The form has controls in it, so the list is not empty."
+      }
+    ],
+    "hint": "Is a button a form control?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "output",
+    "id": "html-li-closes-itself",
+    "subtopic": "How the parser changes your markup",
+    "difficulty": 2,
+    "prompt": "The list items have no closing tags. How many <li> elements are in the DOM?",
+    "code": {
+      "lang": "html",
+      "source": "<ul>\n  <li>one\n  <li>two\n  <li>three\n</ul>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<ul>\n  <li>one\n  <li>two\n  <li>three\n</ul>`)\nconst { document } = dom.window\nconsole.log(document.querySelectorAll('li').length)\n"
+    },
+    "options": [
+      {
+        "text": "3",
+        "correct": true,
+        "why": "A new <li> automatically closes the one before it, so you get three separate items, not one nested inside another. The closing tag is optional for li."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "This assumes the missing tags make one big item. The parser closes each li when the next one starts."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "Three list items are written, and all three end up in the DOM."
+      },
+      {
+        "text": "An error, li needs a closing tag",
+        "correct": false,
+        "why": "The closing tag is optional for li. Nothing fails."
+      }
+    ],
+    "hint": "What happens when the parser meets a second <li>?"
+  },
+  {
+    "section": "technical",
+    "topic": "html",
+    "kind": "output",
+    "id": "html-data-attribute-camel-case",
+    "subtopic": "Data attributes",
+    "difficulty": 2,
+    "prompt": "What does the element's dataset.userId read as?",
+    "code": {
+      "lang": "html",
+      "source": "<p data-user-id=\"7\">hi</p>"
+    },
+    "verify": {
+      "runner": "node",
+      "program": "import { JSDOM } from 'jsdom'\nconst dom = new JSDOM(`<p data-user-id=\"7\">hi</p>`)\nconst { document } = dom.window\nconsole.log(document.querySelector('p').dataset.userId)\n"
+    },
+    "options": [
+      {
+        "text": "7",
+        "correct": true,
+        "why": "A data-* attribute is reached through dataset, and the dashed name becomes camel case: data-user-id turns into dataset.userId. The value comes back as a string."
+      },
+      {
+        "text": "undefined",
+        "correct": false,
+        "why": "It is defined. The name just changes shape: dashes become capitals."
+      },
+      {
+        "text": "user-id",
+        "correct": false,
+        "why": "That is part of the attribute NAME. dataset gives you the value."
+      },
+      {
+        "text": "An error, dashes are not allowed",
+        "correct": false,
+        "why": "Dashes are required in the markup. Only the JavaScript side drops them."
+      }
+    ],
+    "hint": "How does data-user-id get written in JavaScript?"
   }
 ]

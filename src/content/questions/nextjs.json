@@ -826,5 +826,221 @@
       }
     ],
     "hint": "What is on screen during the wait?"
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-route-group-parens",
+    "subtopic": "Routing",
+    "difficulty": 2,
+    "prompt": "You put a page in app/(marketing)/about/page.tsx. What is its URL?",
+    "options": [
+      {
+        "text": "/about",
+        "correct": true,
+        "why": "A folder in round brackets is for organising files and sharing a layout. It is left out of the address entirely."
+      },
+      {
+        "text": "/marketing/about",
+        "correct": false,
+        "why": "This reads the brackets as ordinary text. Round brackets are exactly what removes a folder from the URL."
+      },
+      {
+        "text": "/(marketing)/about",
+        "correct": false,
+        "why": "The brackets never appear in an address. They are a signal to Next.js, not part of the path."
+      },
+      {
+        "text": "It does not become a route at all",
+        "correct": false,
+        "why": "It is a normal route. The group only changes how the files are arranged, not whether the page exists."
+      }
+    ],
+    "hint": "What are the round brackets there to do?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-error-file",
+    "subtopic": "File conventions",
+    "difficulty": 2,
+    "prompt": "What does adding error.tsx to a folder do?",
+    "options": [
+      {
+        "text": "Catches errors thrown below it and shows that UI instead of a blank page",
+        "correct": true,
+        "why": "It is a boundary around the segment. The rest of the app, such as the layout around it, keeps working, and it gets a reset function to try again."
+      },
+      {
+        "text": "Logs errors to the server console",
+        "correct": false,
+        "why": "Logging is up to you. error.tsx is about what the USER sees when something throws."
+      },
+      {
+        "text": "Shows a 404 page when a route does not exist",
+        "correct": false,
+        "why": "That is not-found.tsx. error.tsx is for something that threw, not something missing."
+      },
+      {
+        "text": "Stops the build when there is an error in the code",
+        "correct": false,
+        "why": "Build errors are caught by the compiler. error.tsx handles failures while the app RUNS."
+      }
+    ],
+    "hint": "Which problem is it for: nothing there, or something broke?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-route-handler-file",
+    "subtopic": "API routes",
+    "difficulty": 2,
+    "prompt": "In the App Router, which file makes a folder serve an API endpoint?",
+    "options": [
+      {
+        "text": "route.ts",
+        "correct": true,
+        "why": "A folder gets page.tsx to show a page, or route.ts to answer a request. You export a function named after the method, such as GET or POST."
+      },
+      {
+        "text": "api.ts",
+        "correct": false,
+        "why": "There is no api.ts convention. The folder can be called api, but the file is route.ts."
+      },
+      {
+        "text": "page.tsx",
+        "correct": false,
+        "why": "That makes the folder a visitable PAGE. A folder cannot be both a page and a route handler."
+      },
+      {
+        "text": "server.ts",
+        "correct": false,
+        "why": "Not a Next.js convention. \"use server\" marks server actions, but the endpoint file is route.ts."
+      }
+    ],
+    "hint": "A page file shows a page. What is the matching file for a request?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-use-client-still-prerendered",
+    "subtopic": "Server and client components",
+    "difficulty": 3,
+    "prompt": "Does a component marked \"use client\" still produce HTML on the server?",
+    "options": [
+      {
+        "text": "Yes, it is rendered to HTML first and then made interactive in the browser",
+        "correct": true,
+        "why": "This is the piece most people miss. \"use client\" means the component ALSO runs in the browser, not that it skips the server. The first HTML still contains its markup."
+      },
+      {
+        "text": "No, the browser builds it from nothing",
+        "correct": false,
+        "why": "That would be plain client-side rendering, which is what the App Router avoids. The user would see a blank area first."
+      },
+      {
+        "text": "Only when the page is statically generated",
+        "correct": false,
+        "why": "It happens on both static and per-request renders. The directive does not switch it off."
+      },
+      {
+        "text": "Only if you also export a metadata object",
+        "correct": false,
+        "why": "Metadata sets head tags. It has nothing to do with whether the body is prerendered."
+      }
+    ],
+    "hint": "Does \"use client\" mean \"only in the client\", or \"in the client as well\"?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-dynamic-params-read",
+    "subtopic": "Routing",
+    "difficulty": 2,
+    "prompt": "A page lives at app/blog/[slug]/page.tsx. How does it read which post was asked for?",
+    "options": [
+      {
+        "text": "From the params prop the page is given",
+        "correct": true,
+        "why": "Next.js hands the page a params object holding the bracketed parts of the address, so /blog/hello arrives as a slug of \"hello\"."
+      },
+      {
+        "text": "By reading window.location in the component",
+        "correct": false,
+        "why": "A server component has no window. It would also be reading the address rather than being told it."
+      },
+      {
+        "text": "By exporting a getSlug function",
+        "correct": false,
+        "why": "No such convention exists. The value arrives as a prop with no work from you."
+      },
+      {
+        "text": "From the file name, which must match the post",
+        "correct": false,
+        "why": "The whole point of brackets is that ONE file serves every post. A file per post is what it replaces."
+      }
+    ],
+    "hint": "The bracketed folder name becomes the name of something.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-image-component-why",
+    "subtopic": "Images",
+    "difficulty": 2,
+    "prompt": "Why use the next/image component instead of a plain <img> tag?",
+    "options": [
+      {
+        "text": "It resizes and serves a smaller file, and reserves the space so the page does not jump",
+        "correct": true,
+        "why": "It sends an image sized for the device, in a modern format, and only when it comes into view. Knowing the size up front also stops the layout shifting as it loads."
+      },
+      {
+        "text": "It is the only way to show an image in Next.js",
+        "correct": false,
+        "why": "A plain <img> works perfectly well. next/image is an optimisation, not a requirement."
+      },
+      {
+        "text": "It stores the image inside the JavaScript bundle",
+        "correct": false,
+        "why": "Images stay separate files. Putting them in the bundle would make the first load worse."
+      },
+      {
+        "text": "It makes the image load before anything else",
+        "correct": false,
+        "why": "The usual behaviour is the opposite: images below the fold are delayed until needed."
+      }
+    ],
+    "hint": "Think about what the user downloads, and what the page does while it arrives.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]
