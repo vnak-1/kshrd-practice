@@ -34,5 +34,869 @@
       "runner": "review",
       "reviewed": true
     }
+  },
+  {
+    "id": "ai-vs-ml-vs-dl",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "AI, ML and deep learning",
+    "difficulty": 1,
+    "kind": "concept",
+    "prompt": "How do AI, machine learning and deep learning relate to each other?",
+    "options": [
+      {
+        "text": "Deep learning sits inside machine learning, which sits inside AI",
+        "correct": true,
+        "why": "AI is the widest word, for any machine doing something that looks intelligent. Machine learning is the part of it that learns from data. Deep learning is the part of machine learning that uses neural networks with many layers."
+      },
+      {
+        "text": "They are three names for the same thing",
+        "correct": false,
+        "why": "A chess program that follows hand-written rules is AI but does no learning, so the words cannot mean the same thing."
+      },
+      {
+        "text": "AI sits inside machine learning",
+        "correct": false,
+        "why": "This has the circles the wrong way round. Machine learning is one way of building AI, not the container for it."
+      },
+      {
+        "text": "Deep learning is older than machine learning",
+        "correct": false,
+        "why": "The question is about what contains what, not about dates. Deep learning is also the newest of the three to become practical."
+      }
+    ],
+    "hint": "Draw three circles, one inside the next. Which is the biggest?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-supervised-vs-unsupervised",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Kinds of learning",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What makes learning SUPERVISED rather than unsupervised?",
+    "options": [
+      {
+        "text": "The training data carries the right answer with each example",
+        "correct": true,
+        "why": "Supervised means every example comes labelled: this photo is a cat, this review is positive. The model learns by comparing its guess with the label."
+      },
+      {
+        "text": "A person watches the training and stops it when it goes wrong",
+        "correct": false,
+        "why": "Nobody sits and watches. The supervision is in the labels on the data, not in a person during the run."
+      },
+      {
+        "text": "The model is only allowed to see data the owner approved",
+        "correct": false,
+        "why": "That is about permission, not about learning. Supervised and unsupervised describe whether the examples have labels."
+      },
+      {
+        "text": "The model groups the data into clusters by itself",
+        "correct": false,
+        "why": "Clustering is the classic UNsupervised job. There are no labels, so the model can only look for structure."
+      }
+    ],
+    "hint": "What extra thing does each training example carry?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-what-is-a-token",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Tokens",
+    "difficulty": 1,
+    "kind": "concept",
+    "prompt": "What is a token to a language model?",
+    "options": [
+      {
+        "text": "A chunk of text, often a word or part of a word, that the model reads as one unit",
+        "correct": true,
+        "why": "Models do not read letters or whole sentences. Text is cut into tokens first, and a common word is usually one token while a rare or long word is split into several."
+      },
+      {
+        "text": "One letter of the text",
+        "correct": false,
+        "why": "Letter by letter would make every input far longer than it needs to be. A token is usually bigger than a letter."
+      },
+      {
+        "text": "A password that lets you call the model",
+        "correct": false,
+        "why": "That is an API token, a different use of the word. In a language model, a token is a piece of text."
+      },
+      {
+        "text": "One complete sentence",
+        "correct": false,
+        "why": "A sentence is usually many tokens. If a sentence were one token the model could never build a new one."
+      }
+    ],
+    "hint": "It is what the text gets cut into before the model sees it.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-context-window",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Context window",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What is a model's context window?",
+    "options": [
+      {
+        "text": "The most tokens it can hold at once, counting your prompt and its reply together",
+        "correct": true,
+        "why": "It is the size of the model's working memory for one exchange. Go past it and the oldest part has to be dropped or summarised, which is why a very long chat starts to forget the beginning."
+      },
+      {
+        "text": "How long the model stays loaded in memory before it shuts down",
+        "correct": false,
+        "why": "That is about the process, not the text. The context window is measured in tokens, not in minutes."
+      },
+      {
+        "text": "The total amount of text the model was trained on",
+        "correct": false,
+        "why": "That is the training data, which is enormous and fixed. The context window is small and applies to one conversation."
+      },
+      {
+        "text": "The box on screen where you type",
+        "correct": false,
+        "why": "That is the user interface. The window here is a limit inside the model, and it counts the reply as well as what you typed."
+      }
+    ],
+    "hint": "Measured in tokens, and your prompt and the answer share it.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-hallucination",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Hallucination",
+    "difficulty": 1,
+    "kind": "concept",
+    "prompt": "What does it mean when a language model hallucinates?",
+    "options": [
+      {
+        "text": "It states something false with the same confidence as something true",
+        "correct": true,
+        "why": "The model predicts text that fits the pattern, not text it has checked. A made-up citation or a non-existent function looks exactly as fluent as a real one, which is what makes it dangerous."
+      },
+      {
+        "text": "It refuses to answer the question",
+        "correct": false,
+        "why": "A refusal is the opposite problem. Hallucination is answering when it should not."
+      },
+      {
+        "text": "It returns an error because the input was too long",
+        "correct": false,
+        "why": "That is hitting the context limit. A hallucination is a fluent, confident answer that happens to be wrong."
+      },
+      {
+        "text": "It gives a different answer each time you ask",
+        "correct": false,
+        "why": "Varying answers come from sampling, and a model can vary while staying correct. The problem here is being wrong, not being different."
+      }
+    ],
+    "hint": "The tone stays confident. Only the facts go missing.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-what-is-rag",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "RAG",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What does RAG, retrieval augmented generation, do?",
+    "options": [
+      {
+        "text": "Looks up relevant documents first, then puts them in the prompt so the model answers from them",
+        "correct": true,
+        "why": "The model's weights never change. You search your own documents, paste the best pieces into the context, and ask the question with that material attached."
+      },
+      {
+        "text": "Retrains the model on your documents every night",
+        "correct": false,
+        "why": "That is closer to fine-tuning, and it is slow and costly. RAG changes the PROMPT, not the weights."
+      },
+      {
+        "text": "Compresses the model so it fits in less memory",
+        "correct": false,
+        "why": "That is quantization. RAG is about what information reaches the model, not about its size."
+      },
+      {
+        "text": "Generates new training data automatically",
+        "correct": false,
+        "why": "Nothing is generated for training. RAG retrieves text that already exists and shows it to the model at question time."
+      }
+    ],
+    "hint": "Retrieval happens before generation. What does it hand over?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-why-rag-over-finetune",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "RAG",
+    "difficulty": 3,
+    "kind": "concept",
+    "prompt": "Your company handbook changes every week. Why is RAG a better fit than fine-tuning?",
+    "options": [
+      {
+        "text": "You update the documents and the next answer is already current, with no retraining",
+        "correct": true,
+        "why": "RAG reads the documents at question time, so new text is live as soon as it is indexed. Fine-tuning bakes knowledge into weights, so every change means another training run."
+      },
+      {
+        "text": "Fine-tuning cannot teach a model any new facts at all",
+        "correct": false,
+        "why": "Too strong. Fine-tuning can teach facts. The problem is the cost and delay of redoing it every week."
+      },
+      {
+        "text": "RAG makes the model smaller",
+        "correct": false,
+        "why": "RAG does not touch the model's size. It only changes what goes into the prompt."
+      },
+      {
+        "text": "RAG removes the risk of a wrong answer",
+        "correct": false,
+        "why": "It lowers the risk by giving the model real source text, but the model can still misread or misquote what it was given."
+      }
+    ],
+    "hint": "Which one needs a training run every time the text changes?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-fine-tuning-meaning",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Fine-tuning",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What is fine-tuning a model?",
+    "options": [
+      {
+        "text": "Training an already-trained model a bit further on your own examples",
+        "correct": true,
+        "why": "You start from weights that already know language, then nudge them with a smaller, focused set of examples. That is far cheaper than training from nothing."
+      },
+      {
+        "text": "Writing a better prompt",
+        "correct": false,
+        "why": "A better prompt changes the input only. Fine-tuning changes the model's own weights."
+      },
+      {
+        "text": "Turning settings like temperature up and down",
+        "correct": false,
+        "why": "Those settings change how the model samples at answer time. They leave the weights exactly as they were."
+      },
+      {
+        "text": "Training a model from scratch on your data",
+        "correct": false,
+        "why": "From scratch means starting with random weights, which takes enormous data and compute. Fine-tuning starts from a model that already works."
+      }
+    ],
+    "hint": "The clue is in \"fine\". You are adjusting, not building.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-embeddings",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Embeddings",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What is an embedding?",
+    "options": [
+      {
+        "text": "A list of numbers standing for a piece of text, where close lists mean close meanings",
+        "correct": true,
+        "why": "Text is turned into a vector. Two sentences that mean the same thing land near each other, which is how search by meaning works instead of search by exact word."
+      },
+      {
+        "text": "A compressed copy of the original text",
+        "correct": false,
+        "why": "You cannot read the text back out of an embedding. It captures meaning, not the exact words."
+      },
+      {
+        "text": "The model's answer, before it is shown to you",
+        "correct": false,
+        "why": "That is just output text. An embedding is a vector, and it is usually made so that things can be compared."
+      },
+      {
+        "text": "A picture of the data drawn as a chart",
+        "correct": false,
+        "why": "Charts are for people. An embedding is numbers for a machine to compare, even when it has hundreds of dimensions."
+      }
+    ],
+    "hint": "Why would you want \"near\" to mean something?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-open-weight-models",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Open-weight models",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What does it mean that Llama, Qwen, Gemma and Mistral are open-weight models?",
+    "options": [
+      {
+        "text": "The trained weights can be downloaded and run on your own machine",
+        "correct": true,
+        "why": "The numbers that make up the model are published, so you can run it offline. That is what makes a local LLM possible at all."
+      },
+      {
+        "text": "Anyone may change the model's answers after it replies",
+        "correct": false,
+        "why": "You can always edit text. Open-weight is about getting the model file itself."
+      },
+      {
+        "text": "The training data is published in full",
+        "correct": false,
+        "why": "Weights and training data are different things, and most open-weight models do not publish the data. That is why \"open weight\" is used rather than \"open source\"."
+      },
+      {
+        "text": "They are free of any licence conditions",
+        "correct": false,
+        "why": "Most carry a licence with conditions, such as limits on commercial scale. Downloadable does not mean unrestricted."
+      }
+    ],
+    "hint": "Which file do you actually get to download?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-quantization",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Quantization",
+    "difficulty": 3,
+    "kind": "concept",
+    "prompt": "What does quantizing a model do?",
+    "options": [
+      {
+        "text": "Stores each weight with fewer bits, so the model takes less memory and runs on smaller hardware",
+        "correct": true,
+        "why": "Weights move from something like 16 bits down to 8 or 4. The file shrinks by a large factor and fits in less VRAM, at the cost of a small loss of accuracy."
+      },
+      {
+        "text": "Removes whole layers from the model",
+        "correct": false,
+        "why": "That is pruning. Quantization keeps every weight and just stores each one less precisely."
+      },
+      {
+        "text": "Splits the model across several machines",
+        "correct": false,
+        "why": "That is sharding. Quantization is about making one copy smaller, so it fits on one machine."
+      },
+      {
+        "text": "Speeds up training",
+        "correct": false,
+        "why": "Quantization is usually applied after training, to make running the model cheaper. The point is inference, not training."
+      }
+    ],
+    "hint": "Same number of weights. Less room for each one.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-vram-limit",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Running a model locally",
+    "difficulty": 3,
+    "kind": "concept",
+    "prompt": "You try to run a large local model and it is painfully slow or will not load. What is usually the limit?",
+    "options": [
+      {
+        "text": "Not enough memory for the weights, so the machine falls back to slower storage",
+        "correct": true,
+        "why": "The weights have to sit in memory to be used. When they do not fit, the machine swaps pieces in and out, and each token then waits on the disk instead of the processor."
+      },
+      {
+        "text": "Your internet connection is too slow",
+        "correct": false,
+        "why": "A local model needs the internet once, to download it. After that it answers with no network at all."
+      },
+      {
+        "text": "The context window is too small",
+        "correct": false,
+        "why": "A small context window makes the model forget earlier text. It does not stop the model loading."
+      },
+      {
+        "text": "The model has not been fine-tuned",
+        "correct": false,
+        "why": "Fine-tuning changes what a model knows, not whether it fits in memory."
+      }
+    ],
+    "hint": "Where do the weights have to sit while the model answers?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-ollama-tool",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Running a model locally",
+    "difficulty": 1,
+    "kind": "concept",
+    "prompt": "What is Ollama used for?",
+    "options": [
+      {
+        "text": "Downloading and running open-weight models on your own computer",
+        "correct": true,
+        "why": "It handles pulling the model file and serving it locally, so you can chat with it offline. LM Studio and llama.cpp solve the same problem."
+      },
+      {
+        "text": "Buying API credit for a cloud model",
+        "correct": false,
+        "why": "No account or credit is involved. The point of these tools is that nothing leaves your machine."
+      },
+      {
+        "text": "Labelling training data",
+        "correct": false,
+        "why": "Labelling is a step before training. Ollama runs models that are already trained."
+      },
+      {
+        "text": "Drawing charts of model accuracy",
+        "correct": false,
+        "why": "That is an evaluation tool. Ollama's job is to get a model running locally."
+      }
+    ],
+    "hint": "Same family as LM Studio and llama.cpp.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-temperature",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Sampling settings",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What does raising the temperature do when a model generates text?",
+    "options": [
+      {
+        "text": "Makes the output more varied and less predictable",
+        "correct": true,
+        "why": "At each step the model has a spread of likely next tokens. High temperature flattens that spread so less likely ones get picked more often; low temperature makes it pick the safest one almost every time."
+      },
+      {
+        "text": "Makes the model more accurate",
+        "correct": false,
+        "why": "If anything it goes the other way. For a factual answer you usually want a LOW temperature."
+      },
+      {
+        "text": "Makes the model run faster",
+        "correct": false,
+        "why": "Speed depends on the hardware and the model size. Temperature only changes which token is chosen."
+      },
+      {
+        "text": "Lets the model use a bigger context window",
+        "correct": false,
+        "why": "The context window is fixed by the model. Temperature has nothing to do with it."
+      }
+    ],
+    "hint": "Think of it as how adventurous the next word is allowed to be.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-system-prompt",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Prompting",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What is a system prompt for?",
+    "options": [
+      {
+        "text": "Standing instructions that shape every reply in the conversation",
+        "correct": true,
+        "why": "It sets the role, tone and rules once, before the user's messages, instead of repeating them in every question."
+      },
+      {
+        "text": "The first question the user types",
+        "correct": false,
+        "why": "That is the user prompt. The system prompt is set by whoever built the application, usually before the user says anything."
+      },
+      {
+        "text": "An error message the model shows when it fails",
+        "correct": false,
+        "why": "Errors come from the surrounding program. A system prompt is input, not output."
+      },
+      {
+        "text": "A log of everything the model has been asked",
+        "correct": false,
+        "why": "That is a history or transcript. The system prompt is a short set of instructions, not a record."
+      }
+    ],
+    "hint": "Who writes it, and how often does it apply?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-training-vs-inference",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Training and inference",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What is the difference between training and inference?",
+    "options": [
+      {
+        "text": "Training changes the model's weights; inference uses them to answer",
+        "correct": true,
+        "why": "Training is the expensive, one-off learning phase. Inference is what happens every time you ask a question, and it leaves the model exactly as it was."
+      },
+      {
+        "text": "Training happens on your machine, inference in the cloud",
+        "correct": false,
+        "why": "Either can happen in either place. The difference is what each one does, not where it runs."
+      },
+      {
+        "text": "Inference changes the weights a little each time",
+        "correct": false,
+        "why": "This is the common misreading. A model does not learn from your chat; the weights are frozen during inference."
+      },
+      {
+        "text": "They are two words for the same step",
+        "correct": false,
+        "why": "They differ in cost by an enormous factor, and only one of them produces a new model."
+      }
+    ],
+    "hint": "After you ask a question, is the model any different?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-model-does-not-learn-from-chat",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Training and inference",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "You correct a local model in the chat. Will it remember the correction tomorrow?",
+    "options": [
+      {
+        "text": "No, unless the correction is put back in the context or used to fine-tune",
+        "correct": true,
+        "why": "The weights are frozen while the model answers. The correction lives only in the current context window, and a new session starts with none of it."
+      },
+      {
+        "text": "Yes, models learn from every conversation",
+        "correct": false,
+        "why": "This is the most common wrong belief about LLMs. Answering does not change a single weight."
+      },
+      {
+        "text": "Yes, because it runs on your own machine",
+        "correct": false,
+        "why": "Where it runs makes no difference. A local model's weights are just as frozen as a cloud model's."
+      },
+      {
+        "text": "Only if you raise the temperature",
+        "correct": false,
+        "why": "Temperature changes how the next token is picked. It has nothing to do with memory."
+      }
+    ],
+    "hint": "What would actually have to change for it to remember?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-overfitting",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Overfitting",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "A model scores 99% on its training data but 61% on data it has never seen. What is this called?",
+    "options": [
+      {
+        "text": "Overfitting",
+        "correct": true,
+        "why": "The model has learned the training examples themselves, including their noise, instead of the pattern behind them. The gap between the two scores is the signal."
+      },
+      {
+        "text": "Underfitting",
+        "correct": false,
+        "why": "Underfitting scores badly on BOTH sets, because the model never learned enough. Here the training score is excellent."
+      },
+      {
+        "text": "Hallucination",
+        "correct": false,
+        "why": "That word is for a language model inventing confident but false content, not for a gap between two scores."
+      },
+      {
+        "text": "Quantization",
+        "correct": false,
+        "why": "That is storing weights with fewer bits to save memory. It is unrelated to how a model scores."
+      }
+    ],
+    "hint": "It memorised the answers instead of learning the subject.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-llm-predicts-next-token",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "How an LLM works",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "At the simplest level, what is a language model doing when it writes an answer?",
+    "options": [
+      {
+        "text": "Choosing a likely next token, over and over, each time reading everything so far",
+        "correct": true,
+        "why": "It generates one token at a time and feeds its own output back in. That is why the answer arrives word by word, and why a bad start can send the whole answer the wrong way."
+      },
+      {
+        "text": "Looking the answer up in a stored database of questions",
+        "correct": false,
+        "why": "There is no table of answers inside. If there were, it could never reply to a question nobody has asked before."
+      },
+      {
+        "text": "Writing the whole reply at once and then checking it",
+        "correct": false,
+        "why": "Nothing checks the reply afterwards, and it is built piece by piece, not in one go."
+      },
+      {
+        "text": "Searching the internet and summarising what it finds",
+        "correct": false,
+        "why": "That only happens when a tool is bolted on. The model by itself has no connection to anything."
+      }
+    ],
+    "hint": "One at a time, and it reads its own output back.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-local-llm-tradeoff",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Local LLMs",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What is the main cost of running a local model instead of a cloud one?",
+    "options": [
+      {
+        "text": "Your own hardware limits how big and how fast a model you can run",
+        "correct": true,
+        "why": "A cloud provider has far more memory and faster chips than a laptop, so the model you can run locally is smaller and usually slower."
+      },
+      {
+        "text": "You pay for every question you ask",
+        "correct": false,
+        "why": "This is backwards. No per-use bill is one of the main reasons to run locally."
+      },
+      {
+        "text": "Your text is sent to the provider for review",
+        "correct": false,
+        "why": "Also backwards. Nothing leaves the machine, which is the privacy argument for local models."
+      },
+      {
+        "text": "It stops working when the internet goes down",
+        "correct": false,
+        "why": "Working offline is the point. Once the weights are downloaded, no network is needed."
+      }
+    ],
+    "hint": "Three of these are the REASONS to go local.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-prompt-be-specific",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Prompting",
+    "difficulty": 1,
+    "kind": "concept",
+    "prompt": "Which prompt is most likely to get a useful answer?",
+    "options": [
+      {
+        "text": "\"Rewrite this paragraph in under 60 words for a reader with no technical background.\"",
+        "correct": true,
+        "why": "It names the task, the length and the reader. The model has no way to guess any of those, so saying them removes the guesswork."
+      },
+      {
+        "text": "\"Make this better.\"",
+        "correct": false,
+        "why": "Better by which measure? Shorter, clearer, more formal? The model has to guess, and it often guesses differently from you."
+      },
+      {
+        "text": "\"Please help me, this is very urgent.\"",
+        "correct": false,
+        "why": "Urgency is not information. The model cannot work faster or harder, and still does not know what the task is."
+      },
+      {
+        "text": "\"You are the world's greatest writer.\"",
+        "correct": false,
+        "why": "Flattery with no task attached gives nothing to do. A role only helps when a real instruction follows it."
+      }
+    ],
+    "hint": "Which one could only be answered one way?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-classification-vs-generation",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "NLP tasks",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "Deciding whether a review is positive or negative is an example of what?",
+    "options": [
+      {
+        "text": "Text classification",
+        "correct": true,
+        "why": "The output is one label from a fixed set. Sentiment analysis is the best known case of it, and spam detection is the same shape."
+      },
+      {
+        "text": "Text generation",
+        "correct": false,
+        "why": "Generation produces new free text. Here the answer is picked from a short list of labels."
+      },
+      {
+        "text": "Named entity recognition",
+        "correct": false,
+        "why": "NER finds names inside the text, such as people and places. It does not judge the text as a whole."
+      },
+      {
+        "text": "Translation",
+        "correct": false,
+        "why": "Translation keeps the meaning and changes the language. The review stays in one language here."
+      }
+    ],
+    "hint": "How many possible outputs are there?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-ner-meaning",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "NLP tasks",
+    "difficulty": 2,
+    "kind": "concept",
+    "prompt": "What does named entity recognition (NER) do?",
+    "options": [
+      {
+        "text": "Finds and labels things like people, places, organisations and dates inside text",
+        "correct": true,
+        "why": "It marks spans in the text and says what each one is, so \"Phnom Penh\" comes back tagged as a place rather than as two ordinary words."
+      },
+      {
+        "text": "Decides the overall topic of a document",
+        "correct": false,
+        "why": "That is classification of the whole document. NER works on pieces inside it."
+      },
+      {
+        "text": "Labels each word with its part of speech",
+        "correct": false,
+        "why": "That is POS tagging. It labels every word as noun, verb and so on, not just the names."
+      },
+      {
+        "text": "Replaces every name with a random one",
+        "correct": false,
+        "why": "That is anonymising, which might USE an NER step first. Recognition is the finding, not the replacing."
+      }
+    ],
+    "hint": "The word \"entity\" is doing the work. What counts as one?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "id": "ai-why-privacy-local",
+    "section": "technical",
+    "topic": "ai",
+    "subtopic": "Local LLMs",
+    "difficulty": 1,
+    "kind": "concept",
+    "prompt": "A clinic wants to summarise patient notes with an LLM. Why would a local model suit them?",
+    "options": [
+      {
+        "text": "The notes never leave their own machines",
+        "correct": true,
+        "why": "With a cloud model the text is sent to someone else's servers. Running locally keeps sensitive records inside the building, which is often a legal requirement."
+      },
+      {
+        "text": "A local model is always more accurate",
+        "correct": false,
+        "why": "Usually the opposite: the biggest and strongest models are too large to run on ordinary hardware."
+      },
+      {
+        "text": "A local model has a bigger context window",
+        "correct": false,
+        "why": "The context window comes from the model, not from where it runs, and smaller local models often have smaller ones."
+      },
+      {
+        "text": "It needs no hardware",
+        "correct": false,
+        "why": "Local means it runs on hardware they own and pay for. The hardware is the cost, not the saving."
+      }
+    ],
+    "hint": "What is the one thing a clinic cannot risk?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]
