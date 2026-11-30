@@ -921,7 +921,11 @@ a.chip {
     top: 0;
     bottom: auto;
     justify-content: center;
-    gap: 4px;
+    /* A wide bar has room the phone never had, so the four tabs are given
+       air between them. They stay a centred cluster rather than stretching
+       across the window: four items spread over 1400px stop reading as one
+       group, and the eye has to travel to find the next one. */
+    gap: 20px;
     padding: 0 16px;
     border-top: none;
     border-bottom: 1px solid var(--border);
