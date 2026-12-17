@@ -412,6 +412,67 @@
           "text": "It removed 20, the item at position 1, not the value 1. For a map, get on a missing key returns null rather than throwing, and putting the same key twice REPLACES the old value instead of adding a second entry."
         }
       ]
+    },
+    {
+      "id": "backend-code-reading",
+      "title": "Java on the back end",
+      "key": "Same Java. The bugs just wear a service's clothes.",
+      "covers": [
+        "Backend: average of money",
+        "Backend: bad request value",
+        "Backend: building a log line",
+        "Backend: building a response",
+        "Backend: changing a list while reading it",
+        "Backend: comparing ids",
+        "Backend: formatting money",
+        "Backend: guarding against null",
+        "Backend: missing map key",
+        "Backend: putting the same key twice",
+        "Backend: remove by index or value",
+        "Backend: safe map lookup",
+        "Backend: sorting results",
+        "Backend: summing a list"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The exam preparation slides list \"Backend\" under code reading, and KSHRD teaches Java, so expect Java that looks like service code: a list of orders, a map of stock, a value read from a request. The traps are the ordinary Java traps. Only the story around them changes."
+        },
+        {
+          "kind": "p",
+          "text": "Five that come up again and again:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "A map lookup that misses returns null. Assigning that to an int unboxes null and throws NullPointerException. getOrDefault is the usual fix.",
+            "Integer division silently drops the remainder, so a total divided by a count loses the decimals. Money suffers most.",
+            "list.remove(1) removes POSITION 1. To remove the VALUE 1 you need remove(Integer.valueOf(1)).",
+            "Two Strings that read the same are not the same object. Compare ids with .equals, never with ==.",
+            "Removing from a list inside a for-each loop throws ConcurrentModificationException."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Two more that are easy to miss because the code looks right:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "\"n=\" + a + b joins instead of adding, because + runs left to right and the left side is already text. Use brackets: \"n=\" + (a + b).",
+            "A remainder joined as text is not padded. 1905 cents printed as d + \".\" + r gives 19.5, not 19.05."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Good habits the questions reward: guard with name != null && name.length() > 0, because && stops before the dangerous call; wrap Integer.parseInt in a try so a bad request value gives a default instead of a crash; and remember a map holds each key once, so putting the same key twice replaces rather than adds."
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "int n = stock.get(\"book\");\n// throws if \"book\" is missing\n\nint n = stock\n  .getOrDefault(\"book\", 0);\n// safe"
+        }
+      ]
     }
   ]
 }

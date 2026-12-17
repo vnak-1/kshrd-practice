@@ -11,6 +11,11 @@ export const TOPIC_META: Record<Topic, TopicMeta> = {
   logic: { label: 'Logic', section: 'aptitude', blurb: 'Series, relations, directions, seating' },
   numerical: { label: 'Numbers', section: 'aptitude', blurb: 'Percent, ratio, speed, work, profit' },
   analytical: { label: 'Analytical', section: 'aptitude', blurb: 'Reading tables, puzzles' },
+  scenario: {
+    label: 'Judgment',
+    section: 'aptitude',
+    blurb: 'Best next step, spot the issue, trade-offs',
+  },
   java: { label: 'Java', section: 'technical', blurb: 'Syntax, output, OOP, collections' },
   html: { label: 'HTML', section: 'technical', blurb: 'Tags, attributes, forms' },
   css: { label: 'CSS', section: 'technical', blurb: 'Selectors, box model, flexbox' },

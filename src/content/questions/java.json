@@ -1592,5 +1592,553 @@
     "verify": {
       "runner": "java"
     }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-sum-order-total",
+    "subtopic": "Backend: summing a list",
+    "difficulty": 1,
+    "prompt": "A service adds up the prices in an order. What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "List<Integer> items =\n  List.of(1200, 850, 1500);\nint total = 0;\nfor (int p : items) total += p;\nSystem.out.println(total);"
+    },
+    "options": [
+      {
+        "text": "3550",
+        "correct": true,
+        "why": "The loop adds each price to total: 0 + 1200 + 850 + 1500. A for-each over a List<Integer> unboxes each one to int automatically."
+      },
+      {
+        "text": "1500",
+        "correct": false,
+        "why": "That is only the last price. total += p adds to what is already there; it does not replace it."
+      },
+      {
+        "text": "3",
+        "correct": false,
+        "why": "That is items.size(), the number of prices. The loop variable p is the price itself, not a counter."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "total starts at 0, but the loop runs three times and changes it. It would stay 0 only if the list were empty."
+      }
+    ],
+    "hint": "total += p keeps what is already in total.",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-map-miss-unboxing",
+    "subtopic": "Backend: missing map key",
+    "difficulty": 2,
+    "prompt": "A handler looks up a product that is not in stock. What happens?",
+    "code": {
+      "lang": "java",
+      "source": "Map<String,Integer> stock =\n  new HashMap<>();\nstock.put(\"pen\", 5);\nint n = stock.get(\"book\");\nSystem.out.println(n);"
+    },
+    "options": [
+      {
+        "text": "It throws NullPointerException",
+        "correct": true,
+        "why": "get returns null for a key that is not there. Assigning null to an int must unbox it, and unboxing null throws. This is one of the most common backend crashes."
+      },
+      {
+        "text": "It prints 0",
+        "correct": false,
+        "why": "An int field defaults to 0, but this is an assignment from a method, not a default. The null arrives before any default could apply."
+      },
+      {
+        "text": "It prints null",
+        "correct": false,
+        "why": "n is an int, which cannot hold null. The crash happens at the assignment, before any printing."
+      },
+      {
+        "text": "It does not compile",
+        "correct": false,
+        "why": "It compiles. get returns Integer and Java will happily unbox it; the problem only shows up when it runs."
+      }
+    ],
+    "hint": "What does get return for a key that was never put?",
+    "verify": {
+      "runner": "java",
+      "expect": "exception:NullPointerException"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-get-or-default",
+    "subtopic": "Backend: safe map lookup",
+    "difficulty": 1,
+    "prompt": "What does this safer version print?",
+    "code": {
+      "lang": "java",
+      "source": "Map<String,Integer> stock =\n  new HashMap<>();\nstock.put(\"pen\", 5);\nSystem.out.println(\n  stock.getOrDefault(\"book\", 0));"
+    },
+    "options": [
+      {
+        "text": "0",
+        "correct": true,
+        "why": "getOrDefault returns the second argument when the key is missing, so a missing key gives 0 and never a null to unbox. This is the normal fix for the crash above."
+      },
+      {
+        "text": "5",
+        "correct": false,
+        "why": "5 is the value for \"pen\". The lookup asks for \"book\", which is a different key."
+      },
+      {
+        "text": "null",
+        "correct": false,
+        "why": "The key is missing, so you get the default, 0. getOrDefault can still hand back null, but only if the key IS present and its stored value is null."
+      },
+      {
+        "text": "It throws NullPointerException",
+        "correct": false,
+        "why": "No null is produced here, so there is nothing to unbox. That is why this method exists."
+      }
+    ],
+    "hint": "The second argument is what you get when the key is missing.",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-list-remove-int",
+    "subtopic": "Backend: remove by index or value",
+    "difficulty": 3,
+    "prompt": "This tries to delete the order with id 1. What does it print?",
+    "code": {
+      "lang": "java",
+      "source": "List<Integer> ids =\n  new ArrayList<>();\nids.add(1);\nids.add(2);\nids.add(3);\nids.remove(1);\nSystem.out.println(ids);"
+    },
+    "options": [
+      {
+        "text": "[1, 3]",
+        "correct": true,
+        "why": "remove(int) removes by POSITION, not by value. Position 1 holds id 2, so it deleted the wrong order and left id 1 in place. To delete by value, use remove(Integer.valueOf(1))."
+      },
+      {
+        "text": "[2, 3]",
+        "correct": false,
+        "why": "That is what remove(Integer.valueOf(1)) gives, removing by value. A plain int argument picks the index overload instead."
+      },
+      {
+        "text": "[1, 2]",
+        "correct": false,
+        "why": "That would be remove(2), the last position. The argument here is 1."
+      },
+      {
+        "text": "[1, 2, 3]",
+        "correct": false,
+        "why": "remove always removes something when the index is valid. Nothing is left unchanged here."
+      }
+    ],
+    "hint": "The argument is an int. Is that a position or a value?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-average-integer",
+    "subtopic": "Backend: average of money",
+    "difficulty": 2,
+    "prompt": "A report divides a total by the number of orders. What does it print?",
+    "code": {
+      "lang": "java",
+      "source": "int total = 1000;\nint count = 3;\nSystem.out.println(total / count);"
+    },
+    "options": [
+      {
+        "text": "333",
+        "correct": true,
+        "why": "Both sides are int, so Java does integer division and drops the remainder. The real answer is 333.33, and the .33 is thrown away silently."
+      },
+      {
+        "text": "333.33",
+        "correct": false,
+        "why": "You only get a decimal if one side is a double, for example total / (double) count. Two ints always give an int."
+      },
+      {
+        "text": "334",
+        "correct": false,
+        "why": "Integer division does not round up, and it does not round at all. It cuts the decimal part off, so 333.33 becomes 333."
+      },
+      {
+        "text": "333.0",
+        "correct": false,
+        "why": "The result type is int, not double, so there is no .0 to print. 333.0 needs a double somewhere in the sum."
+      }
+    ],
+    "hint": "Two ints go in. What type must come out?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-parse-bad-input",
+    "subtopic": "Backend: bad request value",
+    "difficulty": 2,
+    "prompt": "A handler reads a page number from the request. What does it print?",
+    "code": {
+      "lang": "java",
+      "source": "String raw = \"12a\";\nint page = 1;\ntry {\n  page = Integer.parseInt(raw);\n} catch (Exception e) {\n  page = 1;\n}\nSystem.out.println(page);"
+    },
+    "options": [
+      {
+        "text": "1",
+        "correct": true,
+        "why": "parseInt throws NumberFormatException on \"12a\", because the whole string must be a number. The catch block sets page back to 1, so the service carries on instead of crashing."
+      },
+      {
+        "text": "12",
+        "correct": false,
+        "why": "parseInt does not read as far as it can and stop. Any character that is not part of a number makes the whole call fail."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "Nothing sets page to 0. It starts at 1 and the catch block sets it to 1 again."
+      },
+      {
+        "text": "It crashes",
+        "correct": false,
+        "why": "It would crash without the try, which is the point of the try. The catch turns a crash into a safe default."
+      }
+    ],
+    "hint": "Does parseInt read part of the string, or all of it?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-id-equals",
+    "subtopic": "Backend: comparing ids",
+    "difficulty": 2,
+    "prompt": "A service compares an id from the request with one from the database. What does it print?",
+    "code": {
+      "lang": "java",
+      "source": "String fromReq =\n  new String(\"A7\");\nString fromDb = \"A7\";\nSystem.out.println(\n  fromReq == fromDb);"
+    },
+    "options": [
+      {
+        "text": "false",
+        "correct": true,
+        "why": "== asks whether they are the same object. new String always makes a new object, so the answer is no, even though the text matches. Use .equals for text."
+      },
+      {
+        "text": "true",
+        "correct": false,
+        "why": "That is what .equals gives. == only says true here if both names point at the very same object, and new String guarantees they do not."
+      },
+      {
+        "text": "It does not compile",
+        "correct": false,
+        "why": "Comparing two String references with == is legal Java. It compiles cleanly, which is why this bug survives code review."
+      },
+      {
+        "text": "It throws NullPointerException",
+        "correct": false,
+        "why": "Neither value is null, and == never throws anyway. It is a reference check, not a method call."
+      }
+    ],
+    "hint": "new String makes a new object. What does == actually compare?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-stringbuilder-response",
+    "subtopic": "Backend: building a response",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "StringBuilder sb =\n  new StringBuilder();\nsb.append(\"id=\").append(7);\nsb.append(\"&ok=\").append(true);\nSystem.out.println(sb);"
+    },
+    "options": [
+      {
+        "text": "id=7&ok=true",
+        "correct": true,
+        "why": "Each append adds to the end, and they chain because append returns the same builder. println calls toString on it, giving the text built so far."
+      },
+      {
+        "text": "id=&ok=",
+        "correct": false,
+        "why": "append(7) and append(true) are real appends. Numbers and booleans are turned into their text form, not skipped."
+      },
+      {
+        "text": "id=7",
+        "correct": false,
+        "why": "The second line appends too. Both lines run, in order."
+      },
+      {
+        "text": "It prints the object address",
+        "correct": false,
+        "why": "StringBuilder overrides toString to give the text. The address form only appears for classes that do not override it."
+      }
+    ],
+    "hint": "append returns the builder, so the calls chain.",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-remove-while-looping",
+    "subtopic": "Backend: changing a list while reading it",
+    "difficulty": 3,
+    "prompt": "A cleanup loop deletes an entry while looping over the list. What happens?",
+    "code": {
+      "lang": "java",
+      "source": "var x = new ArrayList<String>();\nx.add(\"a\"); x.add(\"b\");\nx.add(\"c\");\nfor (String s : x) {\n  if (s.equals(\"a\")) x.remove(s);\n}\nSystem.out.println(x);"
+    },
+    "options": [
+      {
+        "text": "It throws ConcurrentModificationException",
+        "correct": true,
+        "why": "A for-each loop checks that the list has not changed under it before each remaining step. Removing \"a\" leaves two more steps, so the next one throws. Use an Iterator and call it.remove(), or collect first and remove after."
+      },
+      {
+        "text": "It prints [b, c]",
+        "correct": false,
+        "why": "That is what you want, and not what you get. The removal happens, then the next step of the loop notices the change and throws."
+      },
+      {
+        "text": "It prints [a, b, c]",
+        "correct": false,
+        "why": "The remove does run, so the list is not left alone. The crash comes after it."
+      },
+      {
+        "text": "It loops forever",
+        "correct": false,
+        "why": "A for-each over a list does not loop forever; it stops or it throws. This one throws on the very next step."
+      }
+    ],
+    "hint": "The loop checks whether the list changed under it.",
+    "verify": {
+      "runner": "java",
+      "expect": "exception:ConcurrentModificationException"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-null-guard-order",
+    "subtopic": "Backend: guarding against null",
+    "difficulty": 2,
+    "prompt": "A handler checks a name that was not sent. What does it print?",
+    "code": {
+      "lang": "java",
+      "source": "String name = null;\nboolean ok = name != null\n  && name.length() > 0;\nSystem.out.println(ok);"
+    },
+    "options": [
+      {
+        "text": "false",
+        "correct": true,
+        "why": "&& stops as soon as the left side is false. name != null is false, so name.length() is never called and nothing crashes. This ordering IS the guard."
+      },
+      {
+        "text": "It throws NullPointerException",
+        "correct": false,
+        "why": "It would, if the two checks were the other way round. && short-circuits, so the dangerous call is never reached."
+      },
+      {
+        "text": "true",
+        "correct": false,
+        "why": "name is null, so the first check is false, and false && anything is false."
+      },
+      {
+        "text": "It does not compile",
+        "correct": false,
+        "why": "Both sides are boolean, so the && is fine. The null is a runtime value, not a compile-time error."
+      }
+    ],
+    "hint": "Does && always run the right-hand side?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-money-in-cents",
+    "subtopic": "Backend: formatting money",
+    "difficulty": 3,
+    "prompt": "A price is stored as 1905 cents, which is 19.05. What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "int cents = 1905;\nint d = cents / 100;\nint r = cents % 100;\nSystem.out.println(d + \".\" + r);"
+    },
+    "options": [
+      {
+        "text": "19.5",
+        "correct": true,
+        "why": "r is 1905 % 100, which is 5. Joined as text that becomes \"5\", not \"05\", so the real price 19.05 prints as 19.5. Pad the remainder, or use a formatter."
+      },
+      {
+        "text": "19.05",
+        "correct": false,
+        "why": "That is the real price and what you wanted. You get it with String.format(\"%d.%02d\", d, r), which pads the remainder to two digits."
+      },
+      {
+        "text": "19.50",
+        "correct": false,
+        "why": "That is 1950 cents, a different amount. Nothing here multiplies the remainder by 10."
+      },
+      {
+        "text": "1905",
+        "correct": false,
+        "why": "The division and the remainder both run, and the printed text is built from d and r, not from cents."
+      }
+    ],
+    "hint": "What does the number 5 look like when it becomes text?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-map-put-same-key",
+    "subtopic": "Backend: putting the same key twice",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "Map<String,Integer> m =\n  new HashMap<>();\nm.put(\"a\", 1);\nm.put(\"b\", 2);\nm.put(\"a\", 3);\nSystem.out.println(m.size());"
+    },
+    "options": [
+      {
+        "text": "2",
+        "correct": true,
+        "why": "A map holds each key once. The third put finds \"a\" already there and replaces its value with 3, so the size stays at 2."
+      },
+      {
+        "text": "3",
+        "correct": false,
+        "why": "That counts the put calls, not the keys. Two of them use the same key, so only two entries exist."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "\"a\" and \"b\" are different keys, so there are two entries, not one."
+      },
+      {
+        "text": "It throws an exception",
+        "correct": false,
+        "why": "Putting an existing key is normal and expected. It replaces quietly, which is exactly why duplicate writes are easy to miss."
+      }
+    ],
+    "hint": "How many different keys were used?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-sort-list",
+    "subtopic": "Backend: sorting results",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "var p = new ArrayList<Integer>();\np.add(300);\np.add(50);\np.add(200);\nCollections.sort(p);\nSystem.out.println(p);"
+    },
+    "options": [
+      {
+        "text": "[50, 200, 300]",
+        "correct": true,
+        "why": "Collections.sort puts them in natural order, which for Integer means smallest first. It sorts the list in place, so p itself changes."
+      },
+      {
+        "text": "[300, 50, 200]",
+        "correct": false,
+        "why": "That is the order they were added. sort really does reorder the list before the print."
+      },
+      {
+        "text": "[300, 200, 50]",
+        "correct": false,
+        "why": "That is largest first. You get it with Collections.sort(p, Collections.reverseOrder())."
+      },
+      {
+        "text": "[50, 300, 200]",
+        "correct": false,
+        "why": "Sorting is not partial. Every element ends up in order, not just the first one."
+      }
+    ],
+    "hint": "What is the natural order for numbers?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-be-concat-order",
+    "subtopic": "Backend: building a log line",
+    "difficulty": 2,
+    "prompt": "A log line joins two numbers. What does it print?",
+    "code": {
+      "lang": "java",
+      "source": "int a = 2, b = 3;\nSystem.out.println(\"n=\" + a + b);"
+    },
+    "options": [
+      {
+        "text": "n=23",
+        "correct": true,
+        "why": "+ runs left to right. \"n=\" + 2 is already text, so the next + joins \"3\" as text too. Nothing is added. Use (a + b) in brackets to add first."
+      },
+      {
+        "text": "n=5",
+        "correct": false,
+        "why": "That needs brackets: \"n=\" + (a + b). Without them the string joining starts at the left and never stops."
+      },
+      {
+        "text": "n=2 3",
+        "correct": false,
+        "why": "Joining text adds no space. Any space in the output has to be in the text you wrote."
+      },
+      {
+        "text": "It does not compile",
+        "correct": false,
+        "why": "Joining a String with an int is legal Java and very common. It compiles and quietly gives the wrong answer."
+      }
+    ],
+    "hint": "+ goes left to right. What is \"n=\" + 2 already?",
+    "verify": {
+      "runner": "java"
+    }
   }
 ]

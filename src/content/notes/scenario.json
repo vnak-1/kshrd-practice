@@ -1,0 +1,117 @@
+{
+  "topic": "scenario",
+  "sections": [
+    {
+      "id": "best-next-step",
+      "title": "Best next step",
+      "key": "Stop the harm first. Understand it second.",
+      "covers": [
+        "Best next step"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "These questions give you a situation and four things you could do. Only one is the right FIRST move. The other three are often reasonable things to do later, which is what makes them hard."
+        },
+        {
+          "kind": "p",
+          "text": "There is one rule under almost all of them: while users are affected, the clock is running. So the first move is the one that stops the harm, not the one that explains it."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Put the service back before you work out why it broke.",
+            "Roll back beats fixing forward. The old version is known to work; your new fix is not.",
+            "Take the smallest safe step. The big irreversible one is almost never first.",
+            "Measure before you change. A guess that works teaches you nothing.",
+            "Back up before anything you cannot undo.",
+            "Act and tell people. It is not a choice between the two."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A useful test: ask what each option costs if it is WRONG. Rolling back wrongly costs you one deploy. Deploying an untested fix wrongly costs you a second outage with no known-good state left."
+        },
+        {
+          "kind": "p",
+          "text": "Watch for the option that sounds thorough. Rewriting, adding servers, and reading every log line all sound serious. Seriousness is not the same as being first."
+        }
+      ]
+    },
+    {
+      "id": "spot-the-issue",
+      "title": "Spot the issue",
+      "key": "Working things do not break on their own. Find what changed.",
+      "covers": [
+        "Spot the issue"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Here you are shown a symptom and asked what is most likely wrong. The word to hold on to is LIKELY. You are not proving it, you are picking where to look first."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "It worked yesterday and not today, so look at what changed: a deploy, a config value, a dependency, an expired password or certificate.",
+            "Works on your machine, fails on the server: the code is the same, so the difference is the environment.",
+            "The word \"undefined\" or a null usually means data that was missing or late, not broken display code.",
+            "Broken for one user is their data or their account. Broken for everyone is yours.",
+            "A test that passes sometimes depends on time, on order, or on something another test left behind."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Then there is a second family: security. the exam preparation slides point at the OWASP Top 10, so expect at least one question where the issue is a security one rather than a bug."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "User input joined straight into a SQL query is SQL injection. Use a placeholder.",
+            "Passwords stored as plain text means one leak gives away every password, and people reuse them.",
+            "A secret committed to the repository stays in the history. Change the secret; deleting the line is not enough.",
+            "An app that only reads should use an account that can only read."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "A trap to know: \"restart it\" and \"clear the cache\" often make the symptom go away. That is why they are wrong answers. The problem is still there, and now nobody is looking for it."
+        }
+      ]
+    },
+    {
+      "id": "trade-offs",
+      "title": "Trade-offs",
+      "key": "Two good options. Ask what each one costs, and who pays.",
+      "covers": [
+        "Trade-offs"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Trade-off questions give you choices that are all defensible. Nothing is stupid. You are being asked which cost you would rather pay, so say what the costs are before you choose."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Users blocked right now beats clean code later. Patch, then plan the real fix. Never patch and close the ticket.",
+            "When the output is money, correct beats fast. A slow number annoys; a wrong number gets acted on.",
+            "A question costs two minutes. The wrong feature costs two days. Ask what they need and why.",
+            "Give any system the smallest permissions that let it do its job.",
+            "Respect other people's limits. Batch requests, go at a steady pace, and pause before retrying.",
+            "Do not ship untested work when nobody will be around to watch it."
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Notice that \"do more\" is usually the wrong answer. Building every filter, granting every permission, fetching everything at once: more is easy to justify and expensive to live with."
+        },
+        {
+          "kind": "p",
+          "text": "If two options still look equal, pick the one you can undo."
+        }
+      ]
+    }
+  ]
+}
+

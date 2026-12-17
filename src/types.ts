@@ -8,6 +8,12 @@ export const TOPICS = [
   'logic',
   'numerical',
   'analytical',
+  // Added 17 Dec 2026, two days before the exam, from an "IT Exam
+  // Preparation" admissions deck the user supplied. Its own text names no
+  // organisation, so treat the source as the user's, not as confirmed
+  // KSHRD material. The deck names three subjects and this is the second.
+  // It is NOT the puzzles in 'analytical': it asks what you would DO.
+  'scenario',
   'java',
   'html',
   'css',
