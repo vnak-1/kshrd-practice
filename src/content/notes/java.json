@@ -300,6 +300,76 @@
       ]
     },
     {
+      "id": "oop-traps",
+      "title": "The OOP traps",
+      "key": "Methods go by the object. Everything else goes by the declared type.",
+      "covers": [
+        "OOP: which overload runs",
+        "OOP: fields are hidden, not overridden",
+        "OOP: a parent constructor calls an override",
+        "OOP: static methods are hidden",
+        "OOP: casting back down the family",
+        "OOP: equals with no override",
+        "OOP: equals without hashCode",
+        "OOP: calling super inside an override",
+        "OOP: this() inside a constructor",
+        "OOP: toString",
+        "OOP: the free constructor disappears",
+        "OOP: a final method",
+        "OOP: interface methods are public"
+      ],
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "One rule explains most of these. Only a normal method call goes by the REAL object. Fields, static methods and the choice of overload all go by the DECLARED type, decided by the compiler before the program runs."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Normal method: the real object wins. This is overriding.",
+            "Field with the same name: the declared type wins. The child field only HIDES the parent one.",
+            "static method: the declared type wins. A static method cannot be overridden.",
+            "Which overload to call: the declared type wins, because the compiler chooses it."
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "java",
+          "source": "class Animal {\n  String name = \"animal\";\n  void speak() {\n    System.out.println(\"animal\");\n  }\n}\nclass Dog extends Animal {\n  String name = \"dog\";\n  void speak() {\n    System.out.println(\"dog\");\n  }\n}\npublic class Main {\n  public static void main(\n      String[] args) {\n    Animal a = new Dog();\n    a.speak();\n    System.out.println(a.name);\n  }\n}",
+          "run": "java",
+          "output": "dog\nanimal"
+        },
+        {
+          "kind": "p",
+          "text": "Same object, same variable, two different answers. The method said dog, the field said animal. If you remember only one thing about OOP in this exam, remember that line."
+        },
+        {
+          "kind": "p",
+          "text": "Constructors have their own trap. The parent constructor runs before any child field is set. If the parent constructor calls a method the child overrides, the child version runs on a half-built object, so its fields are still at their defaults: 0 for int, null for an object."
+        },
+        {
+          "kind": "p",
+          "text": "this(...) calls another constructor in the SAME class. super(...) calls the parent one. You may use only one of the two, and the classic exam rule is that it must be the first line. The constructor it calls finishes before the rest of your constructor body runs."
+        },
+        {
+          "kind": "p",
+          "text": "Casting down the family tree always compiles, because the compiler cannot know what the object really is. The check happens at run time, and a wrong cast throws ClassCastException. Use instanceof first if you are not sure."
+        },
+        {
+          "kind": "p",
+          "text": "equals and hashCode are a pair. The default equals asks only whether the two references point at the SAME object, so two objects with matching fields are not equal. If you override equals, you must override hashCode as well. A HashMap or HashSet picks a bucket from hashCode and only compares with equals inside that bucket, so equals alone does nothing for them."
+        },
+        {
+          "kind": "p",
+          "text": "toString is the third one worth knowing. println calls it on any object. Without an override you get the class name, an @, and a hash in hex, like Dog@1b6d3586."
+        },
+        {
+          "kind": "p",
+          "text": "Three small rules that fail at COMPILE time, not at run time. You get a free empty constructor only if you write no constructor at all. A method marked final may not be overridden by any child. Every interface method is public even when the word is missing, so the class that implements it must write public too; an override may never narrow access."
+        }
+      ]
+    },
+    {
       "id": "exceptions",
       "title": "Exceptions",
       "key": "Checked exceptions must be handled. Unchecked ones are your bugs.",

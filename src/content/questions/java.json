@@ -2140,5 +2140,519 @@
     "verify": {
       "runner": "java"
     }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-overload-declared-type",
+    "subtopic": "OOP: which overload runs",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Animal {}\nclass Dog extends Animal {}\nstatic void show(Animal a) {\n  System.out.println(\"animal\");\n}\nstatic void show(Dog d) {\n  System.out.println(\"dog\");\n}\n// inside main:\nAnimal a = new Dog();\nshow(a);"
+    },
+    "options": [
+      {
+        "text": "animal",
+        "correct": true,
+        "why": "Which OVERLOAD to call is decided at compile time, from the declared type. The variable a is declared Animal, so show(Animal) is picked, even though the object is a Dog."
+      },
+      {
+        "text": "dog",
+        "correct": false,
+        "why": "That would need overriding, not overloading. Overriding looks at the real object at run time. Overloading looks at the declared type at compile time."
+      },
+      {
+        "text": "animal\ndog",
+        "correct": false,
+        "why": "Only one method is called. show(a) is a single call, and the compiler picks exactly one of the two."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "Two methods with the same name and different parameter types are legal. That is overloading."
+      }
+    ],
+    "hint": "Overloading is chosen by the compiler. Overriding is chosen at run time.",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-fields-not-overridden",
+    "subtopic": "OOP: fields are hidden, not overridden",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Animal {\n  String name = \"animal\";\n}\nclass Dog extends Animal {\n  String name = \"dog\";\n}\n// inside main:\nAnimal a = new Dog();\nSystem.out.println(a.name);"
+    },
+    "options": [
+      {
+        "text": "animal",
+        "correct": true,
+        "why": "Only METHODS are overridden. A field with the same name in the child HIDES the parent field, and which one you read is decided by the declared type. a is declared Animal, so you read the Animal field."
+      },
+      {
+        "text": "dog",
+        "correct": false,
+        "why": "That is what you would get with a method, because methods go by the real object. Fields do not. This is the one place where the declared type wins at run time too."
+      },
+      {
+        "text": "null",
+        "correct": false,
+        "why": "Both fields were given a value on their own line, so neither is null."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "A child may declare a field with the same name as the parent. It is legal, just confusing, which is why exams ask about it."
+      }
+    ],
+    "hint": "Methods are overridden. Fields are only hidden.",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-ctor-calls-override",
+    "subtopic": "OOP: a parent constructor calls an override",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Base {\n  Base() { show(); }\n  void show() {\n    System.out.println(\"base\");\n  }\n}\nclass Child extends Base {\n  int n = 5;\n  void show() {\n    System.out.println(n);\n  }\n}\n// inside main:\nnew Child();"
+    },
+    "options": [
+      {
+        "text": "0",
+        "correct": true,
+        "why": "The parent constructor runs FIRST. It calls show(), and the overridden Child version runs, because the object already is a Child. But n = 5 has not run yet, so n still holds the default int value, 0."
+      },
+      {
+        "text": "5",
+        "correct": false,
+        "why": "n = 5 is part of building the Child, and the Child part has not started yet. The parent constructor finishes before any child field is set."
+      },
+      {
+        "text": "base",
+        "correct": false,
+        "why": "The object is a Child, so the Child version of show() runs. Overriding does not wait for the constructor to finish."
+      },
+      {
+        "text": "Nothing. No value is printed.",
+        "correct": false,
+        "why": "The constructor does call show(), so one line is printed."
+      }
+    ],
+    "hint": "What is n worth before its own line runs?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-static-not-overridden",
+    "subtopic": "OOP: static methods are hidden",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Base {\n  static String who() {\n    return \"base\";\n  }\n}\nclass Child extends Base {\n  static String who() {\n    return \"child\";\n  }\n}\n// inside main:\nBase b = new Child();\nSystem.out.println(b.who());"
+    },
+    "options": [
+      {
+        "text": "base",
+        "correct": true,
+        "why": "A static method belongs to the CLASS, not to the object, so it cannot be overridden. The compiler reads the declared type, Base, and calls Base.who()."
+      },
+      {
+        "text": "child",
+        "correct": false,
+        "why": "That would happen with a normal method. static takes the object out of the decision, so only the declared type is left."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "Calling a static method through a variable is allowed. javac only warns that it should be written Base.who()."
+      },
+      {
+        "text": "It throws an exception.",
+        "correct": false,
+        "why": "Nothing here can fail at run time. The method just returns a string."
+      }
+    ],
+    "hint": "Who owns a static method: the object or the class?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-bad-downcast",
+    "subtopic": "OOP: casting back down the family",
+    "difficulty": 2,
+    "prompt": "What happens when this runs?",
+    "code": {
+      "lang": "java",
+      "source": "class Animal {}\nclass Dog extends Animal {\n  void fetch() {\n    System.out.println(\"ball\");\n  }\n}\nclass Cat extends Animal {}\n// inside main:\nAnimal a = new Cat();\nDog d = (Dog) a;\nd.fetch();"
+    },
+    "options": [
+      {
+        "text": "It throws ClassCastException.",
+        "correct": true,
+        "why": "The cast compiles, because a Dog IS an Animal, so the compiler cannot rule it out. At run time the object is really a Cat, and a Cat is not a Dog, so the cast fails."
+      },
+      {
+        "text": "It prints ball.",
+        "correct": false,
+        "why": "fetch() is never reached. The program stops on the cast, one line earlier."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "Casting an Animal reference to Dog is legal to write. The compiler trusts you and lets the check happen at run time."
+      },
+      {
+        "text": "It prints nothing and ends.",
+        "correct": false,
+        "why": "An uncaught exception is not silence. The program stops and prints a stack trace."
+      }
+    ],
+    "hint": "Is the object really a Dog?",
+    "verify": {
+      "runner": "java",
+      "expect": "exception:ClassCastException"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-equals-default",
+    "subtopic": "OOP: equals with no override",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Point {\n  int x;\n  Point(int x) {\n    this.x = x;\n  }\n}\n// inside main:\nPoint p = new Point(3);\nPoint q = new Point(3);\nSystem.out.println(p.equals(q));"
+    },
+    "options": [
+      {
+        "text": "false",
+        "correct": true,
+        "why": "Point does not override equals, so it uses the one from Object. That version asks only: are these the SAME object? They are two separate objects, so the answer is false."
+      },
+      {
+        "text": "true",
+        "correct": false,
+        "why": "The fields match, but nothing told Java to compare fields. You must override equals yourself for that."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "equals comes from Object, so every class has it. The call is valid."
+      },
+      {
+        "text": "It throws NullPointerException.",
+        "correct": false,
+        "why": "Neither p nor q is null. Both were built with new."
+      }
+    ],
+    "hint": "What does the default equals actually compare?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-equals-no-hashcode",
+    "subtopic": "OOP: equals without hashCode",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Id {\n  int n;\n  Id(int n) { this.n = n; }\n  public boolean equals(\n      Object o) {\n    return ((Id) o).n == n;\n  }\n}\n// inside main:\nvar set = new HashSet<Id>();\nset.add(new Id(1));\nset.add(new Id(1));\nSystem.out.println(set.size());"
+    },
+    "options": [
+      {
+        "text": "2",
+        "correct": true,
+        "why": "A HashSet looks at hashCode FIRST to choose a bucket, and only then uses equals inside that bucket. hashCode was not overridden, so the two objects get different codes, land apart, and are never compared. This is why equals and hashCode must always be overridden together."
+      },
+      {
+        "text": "1",
+        "correct": false,
+        "why": "That is what you expect from equals alone, and it is the trap. The set never even calls equals here, because the two objects were filed under different hash codes."
+      },
+      {
+        "text": "0",
+        "correct": false,
+        "why": "Both add calls put something in. A HashSet only refuses a duplicate."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "Overriding equals without hashCode compiles fine. Some tools warn, but javac accepts it."
+      }
+    ],
+    "hint": "What does a HashSet check before it calls equals?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-super-inside-override",
+    "subtopic": "OOP: calling super inside an override",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Base {\n  void greet() {\n    System.out.println(\"hi\");\n  }\n}\nclass Child extends Base {\n  void greet() {\n    super.greet();\n    System.out.println(\"there\");\n  }\n}\n// inside main:\nnew Child().greet();"
+    },
+    "options": [
+      {
+        "text": "hi\nthere",
+        "correct": true,
+        "why": "super.greet() runs the parent version first, then the child adds its own line. This is how you EXTEND a parent method instead of replacing it."
+      },
+      {
+        "text": "there",
+        "correct": false,
+        "why": "That is what you get if you leave super.greet() out. The line is there, so the parent version runs too."
+      },
+      {
+        "text": "there\nhi",
+        "correct": false,
+        "why": "The lines run top to bottom. super.greet() is written first, so it prints first."
+      },
+      {
+        "text": "hi",
+        "correct": false,
+        "why": "super.greet() does not stop the method. The next line still runs."
+      }
+    ],
+    "hint": "Read the two lines in order.",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-this-constructor-first",
+    "subtopic": "OOP: this() inside a constructor",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Box {\n  int area;\n  Box() {\n    this(2, 3);\n    System.out.println(\"empty\");\n  }\n  Box(int w, int h) {\n    area = w * h;\n    System.out.println(area);\n  }\n}\n// inside main:\nnew Box();"
+    },
+    "options": [
+      {
+        "text": "6\nempty",
+        "correct": true,
+        "why": "this(2, 3) calls the OTHER constructor in the same class, and it must be the first line. That one finishes, printing 6, and only then does the rest of Box() run."
+      },
+      {
+        "text": "empty\n6",
+        "correct": false,
+        "why": "this(2, 3) is written first and runs first. That is exactly why Java forces it to be the first line."
+      },
+      {
+        "text": "6",
+        "correct": false,
+        "why": "this(...) does not end the constructor. The line after it still runs."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "One constructor calling another with this(...) is normal, and it keeps you from repeating code."
+      }
+    ],
+    "hint": "Which constructor finishes first?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "kind": "output",
+    "id": "java-oop-tostring-override",
+    "subtopic": "OOP: toString",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": {
+      "lang": "java",
+      "source": "class Dog {\n  String name = \"Rex\";\n  public String toString() {\n    return name;\n  }\n}\n// inside main:\nSystem.out.println(new Dog());"
+    },
+    "options": [
+      {
+        "text": "Rex",
+        "correct": true,
+        "why": "println calls toString() on any object you give it. Dog overrides toString to return the name, so you see Rex."
+      },
+      {
+        "text": "Dog@1b6d3586",
+        "correct": false,
+        "why": "That is what you get WITHOUT the override: the class name, an @, and a hash in hex. The override replaces it."
+      },
+      {
+        "text": "name",
+        "correct": false,
+        "why": "return name returns the VALUE in the field, not the word name."
+      },
+      {
+        "text": "It does not compile.",
+        "correct": false,
+        "why": "toString comes from Object and is meant to be overridden. The signature here matches it."
+      }
+    ],
+    "hint": "What does println do with an object?",
+    "verify": {
+      "runner": "java"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "id": "java-oop-default-ctor-gone",
+    "subtopic": "OOP: the free constructor disappears",
+    "difficulty": 2,
+    "kind": "syntax",
+    "prompt": "Which line stops this from compiling?",
+    "code": {
+      "lang": "java",
+      "source": "class User {\n  String name;\n  User(String n) {\n    name = n;\n  }\n}\n// inside main:\nUser u = new User();\nSystem.out.println(u.name);"
+    },
+    "codeOptions": true,
+    "options": [
+      {
+        "text": "User u = new User();",
+        "correct": true,
+        "why": "Java gives a class a no-argument constructor ONLY if you write none yourself. User(String n) exists, so the free one is gone and new User() has nothing to call."
+      },
+      {
+        "text": "User(String n) {",
+        "correct": false,
+        "why": "Writing your own constructor is fine. The cost is that you lose the free empty one, unless you write that too."
+      },
+      {
+        "text": "String name;",
+        "correct": false,
+        "why": "A field with no value is legal. An object field just starts as null."
+      },
+      {
+        "text": "System.out.println(u.name);",
+        "correct": false,
+        "why": "Reading a public field on a variable of that type is fine. The error is two lines above."
+      }
+    ],
+    "hint": "Do you still get a free empty constructor?",
+    "verify": {
+      "runner": "java",
+      "expect": "compile_error:cannot be applied to given types"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "id": "java-oop-final-method-override",
+    "subtopic": "OOP: a final method",
+    "difficulty": 2,
+    "kind": "syntax",
+    "prompt": "Which line stops this from compiling?",
+    "code": {
+      "lang": "java",
+      "source": "class Base {\n  final void run() {\n    System.out.println(\"base\");\n  }\n}\nclass Child extends Base {\n  void run() {\n    System.out.println(\"child\");\n  }\n}\n// inside main:\nnew Child().run();"
+    },
+    "codeOptions": true,
+    "options": [
+      {
+        "text": "void run() {",
+        "correct": true,
+        "why": "Child is trying to override a method the parent marked final. final on a method means: no child may replace this. javac says the overridden method is final."
+      },
+      {
+        "text": "final void run() {",
+        "correct": false,
+        "why": "Marking a method final is exactly what the parent is allowed to do. The error is in the class that tries to override it."
+      },
+      {
+        "text": "class Child extends Base {",
+        "correct": false,
+        "why": "Extending Base is fine. You just may not touch its final methods."
+      },
+      {
+        "text": "new Child().run();",
+        "correct": false,
+        "why": "Building a Child and calling run() would be fine if the class compiled."
+      }
+    ],
+    "hint": "What does final mean on a method?",
+    "verify": {
+      "runner": "java",
+      "expect": "compile_error:overridden method is final"
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "java",
+    "id": "java-oop-interface-needs-public",
+    "subtopic": "OOP: interface methods are public",
+    "difficulty": 3,
+    "kind": "syntax",
+    "prompt": "Which line stops this from compiling?",
+    "code": {
+      "lang": "java",
+      "source": "interface Greeter {\n  void greet();\n}\nclass English implements Greeter {\n  void greet() {\n    System.out.println(\"Hello\");\n  }\n}\n// inside main:\nnew English().greet();"
+    },
+    "codeOptions": true,
+    "options": [
+      {
+        "text": "void greet() {",
+        "correct": true,
+        "why": "Every method in an interface is public, even without the word. The class wrote greet() with no modifier, which is weaker, and an override may never narrow access. Write public void greet()."
+      },
+      {
+        "text": "void greet();",
+        "correct": false,
+        "why": "A method with no body is what an interface is for. public is assumed, so leaving it out here is normal style."
+      },
+      {
+        "text": "interface Greeter {",
+        "correct": false,
+        "why": "Declaring an interface is valid."
+      },
+      {
+        "text": "new English().greet();",
+        "correct": false,
+        "why": "The call itself is fine. The problem is how the method was declared."
+      }
+    ],
+    "hint": "How visible is an interface method, even with no keyword?",
+    "verify": {
+      "runner": "java",
+      "expect": "compile_error:attempting to assign weaker access privileges"
+    }
   }
 ]
