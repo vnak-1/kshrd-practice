@@ -1205,5 +1205,225 @@
       }
     ],
     "hint": "How many arguments does React pass to your function?"
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-aria-data-keep-dashes",
+    "subtopic": "JSX rules",
+    "difficulty": 3,
+    "prompt": "JSX writes most HTML attributes in camelCase. Which kind keeps its dash?",
+    "options": [
+      {
+        "text": "aria-* and data-* attributes",
+        "correct": true,
+        "why": "These two families are the documented exception. You write aria-label and data-id exactly as in HTML, while everything else becomes camelCase, such as strokeWidth."
+      },
+      {
+        "text": "Attributes on <img> tags",
+        "correct": false,
+        "why": "The tag makes no difference. An <img> still takes className and crossOrigin in camelCase like any other element."
+      },
+      {
+        "text": "Attributes whose value is a number",
+        "correct": false,
+        "why": "The value type has nothing to do with the spelling. strokeWidth takes a number and is still camelCase."
+      },
+      {
+        "text": "None. Every JSX attribute is camelCase",
+        "correct": false,
+        "why": "This is the easy assumption and it is wrong. aria-* and data-* are deliberately left alone, so aria-label is right and ariaLabel is not."
+      }
+    ],
+    "hint": "Two families of attributes are left exactly as HTML writes them.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-random-key-problem",
+    "subtopic": "Lists and keys",
+    "difficulty": 3,
+    "prompt": "Why is key={Math.random()} a bad key for a list item?",
+    "options": [
+      {
+        "text": "A new key every render means React rebuilds every item",
+        "correct": true,
+        "why": "React matches items between renders by key. A fresh random number never matches, so React throws away every row and builds it again. That is slow, and it wipes anything typed into the list."
+      },
+      {
+        "text": "Math.random() can return the same number twice",
+        "correct": false,
+        "why": "A repeat is possible but vanishingly rare, and it is not the problem. The problem is that the key changes on EVERY render."
+      },
+      {
+        "text": "Keys must be strings, and this is a number",
+        "correct": false,
+        "why": "A number is a fine key. React converts it. Index keys are numbers too."
+      },
+      {
+        "text": "It works, but React prints a warning",
+        "correct": false,
+        "why": "There is no warning for this. The list looks right and quietly loses state, which is what makes it hard to spot."
+      }
+    ],
+    "hint": "What happens when the key is different every single render?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-hooks-before-early-return",
+    "subtopic": "Rules of hooks",
+    "difficulty": 3,
+    "prompt": "Is this component allowed?",
+    "code": {
+      "lang": "jsx",
+      "source": "function Hi({ user }) {\n  if (!user) return null;\n  const [n, setN] = useState(0);\n  return <p>{n}</p>;\n}"
+    },
+    "options": [
+      {
+        "text": "No. A hook must come before any early return",
+        "correct": true,
+        "why": "The return runs on some renders and not others, so useState would be called a different number of times. Hooks must sit at the top level, above every return."
+      },
+      {
+        "text": "Yes. The hook is not inside an if block",
+        "correct": false,
+        "why": "It is not inside the braces, but it is still skipped whenever user is missing. What matters is whether it runs every time, not where the braces are."
+      },
+      {
+        "text": "Yes, as long as user is never null",
+        "correct": false,
+        "why": "The rule is about the shape of the code, not the data. React and the linter reject it whatever user happens to hold today."
+      },
+      {
+        "text": "Only if you move it inside the if block",
+        "correct": false,
+        "why": "That is worse. A hook inside a condition is the exact thing the rule forbids."
+      }
+    ],
+    "hint": "Does useState run on every single render of this component?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-keys-unique-among-siblings",
+    "subtopic": "Lists and keys",
+    "difficulty": 3,
+    "prompt": "Two separate lists on the same page each have an item with key=\"1\". Is that a problem?",
+    "options": [
+      {
+        "text": "No. Keys only have to be unique among siblings",
+        "correct": true,
+        "why": "React matches an item against the other items in the SAME array. Two different arrays never compare with each other, so reusing keys across them is fine."
+      },
+      {
+        "text": "Yes. A key must be unique in the whole page",
+        "correct": false,
+        "why": "That would make ids from two different database tables unusable together. React only ever compares an item with its own siblings."
+      },
+      {
+        "text": "Yes, unless both lists are inside the same parent tag",
+        "correct": false,
+        "why": "The wrapping tag is not what matters. Being in the same array is."
+      },
+      {
+        "text": "No, but only because the key is a string",
+        "correct": false,
+        "why": "The type is irrelevant. The same answer holds for key={1}."
+      }
+    ],
+    "hint": "Which items does React actually compare a key against?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-strict-mode-double-render",
+    "subtopic": "Components",
+    "difficulty": 3,
+    "prompt": "In development, Strict Mode runs your effects twice. What else does it run twice?",
+    "options": [
+      {
+        "text": "The component render itself, to catch impure rendering",
+        "correct": true,
+        "why": "Strict Mode re-renders each component an extra time. A component that is pure gives the same result both times; one that changes a variable outside itself gives a different one, which is the bug it is hunting."
+      },
+      {
+        "text": "Nothing else. Only effects are doubled",
+        "correct": false,
+        "why": "Effects are the best known case, not the only one. Rendering and ref callbacks are doubled too."
+      },
+      {
+        "text": "Event handlers, to catch missing guards",
+        "correct": false,
+        "why": "Handlers run when the user acts, so doubling them would fire real actions twice. React never does that."
+      },
+      {
+        "text": "The network requests your component makes",
+        "correct": false,
+        "why": "React does not repeat requests on purpose. A request may run twice as a SIDE EFFECT of a doubled effect, which is a different thing."
+      }
+    ],
+    "hint": "What must a component be, for React to render it safely?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "react",
+    "kind": "concept",
+    "id": "react-readonly-input",
+    "subtopic": "Forms",
+    "difficulty": 3,
+    "prompt": "You want an input that shows a value and that the user genuinely cannot edit. What do you add next to value?",
+    "options": [
+      {
+        "text": "readOnly",
+        "correct": true,
+        "why": "readOnly says the lock is deliberate. The field stays uneditable and React stops warning you about a value with no onChange."
+      },
+      {
+        "text": "onChange, left empty",
+        "correct": false,
+        "why": "An empty handler silences the warning but hides your intent, and the next person will think the field is meant to be editable and broken."
+      },
+      {
+        "text": "defaultValue as well as value",
+        "correct": false,
+        "why": "These two fight each other. defaultValue is for an input React does NOT control, so passing both is a contradiction."
+      },
+      {
+        "text": "disabled",
+        "correct": false,
+        "why": "disabled also blocks typing, and it greys the field out and drops it from the submitted form data. readOnly keeps it readable and submitted."
+      }
+    ],
+    "hint": "There is a prop that says \"this lock is on purpose\".",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]
