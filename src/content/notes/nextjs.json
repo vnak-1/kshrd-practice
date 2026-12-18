@@ -63,7 +63,7 @@
         },
         {
           "kind": "p",
-          "text": "ISR is the middle. Serve a static file, but let it go stale and rebuild in the background. A news list that may be a minute old is the classic case."
+          "text": "ISR is the middle. Serve a static file, and once its time window has passed let the next REQUEST trigger a rebuild in the background, while that visitor still gets the stored copy. With no traffic nothing rebuilds, so it refreshes on demand, not on a clock. A news list that may be a minute old is the classic case."
         },
         {
           "kind": "p",

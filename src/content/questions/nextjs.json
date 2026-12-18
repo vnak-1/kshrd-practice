@@ -87,12 +87,12 @@
       {
         "text": "A static page that rebuilds itself after a set time",
         "correct": true,
-        "why": "You get the speed of a static page, but it refreshes in the background every so often, so the data does not go stale forever."
+        "why": "You get the speed of a static page plus fresher data. Once the window has passed, the next REQUEST triggers the rebuild. With no visitors nothing rebuilds, so it refreshes on demand rather than on a clock."
       },
       {
         "text": "A page rebuilt on every single request",
         "correct": false,
-        "why": "That is SSR. ISR rebuilds on a timer, not per request, which is why it stays fast."
+        "why": "That is SSR. ISR serves the stored page and rebuilds at most once per window, however many requests arrive inside it."
       },
       {
         "text": "A page that is never rebuilt after deploy",
@@ -1260,5 +1260,225 @@
     ],
     "hint": "The App Router spells out what a file is for.",
     "codeOptions": true
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-params-is-a-promise",
+    "subtopic": "Routing",
+    "difficulty": 3,
+    "prompt": "In current Next.js, what is the params prop that a dynamic page receives?",
+    "code": {
+      "lang": "tsx",
+      "source": "async function Page({ params }) {\n  const { slug } = await params;\n}"
+    },
+    "options": [
+      {
+        "text": "A Promise, so the page must await it",
+        "correct": true,
+        "why": "Since version 15 params is a promise. You write an async page and const { slug } = await params. Reading params.slug directly is the old version 14 way and is being removed."
+      },
+      {
+        "text": "A plain object you can read straight away",
+        "correct": false,
+        "why": "That was true up to version 14 and is exactly the habit that now breaks. The value is a promise, so reading .slug off it gives undefined."
+      },
+      {
+        "text": "A string holding the whole path",
+        "correct": false,
+        "why": "It resolves to an OBJECT with one entry per bracketed folder, so [slug] gives { slug: '...' }, not the raw address."
+      },
+      {
+        "text": "A hook you call, like useParams()",
+        "correct": false,
+        "why": "useParams exists for CLIENT components. A server page is handed params as a prop instead, and no hook is involved."
+      }
+    ],
+    "hint": "Something changed here in version 15. What do you have to write in front of it?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-caching-is-opt-in",
+    "subtopic": "Data fetching and caching",
+    "difficulty": 3,
+    "prompt": "In current Next.js, is a plain fetch inside a server component cached by default?",
+    "options": [
+      {
+        "text": "No. Caching is opt-in, with cache: \"force-cache\"",
+        "correct": true,
+        "why": "The default is no cache. This reversed in version 15: older Next.js cached fetches automatically and you opted OUT with no-store. Now you opt IN."
+      },
+      {
+        "text": "Yes, for ever, until you redeploy",
+        "correct": false,
+        "why": "This was the old behaviour and it surprised a lot of people, which is why it was changed. Today you must ask for caching."
+      },
+      {
+        "text": "Yes, but only for 60 seconds",
+        "correct": false,
+        "why": "There is no secret 60-second default. A time window only exists if you set next: { revalidate: 60 } yourself."
+      },
+      {
+        "text": "Only if the component is marked \"use client\"",
+        "correct": false,
+        "why": "A client component runs in the browser, where Next.js server caching does not apply at all. The directive does not switch caching on."
+      }
+    ],
+    "hint": "Which way round is the default, and which way did it change?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-catch-all-route",
+    "subtopic": "Routing",
+    "difficulty": 3,
+    "prompt": "Which folder name matches /shop/a and /shop/a/b, but NOT /shop on its own?",
+    "options": [
+      {
+        "text": "[...slug]",
+        "correct": true,
+        "why": "Three dots make a catch-all: it takes one OR MORE segments and hands them over as an array. With nothing after /shop there is nothing to catch, so that address does not match."
+      },
+      {
+        "text": "[[...slug]]",
+        "correct": false,
+        "why": "Double brackets make the catch-all OPTIONAL, so this one also matches /shop itself. That is the single difference between the two."
+      },
+      {
+        "text": "[slug]",
+        "correct": false,
+        "why": "One pair of brackets matches exactly one segment. /shop/a matches, /shop/a/b does not."
+      },
+      {
+        "text": "(slug)",
+        "correct": false,
+        "why": "Round brackets make a route GROUP, which organises files without changing the URL at all. It matches nothing by itself."
+      }
+    ],
+    "hint": "One pair of brackets, three dots, two pairs of brackets: three different jobs.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-hydration-meaning",
+    "subtopic": "Server and client components",
+    "difficulty": 3,
+    "prompt": "In React and Next.js, what does hydration mean?",
+    "options": [
+      {
+        "text": "Attaching event handlers to HTML the server already sent",
+        "correct": true,
+        "why": "The server sends finished HTML so the user sees the page at once, but it is not yet interactive. Hydration is the browser wiring up the handlers so clicks start working."
+      },
+      {
+        "text": "Fetching the data a page needs before it renders",
+        "correct": false,
+        "why": "That is data fetching. Hydration happens after the HTML exists and is only about making it respond."
+      },
+      {
+        "text": "Rebuilding a static page when its data goes stale",
+        "correct": false,
+        "why": "That is revalidation, the ISR idea. Hydration happens on every first page load, stale or not."
+      },
+      {
+        "text": "Loading images and fonts after the text appears",
+        "correct": false,
+        "why": "That is lazy loading of assets. Hydration is about JavaScript and event handlers, not media."
+      }
+    ],
+    "hint": "The HTML arrives looking right but nothing responds yet. What has to happen next?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-root-layout-html-body",
+    "subtopic": "File conventions",
+    "difficulty": 2,
+    "prompt": "What must the ROOT layout contain that a nested layout must not?",
+    "options": [
+      {
+        "text": "The <html> and <body> tags",
+        "correct": true,
+        "why": "The root layout is the only one that renders the whole document shell, so it has to supply <html> and <body>. A nested layout sits inside that shell and just returns its own markup."
+      },
+      {
+        "text": "A metadata export",
+        "correct": false,
+        "why": "Any layout or page may export metadata, and none is required to. It is optional everywhere."
+      },
+      {
+        "text": "The \"use client\" directive",
+        "correct": false,
+        "why": "The opposite. The root layout is a server component, and marking it client would push your whole app into the browser bundle."
+      },
+      {
+        "text": "A loading.tsx beside it",
+        "correct": false,
+        "why": "loading is an optional separate file at any level. It is not something a layout must contain."
+      }
+    ],
+    "hint": "One layout has to produce the whole document, not just a piece of it.",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
+  },
+  {
+    "section": "technical",
+    "topic": "nextjs",
+    "kind": "concept",
+    "id": "next-generate-metadata-dynamic",
+    "subtopic": "Metadata",
+    "difficulty": 3,
+    "prompt": "A blog post page must take its title from the post it loaded. Which do you use?",
+    "options": [
+      {
+        "text": "export async function generateMetadata()",
+        "correct": true,
+        "why": "A plain metadata object is fixed at build time, so it cannot know the post. generateMetadata is a function, so it can fetch and then return the title."
+      },
+      {
+        "text": "export const metadata = { ... }",
+        "correct": false,
+        "why": "This is for STATIC metadata only. It is a plain object, evaluated without the post's data, so it cannot hold a per-post title."
+      },
+      {
+        "text": "A <title> tag inside the page's JSX",
+        "correct": false,
+        "why": "Next.js asks you not to place head tags by hand. The Metadata API handles streaming and removes duplicates, which hand-written tags break."
+      },
+      {
+        "text": "Set document.title inside a useEffect",
+        "correct": false,
+        "why": "That runs in the browser after the page loads, so the title is wrong in the first HTML, which is exactly what a search engine reads."
+      }
+    ],
+    "hint": "One of the two is an object and one is a function. Which can wait for data?",
+    "verify": {
+      "runner": "review",
+      "reviewed": true
+    }
   }
 ]
